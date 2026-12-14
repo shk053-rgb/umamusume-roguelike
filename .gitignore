@@ -1,0 +1,27 @@
+# Godot cache and imports
+.godot/
+*.import.tmp
+.import/
+
+# Exports and builds
+builds/
+export/
+*.exe
+*.pck
+*.apk
+*.aab
+*.x86_64
+*.zip
+export_credentials.cfg
+
+# Large source art files (commit only game-ready exports)
+*.psd
+*.kra
+*.blend
+*.blend1
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
