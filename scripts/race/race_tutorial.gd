@@ -49,10 +49,10 @@ func update(sim: RaceSim) -> Dictionary:
 			continue
 		_quiet_until = sim.t + _quiet
 		if veteran:
-			return {"speaker": p.speaker, "line": Controls.fill(p.recap), "hint": "", "pause": false, "focus": ""}
-		return {"speaker": p.speaker, "line": Controls.fill(p.line), "hint": Controls.fill(p.get("hint", "")),
+			return {"speaker": p.speaker, "line": _fill(p.recap), "hint": "", "pause": false, "focus": ""}
+		return {"speaker": p.speaker, "line": _fill(p.line), "hint": _fill(p.get("hint", "")),
 			"pause": p.get("pause", false), "focus": p.get("focus", ""), "wait_for": p.get("wait_for", "stride"),
-			"demo": p.get("demo", ""), "caption": Controls.fill(p.get("caption", "")), "urgent": p.get("urgent", false)}
+			"demo": p.get("demo", ""), "caption": _fill(p.get("caption", "")), "urgent": p.get("urgent", false)}
 	return {}
 
 
@@ -81,3 +81,9 @@ func _moments(sim: RaceSim) -> Array:
 	if sim.burst_used and not sim.holding:
 		m.append("spurt_ended")
 	return m
+
+
+## Button names for the device in use (the Controls autoload; plain text in headless checks).
+static func _fill(text: String) -> String:
+	var c: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Controls")
+	return c.call("fill", text) if c else text
