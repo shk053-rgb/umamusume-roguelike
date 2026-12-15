@@ -155,6 +155,8 @@ func _run() -> void:
 			log_lines.append([display, line])
 			_line_text = line
 			_wait = 0.0
+			if who != "" and characters.get(who, {}).has("accent"):
+				dialogue.set_accent(Color(characters[who].accent))
 			dialogue.say([display, line], true)
 			return
 		if step.has("choice"):
@@ -166,6 +168,8 @@ func _run() -> void:
 			var who: String = step.get("speaker", scene.get("speaker", _main_speaker()))
 			stage.speaker = who
 			log_lines.append([characters.get(who, {}).get("name", who.capitalize()), step.choice])
+			if characters.get(who, {}).has("accent"):
+				dialogue.set_accent(Color(characters[who].accent))
 			dialogue.ask([characters.get(who, {}).get("name", who.capitalize()), step.choice], opts)
 			return
 		if step.has("goto"):

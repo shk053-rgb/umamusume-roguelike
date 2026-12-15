@@ -17,6 +17,7 @@ var force_touch: bool = false ## tests and the "On" setting
 
 
 func _ready() -> void:
+	get_tree().root.theme = MangaTheme.build() ## ink-and-paper look for every screen
 	_key("stride", [KEY_SPACE, KEY_F, KEY_ENTER])
 	_key("lane_up", [KEY_W, KEY_UP])
 	_key("lane_down", [KEY_S, KEY_DOWN])

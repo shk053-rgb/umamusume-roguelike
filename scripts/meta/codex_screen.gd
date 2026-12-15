@@ -49,7 +49,7 @@ class Card extends Control:
 func _ready() -> void:
 	codex = GameState.load_json("res://data/codex.json")
 	chars = GameState.load_json("res://data/characters.json")
-	var bg := ColorRect.new()
+	var bg := HalftoneBg.new()
 	bg.color = Color("#14161d")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)

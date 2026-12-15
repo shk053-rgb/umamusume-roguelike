@@ -10,19 +10,40 @@ var diff_button: Button
 
 
 func _ready() -> void:
-	var bg := ColorRect.new()
+	var bg := HalftoneBg.new()
 	bg.color = Color("#14161d")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var box := VBoxContainer.new()
-	box.position = Vector2(460, 150)
-	box.custom_minimum_size = Vector2(360, 0)
-	box.add_theme_constant_override("separation", 14)
-	add_child(box)
+	var slab := Polygon2D.new() ## slanted white ink slab behind the title, like a manga cover banner
+	slab.polygon = PackedVector2Array([Vector2(300, 60), Vector2(1010, 40), Vector2(980, 190), Vector2(270, 205)])
+	slab.color = MangaTheme.PAPER
+	add_child(slab)
+	var edge := Line2D.new()
+	edge.points = PackedVector2Array([Vector2(300, 60), Vector2(1010, 40), Vector2(980, 190), Vector2(270, 205), Vector2(300, 60)])
+	edge.width = 6.0
+	edge.default_color = MangaTheme.INK
+	add_child(edge)
 	var title := Label.new()
-	title.text = "Gray Cinderella\n(working title)"
-	title.add_theme_font_size_override("font_size", 38)
-	box.add_child(title)
+	title.text = "GRAY CINDERELLA"
+	title.position = Vector2(300, 66)
+	title.size = Vector2(680, 90)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", MangaTheme.display())
+	title.add_theme_font_size_override("font_size", 78)
+	title.add_theme_color_override("font_color", MangaTheme.INK)
+	add_child(title)
+	var sub := Label.new()
+	sub.text = "working title  /  an Oguri Cap story"
+	sub.position = Vector2(300, 154)
+	sub.size = Vector2(680, 30)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.add_theme_color_override("font_color", Color("#55555e"))
+	add_child(sub)
+	var box := VBoxContainer.new()
+	box.position = Vector2(460, 232)
+	box.custom_minimum_size = Vector2(360, 0)
+	box.add_theme_constant_override("separation", 8)
+	add_child(box)
 	_button(box, "New Run", GameState.start_run)
 	continue_button = _button(box, "Continue", Meta.resume)
 	continue_button.disabled = not Meta.has_checkpoint()
@@ -52,7 +73,7 @@ func _cycle() -> void:
 func _button(box: Control, text: String, fn: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 52)
+	b.custom_minimum_size = Vector2(0, 46)
 	b.pressed.connect(fn)
 	box.add_child(b)
 	return b
