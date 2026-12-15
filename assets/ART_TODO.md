@@ -46,6 +46,7 @@ Format: `assets/characters/<id>/<expression>.webp` (id folder per `data/art.json
 | 6 | `dorm` | have | Tracen dorm |
 | 3 | `blk` | have | Dark, near-black |
 | 2 | `dusk` | have | Track at dusk |
+| 1 | `nakayama` | **MISSING** | Nakayama racecourse, empty morning, the uphill finish (used in r4_nakayama) |
 | 2 | `gym` | **MISSING** | Old training hall |
 | 1 | `regional_stands` | have | Regional track, the stands |
 | 1 | `cafeteria` | have | Kasamatsu academy cafeteria |

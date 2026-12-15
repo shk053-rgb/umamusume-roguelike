@@ -1,0 +1,155 @@
+{
+	"id": "r4_break",
+	"title": "Race 4: Tony Bianca breaks",
+	"source_note": "Recap scene played first on the Japan Cup loss/slump path (see r4_after). Manga/wiki beats: foreign runners shove Tamamo back, Michelle My Baby elbows and tires rivals, Obey Your Master sits mid-pack and gets into Tamamo's head, Tony Bianca holds the best line and mocks Tamamo's outside running. Tony's calm voice and the exact break point are ours (guess).",
+	"next": "scene:r4_surge",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "The Japan Cup. Tokyo racecourse, every seat full. Foreign runners are in the field, and they run like nobody told them the rules were different here.",
+			"bg": "tok",
+			"look": "color"
+		},
+		{
+			"say": "announcer",
+			"text": "And they're off! The overseas runners hold their lines, and the home favorites are being pushed wide!"
+		},
+		{
+			"narrate": "Michelle My Baby leans her shoulder into the pack and never looks back to see who she moved.",
+			"fx": [
+				"shake"
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "michelle_my_baby",
+					"at": "right",
+					"expr": "neutral"
+				},
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "surprised"
+				}
+			],
+			"say": "michelle_my_baby",
+			"text": "Move, country girl. This lane's taken."
+		},
+		{
+			"say": "oguri",
+			"text": "(That elbow... my breath just went out of me.)"
+		},
+		{
+			"narrate": "Mid-pack, Obey Your Master drifts along as loose and cheerful as if she were out for a walk."
+		},
+		{
+			"show": [
+				{
+					"id": "obey_your_master",
+					"at": "right",
+					"expr": "smile"
+				},
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "serious"
+				}
+			],
+			"say": "obey_your_master",
+			"text": "Ooh, Tamamo-chan! You looked so scary on TV. ...You're not nervous, are you?"
+		},
+		{
+			"say": "tamamo",
+			"text": "Tch. Uchi's just warming up."
+		},
+		{
+			"narrate": "But she is pushed back, and the cheerful voice stays in her head."
+		},
+		{
+			"say": "tamamo",
+			"text": "Fine. Uchi'll regroup and try from the outside!"
+		},
+		{
+			"hide": [
+				"michelle_my_baby",
+				"obey_your_master",
+				"tamamo",
+				"oguri"
+			],
+			"look": "bw",
+			"accent": "#ffffff",
+			"narrate": "At the front, one runner hasn't moved at all. Tony Bianca has held the best line since the first corner, Obey Your Master's shadow at her shoulder, and she is waiting."
+		},
+		{
+			"show": [
+				{
+					"id": "tony_bianca",
+					"at": "center",
+					"expr": "neutral"
+				}
+			],
+			"say": "tony_bianca",
+			"text": "Outside again, little lightning? Everyone in this country runs wide and hopes for the best."
+		},
+		{
+			"narrate": "The last bend. Tony Bianca's head turns, just slightly, as if she were checking the time."
+		},
+		{
+			"look": "color",
+			"narrate": "Three hundred to go. Tony Bianca breaks. No warning, no cue: one stride she is part of the pack, the next she is a full body-length clear.",
+			"fx": [
+				"flash",
+				{
+					"name": "speed_lines",
+					"dur": 1.2
+				}
+			]
+		},
+		{
+			"say": "announcer",
+			"text": "Tony Bianca! The overseas favorite picks her moment and goes!"
+		},
+		{
+			"hide": [
+				"tony_bianca"
+			],
+			"bg": "tok",
+			"narrate": "In the stands, Belno has her binoculars up and her mouth open."
+		},
+		{
+			"show": [
+				{
+					"id": "belno",
+					"at": "left",
+					"expr": "surprised"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "belno",
+			"text": "She didn't telegraph anything! I'd need a week of footage to find her cue!"
+		},
+		{
+			"say": "musaka",
+			"text": "Pah. She waited. That's all it is. Most kids can't."
+		},
+		{
+			"narrate": "Far below them, deep in the pack, Oguri hears the hoofbeats pull away. She is still boxed in, with nowhere to go."
+		}
+	]
+}

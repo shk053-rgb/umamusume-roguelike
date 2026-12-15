@@ -1,0 +1,140 @@
+{
+	"id": "r5_prep",
+	"title": "Race 5 prep: Arima Kinen",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Race id arima_kinen is not built yet. The race needs: Tamamo goes early, a final incline, and a Zone window for a prepared player (Resolve and Bond high). Split from the old r5_pre: the announcement is r5_retire and the night race is r5_dicta.",
+	"next": "race:arima_kinen",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		}
+	},
+	"steps": [
+		{
+			"bg": "trk",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"hide": [
+				"dicta"
+			],
+			"say": "belno",
+			"text": "Tamamo goes early on this one. I think. Stay close, don't panic, and save your burst for the incline. I measured it. The slope is steeper than it looks."
+		},
+		{
+			"choice": "(Final preparation)",
+			"options": [
+				{
+					"text": "Endurance.",
+					"effects": {
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "Uphill laps until her legs scream."
+						}
+					]
+				},
+				{
+					"text": "Sprint practice.",
+					"effects": {
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"narrate": "Starts on the slope."
+						}
+					]
+				},
+				{
+					"text": "Rest and eat.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1,
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"say": "oguri",
+							"text": "Thank you for the meal. Please save some for tomorrow."
+						},
+						{
+							"say": "belno",
+							"text": "That's... the whole pantry."
+						}
+					]
+				},
+				{
+					"text": "Study Belno's form notes.",
+					"effects": {
+						"trust_belno": 2,
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "belno",
+							"text": "I copied your running form. Your stride is lower than anyone's. Use that on the hill."
+						}
+					]
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "The night before. Musaka is waiting on the dorm steps, cane across his knees."
+		},
+		{
+			"say": "musaka",
+			"text": "Kitahara called. Says he's finally close to that license."
+		},
+		{
+			"say": "oguri",
+			"text": "That's wonderful!"
+		},
+		{
+			"say": "musaka",
+			"text": "Pah. Then my job's almost done. ...Don't make it easy on me. Run."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you for everything, trainer. Really."
+		},
+		{
+			"say": "musaka",
+			"text": "Ya already said that. Go to bed, kid."
+		},
+		{
+			"hide": [
+				"belno",
+				"oguri"
+			],
+			"narrate": "Arima Kinen, tomorrow."
+		}
+	]
+}

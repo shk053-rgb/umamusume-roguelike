@@ -1,0 +1,115 @@
+{
+	"id": "r5_dicta",
+	"title": "Race 5: Dicta's night challenge",
+	"source_note": "Wiki/recap beats: Dicta Striker (the Chestnut-Haired Bullet, sprint 'Bullet Shot', wants the strongest opponents, helps Oguri train before racing her) challenges Oguri to a night race and stops it before Oguri can pull ahead. The exact wording and the post-race choice are ours (guess); the manga lines are marked in r5_pre's old text: 'I don't want anyone saying you weren't at your best when I beat you.'",
+	"next": "scene:r5_prep",
+	"backgrounds": {
+		"night": {
+			"top": "#1c2340",
+			"bottom": "#3a4666",
+			"label": "Night track"
+		},
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Night track. Oguri walks out alone to think. Under the floodlights, someone is already stretching.",
+			"bg": "night",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "dicta",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "dicta",
+			"text": "You heard about Tamamo's last race."
+		},
+		{
+			"say": "oguri",
+			"text": "Yes. She told me tonight."
+		},
+		{
+			"say": "dicta",
+			"text": "Then you know what you're up against. I want the strongest opponents, and you're the strongest one left. So."
+		},
+		{
+			"say": "dicta",
+			"text": "Race me. I don't want anyone saying you weren't at your best when I beat you."
+		},
+		{
+			"say": "oguri",
+			"text": "...Thank you. I'd like that."
+		},
+		{
+			"narrate": "They line up on the dark track, Dicta in her short, hard crouch, Oguri low to the ground. Someone's cheering from far away. Neither of them listens."
+		},
+		{
+			"narrate": "Dicta's sprint comes first: Bullet Shot, a flash of chestnut hair. Then Oguri closes, slowly, lower than she has ever run, eyes on the turf.",
+			"fx": [
+				{
+					"name": "speed_lines",
+					"dur": 1.2
+				}
+			]
+		},
+		{
+			"narrate": "Dicta stops the race a second before Oguri can pass her."
+		},
+		{
+			"say": "dicta",
+			"text": "That's enough. I saw what I needed. Don't tell anyone I got scared."
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"Thank you for the race.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "dicta",
+							"text": "...Tch. Say that again when I've actually beaten you."
+						}
+					]
+				},
+				{
+					"text": "\"Why did you stop?\"",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"say": "dicta",
+							"text": "Because I'd rather beat you at your best. And that wasn't it. Not yet."
+						},
+						{
+							"say": "dicta",
+							"text": "Ya looked happy out there. Do that again tomorrow."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "Dicta walks off into the dark, rubbing her wrist. Oguri stays a while on the empty track.",
+			"hide": [
+				"dicta"
+			]
+		}
+	]
+}
