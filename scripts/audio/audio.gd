@@ -25,6 +25,7 @@ const PLACEHOLDERS := {
 	"spurt_note": [988.0, 1175.0, 0.1, 0.0, 0.06],
 	"release": [784.0, 1568.0, 0.4, 0.0, 0.2],
 	"overrun": [120.0, 80.0, 0.4, 0.3, 0.2],
+	"click": [800.0, 600.0, 0.04, 0.0, 0.1],
 }
 const VOICES := 10 ## sounds that can overlap (a stride tick on top of the spurt whoosh)
 
@@ -34,6 +35,10 @@ var _cache: Dictionary = {}
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_voice: int = 0
 var _music_player := AudioStreamPlayer.new()
+var _crowd_player := AudioStreamPlayer.new()
+var current_music: String = ""
+const STINGS := ["victory", "defeat"] ## music tracks that play once and do not loop
+const CROWD_DB := -14.0
 
 
 func _ready() -> void:
@@ -50,6 +55,11 @@ func _ready() -> void:
 	_music_player.bus = "Music"
 	_music_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	add_child(_music_player)
+	_crowd_player.bus = "SFX"
+	_crowd_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
+	_crowd_player.volume_db = CROWD_DB
+	add_child(_crowd_player)
+	get_tree().node_added.connect(_on_node_added)
 	settings.merge(Meta.save.get("settings", {}), true)
 	apply()
 
@@ -80,12 +90,67 @@ func play(sound: String) -> void:
 
 func play_music(track: String) -> void:
 	played.append("music:" + track)
+	if track == current_music and _music_player.playing:
+		return ## already on, do not restart it on every scene change
+	current_music = track
 	var s := _stream("music", track)
 	if s != null:
+		_set_loop(s, not (track in STINGS))
 		_music_player.stream = s
 		_music_player.play()
 	else:
 		_music_player.stop()
+
+
+## Play a looping track from a given time, so the race music's beat lines up with the
+## note lane (race.ogg is 120 BPM = a beat every 0.5 s, beat 1 at 0.0 s).
+func sync_music(track: String, t: float) -> void:
+	play_music(track)
+	var s := _music_player.stream
+	if s != null and s.get_length() > 0.0:
+		_music_player.seek(fmod(maxf(0.0, t), s.get_length()))
+
+
+func has_music(track: String) -> bool:
+	return _stream("music", track) != null
+
+
+func stop_music() -> void:
+	current_music = ""
+	_music_player.stop()
+
+
+## Crowd noise bed under a race. start_crowd() at the gun, stop_crowd() at the finish.
+func start_crowd() -> void:
+	played.append("crowd:start")
+	var s := _stream("sfx", "crowd_loop")
+	if s != null:
+		_set_loop(s, true)
+		_crowd_player.stream = s
+		_crowd_player.play()
+
+
+func stop_crowd() -> void:
+	played.append("crowd:stop")
+	_crowd_player.stop()
+
+
+func _set_loop(s: AudioStream, on: bool) -> void:
+	if s is AudioStreamOggVorbis:
+		(s as AudioStreamOggVorbis).loop = on
+	elif s is AudioStreamMP3:
+		(s as AudioStreamMP3).loop = on
+	elif s is AudioStreamWAV:
+		(s as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if on else AudioStreamWAV.LOOP_DISABLED
+
+
+func _on_node_added(n: Node) -> void:
+	if n is BaseButton and not n.pressed.is_connected(_on_button_pressed):
+		n.pressed.connect(_on_button_pressed)
+
+
+func _on_button_pressed() -> void:
+	play("click")
 
 
 func _stream(folder: String, sound: String) -> AudioStream:

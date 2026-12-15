@@ -40,6 +40,7 @@ func go_to(target: String) -> void:
 		last_target = target
 		return
 	var parts := target.split(":")
+	Audio.play_music(_music_for(parts))
 	if parts[0] in ["scene", "race"]:
 		Meta.checkpoint(target)
 	if parts[0] == "scene" and not parts[1].begins_with("tam_"):
@@ -69,6 +70,18 @@ func go_to(target: String) -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/end_screen.tscn")
 	else:
 		push_error("Unknown target: " + target)
+
+
+## Which music goes with a target. Ending scenes and the end screen get the big track.
+func _music_for(parts: PackedStringArray) -> String:
+	match parts[0]:
+		"race":
+			return "race"
+		"end", "ending":
+			return "big_moment"
+		"scene":
+			return "big_moment" if parts[1].begins_with("ending_") else "story"
+	return "story"
 
 
 static func load_json(path: String) -> Dictionary:

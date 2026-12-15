@@ -156,6 +156,8 @@ func _stride() -> void:
 func _resume() -> void:
 	mode = "race"
 	sim.stride.clear_until(sim.t + float(sim.cfg.beat))
+	if not sim.zone.active(sim):
+		Audio.sync_music("race", sim.t + float(sim.cfg.get("music_offset", 0.0)))
 
 
 func _lane(dir: int) -> void:
@@ -187,6 +189,8 @@ func _process(dt: float) -> void:
 				highway.racing = true
 				view.announce(caller.line("start", sim))
 				Audio.play("start_gun")
+				Audio.sync_music("race", float(sim.cfg.get("music_offset", 0.0))) ## notes ride the music's beat
+				Audio.start_crowd()
 				_flash("OPENING")
 		"race":
 			var beat_before := floori(sim.t / float(sim.cfg.beat))
@@ -201,7 +205,7 @@ func _process(dt: float) -> void:
 			if mode == "race":
 				if floori(sim.t / float(sim.cfg.beat)) > beat_before:
 					_music_beat(floori(sim.t / float(sim.cfg.beat)))
-				elif floori(sim.t * 2.0 / float(sim.cfg.beat)) > half_before:
+				elif floori(sim.t * 2.0 / float(sim.cfg.beat)) > half_before and not Audio.has_music("race"):
 					Audio.play("hat")
 				var call := caller.update(sim)
 				if call != "":
@@ -280,12 +284,14 @@ func _handle_events() -> void:
 				_show_panels("fires", func() -> void: _say(lines.get("kick", lines.cue2), 1.8))
 			"zone":
 				view.pop("THE ZONE", Color("#9fd0ff"), 26)
+				Audio.play_music("big_moment")
 				_show_panels("zone", func() -> void: _say(["Oguri Cap", "(...Quiet. I can hear my own heartbeat.)"], 2.0))
 			"phase": _start_beat(int(e.n))
 			"fire":
 				mode = "cut"
 				dialogue.hide()
 				Audio.play("white_lightning")
+				Audio.play_music("big_moment")
 				view.shake = 16.0
 				view.announce(caller.line("fire", sim))
 				cut.begin(e)
@@ -359,6 +365,7 @@ func _finish() -> void:
 	view.racing = false
 	highway.racing = false
 	Audio.play("finish")
+	Audio.stop_crowd()
 	sim.release_burst()
 	while sim.finish_order.size() < sim.runners.size() and sim.t < 200.0:
 		sim.done = false
@@ -368,17 +375,20 @@ func _finish() -> void:
 	dialogue.hide()
 	var win := sim.place_of_me() == 1
 	view.announce(caller.line("win" if win else "lose", sim))
-	if win:
-		Audio.play("win")
+	Audio.play("win")
+	Audio.play_music("victory" if win else "defeat")
 	_show_panels("finish_win" if sim.place_of_me() == 1 else "finish_lose", func() -> void: results.show_result(sim, data, race_id))
 
 
-## The race music for now: a kick on every beat, a snare on the off beats in the
-## final stretch, and a rising blip while the spurt is held. Real music can replace it.
+## On each beat: a soft click (only with no race music file, a generated kick and snare
+## instead) and a rising blip while the spurt is held.
 func _music_beat(n: int) -> void:
-	Audio.play("kick")
-	if sim.phase >= 2 and n % 2 == 1:
-		Audio.play("snare")
+	if Audio.has_music("race"):
+		Audio.play("beat")
+	else:
+		Audio.play("kick")
+		if sim.phase >= 2 and n % 2 == 1:
+			Audio.play("snare")
 	if sim.holding:
 		Audio.play("spurt_note")
 
