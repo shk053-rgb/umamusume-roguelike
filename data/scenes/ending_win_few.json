@@ -27,7 +27,8 @@
 					"expr": "serious"
 				}
 			],
-			"narrate": "The finish line. A long season of losses. One more in front."
+			"narrate": "The finish line. A long season of losses. One more in front.",
+			"cg": "ending_win_few"
 		},
 		{
 			"look": "color",
@@ -38,7 +39,8 @@
 					"at": "center",
 					"expr": "smile"
 				}
-			]
+			],
+			"cg": ""
 		},
 		{
 			"bg": "kas",

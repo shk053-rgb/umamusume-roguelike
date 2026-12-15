@@ -1,0 +1,53 @@
+# Builds the web demo and deploys it to GitHub Pages.
+# Not active until Pages is enabled: repo Settings > Pages > Source: "GitHub Actions".
+# Uses the stock Godot web template (the 38 MB wasm is fine on Pages; the slim template is only
+# needed for hosts with a 32 MB file limit, see tools/build_slim_template.sh).
+name: Web demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.5-stable"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and the web export template
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}"
+          curl -sL -o godot.zip "$base/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -sL -o templates.tpz "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          unzip -q godot.zip
+          mkdir -p ~/.local/share/godot/export_templates/4.5.stable
+          unzip -q -j templates.tpz 'templates/version.txt' 'templates/web_nothreads_release.zip' 'templates/web_release.zip' -d ~/.local/share/godot/export_templates/4.5.stable
+      - name: Export
+        run: tools/build_web.sh "$PWD/Godot_v${GODOT_VERSION}_linux.x86_64"
+      - name: Check the build has its files
+        run: |
+          test -s build/web/index.html && test -s build/web/index.wasm && test -s build/web/index.pck
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

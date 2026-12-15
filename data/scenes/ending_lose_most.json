@@ -26,11 +26,13 @@
 					"expr": "neutral"
 				}
 			],
-			"narrate": "A quiet evening. The colors seem to fade as they talk."
+			"narrate": "A quiet evening. The colors seem to fade as they talk.",
+			"cg": "ending_lose_most"
 		},
 		{
 			"say": "tamamo",
-			"text": "Ya tried hard. Uchi saw that."
+			"text": "Ya tried hard. Uchi saw that.",
+			"cg": ""
 		},
 		{
 			"say": "tamamo",

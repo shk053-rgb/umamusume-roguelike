@@ -126,7 +126,12 @@ func _walk(id: String, pick: String) -> void:
 		if step.has("say") or step.has("narrate"):
 			lines += 1
 		elif step.has("if"):
-			queue = step.get("then", []).duplicate(true) + queue ## assume the gate is true: the longest path
+			## Gates: record any goto in them as a possible edge; play the other lines as if the gate were true.
+			for t: String in _gotos(step.get("then", [])):
+				if not out.has(t):
+					out.append(t)
+			var plain: Array = step.get("then", []).filter(func(x: Dictionary) -> bool: return not x.has("goto"))
+			queue = plain.duplicate(true) + queue
 		elif step.has("choice"):
 			var opts: Array = step.get("options", [])
 			if opts.is_empty():
@@ -180,3 +185,13 @@ func _reachability() -> void:
 	for id3: String in scenes:
 		if not seen.has(id3) and not id3.begins_with("ending_") and not id3.begins_with("tam_"):
 			warnings.append("%s: not reachable from the opening or r1_pre" % id3)
+
+
+func _gotos(steps: Array) -> Array:
+	var found: Array = []
+	for st: Dictionary in steps:
+		if st.has("goto"):
+			found.append(st.goto)
+		if st.has("then"):
+			found.append_array(_gotos(st.then))
+	return found

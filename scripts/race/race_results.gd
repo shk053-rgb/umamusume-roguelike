@@ -11,6 +11,7 @@ var _label := Label.new()
 var _continue: Button
 var _won: bool = false
 var _dominant: bool = false
+var _place: int = -1
 
 
 func _ready() -> void:
@@ -34,12 +35,12 @@ func _ready() -> void:
 	var c := _continue
 	c.text = "Continue the story"
 	c.custom_minimum_size = Vector2(0, 48)
-	c.pressed.connect(func() -> void: GameState.finish_race(_won, _dominant))
+	c.pressed.connect(func() -> void: GameState.finish_race(_won, _dominant, _place))
 	v.add_child(c)
 	hide()
 
 
-func show_result(sim: RaceSim, data: Dictionary) -> void:
+func show_result(sim: RaceSim, data: Dictionary, race_id: String = "") -> void:
 	var win := sim.place_of_me() == 1
 	var kind := sim.burst_report()
 	var talk: Dictionary = data.after[kind]
@@ -49,6 +50,7 @@ func show_result(sim: RaceSim, data: Dictionary) -> void:
 	_save(history.slice(-20))
 	var lengths := absf(sim.tam.fin - sim.me.fin) * 17.0 / 2.5
 	_won = win
+	_place = sim.place_of_me()
 	_dominant = win and lengths >= float(Meta.endings.get("dominant_lengths", 3))
 	var lines: PackedStringArray = []
 	var rival := sim.tam.display_name
@@ -57,8 +59,14 @@ func show_result(sim: RaceSim, data: Dictionary) -> void:
 	if not win:
 		lines.append(str(data.tips[_tip(sim)]))
 	lines.append("")
-	lines.append("Oguri Cap:  " + ("(Again...) " if repeat else "") + str(talk.get("win_o", talk.o) if win else talk.o))
-	lines.append(rival + ":  \"" + str(data.win_tamamo if win else talk.t) + "\"")
+	var bank := {} if win else RaceExtras.post_race(race_id, _mistake(sim, kind), 1 if repeat else 0)
+	if bank.is_empty():
+		lines.append("Oguri Cap:  " + ("(Again...) " if repeat else "") + str(talk.get("win_o", talk.o) if win else talk.o))
+		lines.append(rival + ":  \"" + str(data.win_tamamo if win else talk.t) + "\"")
+	else: ## race-specific lines from data/race_text/post_race.json
+		lines.append("Oguri Cap:  (" + str(bank.o).trim_prefix("(").trim_suffix(")") + ")")
+		lines.append("%s:  \"%s\"" % [bank.rival.speaker, bank.rival.line])
+		lines.append("%s:  \"%s\"" % [bank.coach.speaker, bank.coach.line])
 	lines.append("")
 	var st := sim.stride.stats
 	lines.append("Strides: %d perfect, %d good, %d missed. Overtakes: %d. Drafting: %ds." % [st.perfect, st.good, st.miss, st.overtakes, roundi(st.drafted)])
@@ -74,6 +82,18 @@ func show_result(sim: RaceSim, data: Dictionary) -> void:
 	show()
 	if Controls.gamepad_connected():
 		_continue.grab_focus()
+
+
+## The post-race bank kind: the spurt report, or a race-craft mistake when that was the problem.
+func _mistake(sim: RaceSim, kind: String) -> String:
+	var st: Dictionary = sim.stride.stats
+	if st.miss > sim.stride.taps() * 0.35:
+		return "missed_beats"
+	if float(st.blocked) > 4.0:
+		return "boxed_in"
+	if kind == "good" and float(st.drafted) < 1.0:
+		return "no_draft"
+	return kind
 
 
 ## Which tip to show after a loss (texts under "tips" in the race JSON).

@@ -47,6 +47,8 @@ func update(sim: RaceSim, dt: float) -> void:
 	blocked = front != null and gap < float(c.block)
 	if drafting:
 		sim.stride.stats.drafted += dt
+	if blocked:
+		sim.stride.stats.blocked += dt
 	if front and gap < 4.0 and sim.t > gap_until + 0.5:
 		for d: int in [-1, 1]:
 			if lane_free(sim, roundf(me.lane) + d, -1.5, 5.0):

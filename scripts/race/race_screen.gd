@@ -14,6 +14,8 @@ var mode: String = "intro" ## intro, count, race, beat, cut, panel, tut (paused 
 var race_id: String
 var tutorial: RaceTutorial
 var _fires_shown: bool = false
+var _was_drafting: bool = false
+var _draft_call_at: float = 0.0
 var acc: float = 0.0
 var count: float = 0.0
 var pressed: bool = false
@@ -66,6 +68,7 @@ func _ready() -> void:
 		AudioServer.set_bus_mute(bus, not AudioServer.is_bus_mute(bus))
 		mute.text = "Sound off" if AudioServer.is_bus_mute(bus) else "Sound on")
 	_pick_story_difficulty()
+	mood.value = Meta.tamamo_mood() ## how fired up Tamamo is, from the story so far
 	start()
 
 
@@ -82,8 +85,9 @@ func _pick_story_difficulty() -> void:
 func start() -> void:
 	data.tuning.react = REACT_LEVELS[react_pick.selected][1]
 	data.tuning.mood = mood.value
-	sim = RaceSim.new(data, randi())
-	caller = RaceAnnouncer.new(data)
+	var number: int = Meta.race_number(race_id)
+	sim = RaceSim.new(RaceMods.apply(data, Meta.mods(), number > 0 and Meta.zone_open(number)), randi())
+	caller = RaceAnnouncer.new(data, race_id)
 	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
 	_fires_shown = false
 	view.sim = sim
@@ -178,7 +182,7 @@ func _process(dt: float) -> void:
 			if count <= 0.0:
 				mode = "race"
 				view.racing = true
-				view.announce(RaceAnnouncer.fill(data.announcer.start, sim))
+				view.announce(caller.line("start", sim))
 				Audio.play("start_gun")
 				_flash("OPENING")
 		"race":
@@ -201,7 +205,12 @@ func _process(dt: float) -> void:
 			cut.update(dt)
 	var p := clampf(sim.me.pos / float(sim.cfg.length), 0.0, 1.0)
 	var racing := mode == "race" or mode == "cut"
-	sfx.crowd = (0.06 + 0.24 * p * p + (0.08 if sim.ai.state == "fired" else 0.0)) if racing else 0.04
+	var in_zone := sim.zone.active(sim) and mode == "race"
+	if mode == "race":
+		bw.visible = in_zone
+		if in_zone:
+			(bw.material as ShaderMaterial).set_shader_parameter("accent", Color("#3d7fe0"))
+	sfx.crowd = 0.0 if in_zone else (0.06 + 0.24 * p * p + (0.08 if sim.ai.state == "fired" else 0.0)) if racing else 0.04
 	if line_timer > 0.0:
 		line_timer -= dt
 		if line_timer <= 0.0 and mode != "beat" and not dialogue.waiting:
@@ -215,44 +224,49 @@ func _process(dt: float) -> void:
 
 func _handle_events() -> void:
 	var lines: Dictionary = data.race_lines
-	var calls: Dictionary = data.announcer
 	for e: Dictionary in sim.events:
 		match e.k:
 			"burst":
 				_say(lines.burst, 1.0)
 				Audio.play("burst")
 				view.shake = maxf(view.shake, 6.0)
-				view.announce(RaceAnnouncer.fill(calls.burst, sim))
+				view.announce(caller.line("burst", sim))
 			"gap": Audio.play("gap")
 			"overtake":
 				Audio.play("overtake")
 				view.pop("OVERTAKE!", Color("#7be07b"), 22)
+				var passed: RaceRunner = sim.lanes.front
+				view.announce(caller.line("overtake", sim, passed.display_name if passed else ""))
 				view.shake = maxf(view.shake, 3.0)
 			"tired": _say(lines.tired, 2.0)
 			"headon":
 				view.head_on_t = 1.5
+				view.announce(caller.line("headon", sim))
 				_say(lines.headon, 1.6)
 			"cue":
 				_say(lines.cue1, 1.1)
-				view.announce(RaceAnnouncer.fill(calls.fade if sim.ai.style == "front_fade" else calls.cue, sim))
+				view.announce(caller.line("fade" if sim.ai.style == "front_fade" else "cue", sim))
 				get_tree().create_timer(1.1, false).timeout.connect(func() -> void:
 					if mode == "race": _say(lines.cue2, 1.6))
 			"notice":
 				view.glance = true
 				get_tree().create_timer(1.5, false).timeout.connect(func() -> void: view.glance = false)
 				_say(lines.notice, 1.6)
-				view.announce(RaceAnnouncer.fill(calls.notice, sim))
+				view.announce(caller.line("notice", sim))
 			"kick":
-				view.announce(RaceAnnouncer.fill(calls.kick, sim))
+				view.announce(caller.line("kick", sim))
 				view.shake = maxf(view.shake, 5.0)
 				_show_panels("fires", func() -> void: _say(lines.get("kick", lines.cue2), 1.8))
+			"zone":
+				view.pop("THE ZONE", Color("#9fd0ff"), 26)
+				_show_panels("zone", func() -> void: _say(["Oguri Cap", "(...Quiet. I can hear my own heartbeat.)"], 2.0))
 			"phase": _start_beat(int(e.n))
 			"fire":
 				mode = "cut"
 				dialogue.hide()
 				Audio.play("white_lightning")
 				view.shake = 16.0
-				view.announce(RaceAnnouncer.fill(calls.fire, sim))
+				view.announce(caller.line("fire", sim))
 				cut.begin(e)
 	sim.events.clear()
 
@@ -283,6 +297,10 @@ func _show_panels(moment: String, then: Callable) -> void:
 
 ## March's fast start (her "fires" panels) and the race 1 tutorial prompts.
 func _check_story_moments() -> void:
+	if sim.lanes.drafting and not _was_drafting and sim.t > _draft_call_at and sim.lanes.front:
+		_draft_call_at = sim.t + 12.0
+		view.announce(caller.line("draft", sim, sim.lanes.front.display_name))
+	_was_drafting = sim.lanes.drafting
 	if sim.ai.style == "front_fade" and not _fires_shown and sim.t > 3.0 and sim.ranking()[0] == sim.tam:
 		_show_panels("fires", func() -> void: pass)
 		return
@@ -324,10 +342,10 @@ func _finish() -> void:
 	sim.events.clear()
 	dialogue.hide()
 	var win := sim.place_of_me() == 1
-	view.announce(RaceAnnouncer.fill(data.announcer.win if win else data.announcer.lose, sim))
+	view.announce(caller.line("win" if win else "lose", sim))
 	if win:
 		Audio.play("win")
-	_show_panels("finish_win" if sim.place_of_me() == 1 else "finish_lose", func() -> void: results.show_result(sim, data))
+	_show_panels("finish_win" if sim.place_of_me() == 1 else "finish_lose", func() -> void: results.show_result(sim, data, race_id))
 
 
 func _say(line: Array, secs: float) -> void:

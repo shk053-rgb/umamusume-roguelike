@@ -38,6 +38,14 @@
 			"text": "Oguri Cap crosses first! Oguri Cap!"
 		},
 		{
+			"if": "race3_dominant",
+			"then": [
+				{
+					"narrate": "It isn't close. Oguri is clear of the field by a wide margin, and Tamamo hasn't even fired yet when the line goes by."
+				}
+			]
+		},
+		{
 			"look": "color",
 			"bg": "tok",
 			"show": [

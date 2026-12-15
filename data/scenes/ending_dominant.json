@@ -26,11 +26,13 @@
 					"expr": "smile"
 				}
 			],
-			"narrate": "The podium. Confetti, and a roar from the crowd that never seems to stop."
+			"narrate": "The podium. Confetti, and a roar from the crowd that never seems to stop.",
+			"cg": "ending_dominant"
 		},
 		{
 			"say": "tamamo",
-			"text": "Ya know what? Yer the real rival. First one Uchi ever had."
+			"text": "Ya know what? Yer the real rival. First one Uchi ever had.",
+			"cg": ""
 		},
 		{
 			"say": "oguri",

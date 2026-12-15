@@ -10,6 +10,7 @@ var backgrounds: Dictionary = {}
 var bg_id: String = ""
 var shown: Dictionary = {} ## character id -> {"at": slot, "expr": expression}
 var speaker: String = ""
+var cg_id: String = "" ## full-screen story picture; empty = none
 
 
 func show_char(id: String, slot: String, expr: String) -> void:
@@ -24,10 +25,20 @@ func hide_char(id: String) -> void:
 
 func set_bg(id: String) -> void:
 	bg_id = id
+	cg_id = ""
+	queue_redraw()
+
+
+func set_cg(id: String) -> void:
+	cg_id = id
 	queue_redraw()
 
 
 func _draw() -> void:
+	var cg := ArtLib.cg(cg_id) if cg_id != "" else null
+	if cg != null: ## a CG covers the whole stage, characters included
+		_draw_cover(cg)
+		return
 	var bg: Dictionary = backgrounds.get(bg_id, {"top": "#203040", "bottom": "#101820", "label": ""})
 	var art := ArtLib.background(bg_id)
 	if art != null:

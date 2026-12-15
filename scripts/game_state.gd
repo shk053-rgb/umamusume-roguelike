@@ -87,8 +87,8 @@ func race_path() -> String:
 
 ## Called when the player presses Continue on the race result. Records it and routes to the
 ## story scene for that race (data/endings.json "race_to_scene": [win, lose] or [after]).
-func finish_race(won: bool, dominant: bool) -> void:
-	Meta.record_race(race_id, won, dominant)
+func finish_race(won: bool, dominant: bool, place: int = -1) -> void:
+	Meta.record_race(race_id, won, dominant, place)
 	var scenes: Array = Meta.endings.get("race_to_scene", {}).get(race_id, [])
 	if scenes.is_empty():
 		go_to("end:summary")
