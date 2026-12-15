@@ -6,8 +6,9 @@ through a short career (a "run"): pick training each turn, manage stamina and
 mood, take random events, and race. Each run ends with a final race or a loss;
 unlocks carry over between runs.
 
-**Original IP only.** Do not use names, characters, art, music or story from
-Umamusume or any other existing game. Invent all characters and races.
+**Characters:** this is a personal, non-commercial fan project. The owner chose
+to use real Umamusume characters (Oguri Cap vs Tamamo Cross first), following
+Cinderella Gray. Character names live in `data/` JSON, not in code.
 
 ## Engine
 Godot 4.5+ with GDScript, GL Compatibility renderer, 1280x720 window.

@@ -1,6 +1,6 @@
 extends Control
-## Entry scene. Placeholder until the title screen exists.
+## Entry scene. For now it jumps straight into the first race prototype.
 
 
 func _ready() -> void:
-	print("Game started")
+	get_tree().change_scene_to_file.call_deferred("res://scenes/race/race.tscn")
