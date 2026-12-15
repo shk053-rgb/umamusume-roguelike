@@ -53,12 +53,13 @@
 	},
 	"musaka": {
 		"name": "Musaka",
-		"hair": "#6a4a8a",
-		"eyes": "#3a2a50",
-		"outfit": "#33384a",
-		"ears": true,
-		"long_hair": true,
-		"note": "placeholder colours, not checked"
+		"hair": "#b8b8b8",
+		"eyes": "#2a2a30",
+		"outfit": "#e0883a",
+		"ears": false,
+		"long_hair": false,
+		"note": "Genjiro Musaka: an old man, Kitahara's uncle, who becomes Oguri's trainer when she moves to the Central (Kitahara can't follow yet; Musaka looks after her 'until you come to the Central'). Straw hat, round sunglasses, loud aloha shirt, cane. Gruff but kind. He is a trainer, never a runner. Colours are placeholders.",
+		"role": "trainer"
 	},
 	"dicta": {
 		"name": "Dicta Striker",

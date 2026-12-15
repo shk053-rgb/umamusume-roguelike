@@ -153,6 +153,65 @@
 			"text": "I don't think I can win."
 		},
 		{
+			"look": "color",
+			"bg": "dorm",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				}
+			],
+			"narrate": "That night, dinner arrives. Oguri looks at it for a long time."
+		},
+		{
+			"say": "belno",
+			"text": "Oguri? ...You haven't touched your tray."
+		},
+		{
+			"say": "oguri",
+			"text": "I'm not hungry."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"narrate": "Belno goes quiet. Oguri has never said that before."
+		},
+		{
+			"say": "belno",
+			"text": "(whispering) That's the scariest thing I've ever heard."
+		},
+		{
+			"show": [
+				{
+					"id": "musaka",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"narrate": "Musaka taps his cane once, then twice, outside the door. He doesn't come in."
+		},
+		{
+			"say": "musaka",
+			"text": "Kid. When ya're ready to eat, the kitchen's open."
+		},
+		{
+			"hide": [
+				"musaka"
+			],
+			"narrate": "A long, quiet night. A cold tray. A window facing the track."
+		},
+		{
 			"choice": "(How do I handle this?)",
 			"options": [
 				{

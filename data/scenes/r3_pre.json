@@ -24,6 +24,44 @@
 					"expr": "neutral"
 				},
 				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "musaka",
+			"text": "Don't stare, kid. Warm up."
+		},
+		{
+			"say": "oguri",
+			"text": "I'm not staring. ...I'm studying."
+		},
+		{
+			"narrate": "Across the paddock, Tamamo is stretching with one leg over her shoulder. She is smaller than Oguri expected."
+		},
+		{
+			"say": "oguri",
+			"text": "(Her knees move like springs.)"
+		},
+		{
+			"say": "musaka",
+			"text": "(gruff) Tamamo never loses a head-on fight. Remember that."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you. I'll remember."
+		},
+		{
+			"narrate": "Tamamo catches her looking. She grins, hands behind her head, and starts to walk over."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
 					"id": "tamamo",
 					"at": "right",
 					"expr": "smile"

@@ -89,7 +89,7 @@
 					"look": "color",
 					"bg": "Tokyo racecourse",
 					"speaker": "Musaka",
-					"line": "Good. That earns you the Tenno Sho.",
+					"line": "Good. That earns ya the Tenno Sho, kid.",
 					"source": "guess"
 				},
 				{
@@ -105,7 +105,7 @@
 					"look": "bw",
 					"bg": "Tokyo racecourse",
 					"speaker": "Musaka",
-					"line": "You did not earn it. Not this time.",
+					"line": "Ya didn't earn it, kid. Not this time.",
 					"source": "guess",
 					"accent": "#3d7fe0"
 				}

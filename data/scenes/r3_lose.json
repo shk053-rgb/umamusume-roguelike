@@ -147,6 +147,43 @@
 			"narrate": "She is back at the dorm before she lets herself cry. Her first loss against an equal."
 		},
 		{
+			"bg": "tok",
+			"show": [
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"narrate": "Musaka is waiting at the end of the tunnel, cane in hand."
+		},
+		{
+			"say": "musaka",
+			"text": "Ya ran well, kid."
+		},
+		{
+			"say": "oguri",
+			"text": "I lost."
+		},
+		{
+			"say": "musaka",
+			"text": "Yep. That's the part that matters. Now what are ya gonna do about it?"
+		},
+		{
+			"say": "oguri",
+			"text": "...Eat something."
+		},
+		{
+			"say": "musaka",
+			"text": "Pah! Good. That's a start."
+		},
+		{
+			"hide": [
+				"musaka"
+			],
+			"narrate": "Belno is already at the cafeteria door with a tray. She doesn't say a word. Oguri doesn't need her to."
+		},
+		{
 			"hide": [
 				"tamamo"
 			],

@@ -119,7 +119,7 @@
 								}
 							],
 							"say": "musaka",
-							"text": "The foreigners will push. Stay patient."
+							"text": "The foreigners will push, kid. Stay patient. And eat something."
 						},
 						{
 							"hide": [
@@ -140,6 +140,51 @@
 					]
 				}
 			]
+		},
+		{
+			"narrate": "The night before, the two of them end up in the same waiting room. Neither of them says anything for a long time."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			]
+		},
+		{
+			"say": "tamamo",
+			"text": "...Ya nervous?"
+		},
+		{
+			"say": "oguri",
+			"text": "A little."
+		},
+		{
+			"say": "tamamo",
+			"text": "Good. Uchi's nervous too. Don't tell anyone."
+		},
+		{
+			"say": "oguri",
+			"text": "I won't. ...I'll win this time."
+		},
+		{
+			"say": "tamamo",
+			"text": "Not if I win first. Promise me ya won't lose to anyone else, though."
+		},
+		{
+			"say": "oguri",
+			"text": "I promise. And you?"
+		},
+		{
+			"say": "tamamo",
+			"text": "Hmph. Uchi promised first."
 		},
 		{
 			"bg": "tok",

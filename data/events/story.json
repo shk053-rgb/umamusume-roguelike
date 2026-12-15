@@ -418,12 +418,12 @@
 		{
 			"id": "musaka_advice",
 			"title": "Musaka's advice",
-			"text": "Musaka watches you from the rail, arms crossed. She is not smiling.",
+			"text": "Musaka watches you from the rail, leaning on his cane, straw hat tipped low. He hasn't said a word in ten minutes.",
 			"after_race": 2,
 			"options": [
 				{
 					"text": "Ask what she sees.",
-					"result": "'A runner who doesn't know why she runs.' It lands hard.",
+					"result": "'A runner who doesn't know why she runs, kid.' It lands hard.",
 					"effects": {
 						"resolve": 2,
 						"mood": -1
@@ -431,20 +431,20 @@
 				},
 				{
 					"text": "Thank her for the Okan chance.",
-					"result": "She nods once. It is the nicest thing she has done.",
+					"result": "'Pah. Don't thank me yet.' He tips his hat to hide a smile.",
 					"effects": {
 						"trust_musaka": 2
 					}
 				},
 				{
 					"text": "Keep running.",
-					"result": "She gives no comment. She stays all afternoon.",
+					"result": "He grunts, says nothing, and stays all afternoon with his cane planted.",
 					"effects": {
 						"resolve": 1
 					}
 				}
 			],
-			"source_note": "Musaka is the trainer who sets the Okan condition; this scene is game-only."
+			"source_note": "Musaka is Kitahara's uncle and Oguri's trainer at the Central (Sam's manga pages); this scene is game-only."
 		},
 		{
 			"id": "hometown_signs",

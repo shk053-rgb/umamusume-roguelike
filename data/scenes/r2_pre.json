@@ -29,6 +29,88 @@
 					"expr": "neutral"
 				},
 				{
+					"id": "belno",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "belno",
+			"text": "This is it! Tracen! Look at the track! Look at the cafeteria!"
+		},
+		{
+			"say": "oguri",
+			"text": "...It's very big."
+		},
+		{
+			"say": "belno",
+			"text": "You say that about everything."
+		},
+		{
+			"say": "oguri",
+			"text": "Everything here is bigger than home."
+		},
+		{
+			"narrate": "Rows of tall uniforms pass them in the courtyard. Nobody turns to look at the girl from Kasamatsu."
+		},
+		{
+			"say": "belno",
+			"text": "Don't worry. They will. I'm going to make sure of it!"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "An old man in a straw hat and round sunglasses leans on a cane at the gate. His aloha shirt is very loud."
+		},
+		{
+			"say": "musaka",
+			"text": "So you're the Kasamatsu girl. Name's Musaka. Kitahara's my nephew."
+		},
+		{
+			"say": "oguri",
+			"text": "Nice to meet you. Thank you for having me."
+		},
+		{
+			"say": "musaka",
+			"text": "Boy can't follow ya to the Central yet. License. So I'll look after ya, until he gets to the Central himself."
+		},
+		{
+			"say": "oguri",
+			"text": "...Thank you for everything, trainer!!"
+		},
+		{
+			"show": [
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "musaka",
+			"text": "Pah! Stop cryin', ya haven't done anything yet."
+		},
+		{
+			"hide": [
+				"belno"
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
 					"id": "teacher",
 					"at": "right",
 					"expr": "serious"
@@ -94,7 +176,7 @@
 				}
 			],
 			"say": "musaka",
-			"text": "Win the Mainichi Okan. Do that, and you earn a race against Tamamo Cross in the Fall Tenno Sho. That is the only road I can offer."
+			"text": "Hmph. Win the Mainichi Okan, kid, and ya get a race against Tamamo Cross in the Fall Tenno Sho. That's the only road I've got for ya."
 		},
 		{
 			"say": "oguri",
@@ -102,6 +184,55 @@
 		},
 		{
 			"narrate": "The name hits her a little harder than she expected."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "That evening, Oguri's phone buzzes. It's Kitahara, with his license textbook open behind him."
+		},
+		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "Okay! Training plan. Via phone. Is this allowed?"
+		},
+		{
+			"say": "oguri",
+			"text": "I think so."
+		},
+		{
+			"say": "kitahara",
+			"text": "Great. Run. Eat. Run again. ...I'm still working on the plan."
+		},
+		{
+			"say": "oguri",
+			"text": "That's a good plan."
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"narrate": "Across the track the next morning, a small figure with red ear covers is warming up alone. She runs low and fast, and she is very, very small."
+		},
+		{
+			"say": "oguri",
+			"text": "...That girl is quick."
+		},
+		{
+			"narrate": "She doesn't know it yet, but that's Tamamo Cross."
+		},
+		{
+			"narrate": "Oguri watches for a long time, and then her stomach growls and she has to leave."
 		},
 		{
 			"hide": [
