@@ -28,8 +28,8 @@ func _ready() -> void:
 	var lanes := VBoxContainer.new()
 	add_child(lanes)
 	_pad_nodes.append(lanes)
-	lanes.add_child(_button("▲", Vector2(58, 46), func() -> void: lane_pressed.emit(-1)))
-	lanes.add_child(_button("▼", Vector2(58, 46), func() -> void: lane_pressed.emit(1)))
+	lanes.add_child(_button("UP", Vector2(58, 46), func() -> void: lane_pressed.emit(-1)))
+	lanes.add_child(_button("DN", Vector2(58, 46), func() -> void: lane_pressed.emit(1)))
 	spurt.text = "SPURT\nhold J"
 	spurt.custom_minimum_size = Vector2(120, 96)
 	spurt.focus_mode = Control.FOCUS_NONE

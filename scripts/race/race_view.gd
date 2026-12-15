@@ -153,7 +153,7 @@ func _runner(u: RaceRunner, at: Vector2, s: float, lane_h: float, now: float, fo
 		draw_string(font, Vector2(at.x - 20, top - 18), "!", HORIZONTAL_ALIGNMENT_CENTER, 40, 26, GOLD)
 	if is_me and racing and sim.t < sim.lanes.gap_until:
 		var blink := int(now / 0.15) % 2 == 0
-		var arrow := "▲ GAP" if sim.lanes.gap_dir < 0 else "▼ GAP"
+		var arrow := "UP GAP" if sim.lanes.gap_dir < 0 else "DOWN GAP"
 		draw_string(font, Vector2(at.x + 6.0 * s, at.y + sim.lanes.gap_dir * lane_h), arrow, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, GREEN if blink else Color("#c8ffc8"))
 	if is_me:
 		for p in pops:
