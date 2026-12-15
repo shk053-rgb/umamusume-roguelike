@@ -1,0 +1,482 @@
+{
+	"_about": "Story event pool, 15 more events. Same shape as stamina/trust/mood.json. 'after_race' (not in the format yet): the event may only be drawn once this many races are done (0 = any time); the events picker needs a small filter on it. Effect keys beyond stamina/mood/trust_tamamo: resolve, trust_belno, trust_kitahara, trust_march, trust_musaka, trust_norn (GameState.add takes any key). 'source_note' says what is from the source; anything not backed is game-only. Also add \"story\" to EVENT_FILES in scripts/meta/meta.gd.",
+	"events": [
+		{
+			"id": "kitahara_nosebleed",
+			"title": "Kitahara's nosebleed",
+			"text": "Kitahara shows up to training with a tissue in his nose again.",
+			"after_race": 0,
+			"options": [
+				{
+					"text": "Hand him a tissue.",
+					"result": "He laughs, embarrassed, and gives you extra notes.",
+					"effects": {
+						"trust_kitahara": 1,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Pretend not to see.",
+					"result": "He is very grateful. You both get through the day.",
+					"effects": {
+						"trust_kitahara": 1
+					}
+				},
+				{
+					"text": "Ask what happened.",
+					"result": "He starts rambling about a wall. It takes a while.",
+					"effects": {
+						"mood": 1,
+						"stamina": -1
+					}
+				}
+			],
+			"source_note": "Running gag from the Kitahara wiki page."
+		},
+		{
+			"id": "kitahara_license_notes",
+			"title": "Trainer license notes",
+			"text": "Kitahara is studying for his national trainer license. His notes are all over the table.",
+			"after_race": 1,
+			"options": [
+				{
+					"text": "Quiz him on them.",
+					"result": "He gets half right. He is more determined than ever.",
+					"effects": {
+						"trust_kitahara": 2
+					}
+				},
+				{
+					"text": "Bring him a snack.",
+					"result": "He cries a little. The notes get food on them.",
+					"effects": {
+						"trust_kitahara": 1,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Leave him to study.",
+					"result": "Quiet respect. He works late.",
+					"effects": {
+						"resolve": 1
+					}
+				}
+			],
+			"source_note": "He studies for the license so he can follow Oguri to the central center."
+		},
+		{
+			"id": "belno_disguise_report",
+			"title": "Belno's report",
+			"text": "Belno shows up with a notebook full of rival data. She is wearing a fake mustache.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Study the notebook with her.",
+					"result": "The notes are sharp. You see your own form from the outside.",
+					"effects": {
+						"trust_belno": 2,
+						"stamina": 2
+					}
+				},
+				{
+					"text": "Ask about the mustache.",
+					"result": "'It's for the mission.' She will not elaborate.",
+					"effects": {
+						"mood": 1,
+						"trust_belno": 1
+					}
+				},
+				{
+					"text": "Tell her to rest.",
+					"result": "She looks tired. She sleeps for twelve hours.",
+					"effects": {
+						"trust_belno": 1,
+						"mood": 1
+					}
+				}
+			],
+			"source_note": "Belno scouts rivals and works out strategy; the disguise is the concept doc's joke."
+		},
+		{
+			"id": "belno_outfitter",
+			"title": "New shoes",
+			"text": "Belno's family runs a sports goods chain. She has brought a box of new shoes.",
+			"after_race": 1,
+			"options": [
+				{
+					"text": "Try them on.",
+					"result": "A perfect fit. Belno beams.",
+					"effects": {
+						"trust_belno": 1,
+						"stamina": 3
+					}
+				},
+				{
+					"text": "Keep the old ones.",
+					"result": "They are worn, but they are hers. Belno nods.",
+					"effects": {
+						"resolve": 1
+					}
+				},
+				{
+					"text": "Ask for a second pair.",
+					"result": "She laughs and hands over another.",
+					"effects": {
+						"mood": 1
+					}
+				}
+			],
+			"source_note": "Belno's family sells sports goods (Belno wiki page)."
+		},
+		{
+			"id": "cafeteria_all_trays",
+			"title": "Cafeteria challenge",
+			"text": "The Tracen cafeteria staff have been told about Oguri. They have prepared extra.",
+			"after_race": 1,
+			"options": [
+				{
+					"text": "Eat everything.",
+					"result": "Staff applause. She says thank you for the meal, twice.",
+					"effects": {
+						"stamina": 6,
+						"mood": 2
+					}
+				},
+				{
+					"text": "Eat a normal amount.",
+					"result": "A normal amount for her is still three trays.",
+					"effects": {
+						"stamina": 3
+					}
+				},
+				{
+					"text": "Share with a classmate.",
+					"result": "A new friend. The classmate gets very full.",
+					"effects": {
+						"trust_belno": 1,
+						"mood": 1
+					}
+				}
+			],
+			"source_note": "Oguri is a hearty eater (wiki)."
+		},
+		{
+			"id": "takoyaki_stand",
+			"title": "The takoyaki stand",
+			"text": "A takoyaki stand is outside the track. Tamamo is arguing with the vendor about sauce.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Take her side.",
+					"result": "'See? Even the country girl knows.' She is thrilled.",
+					"effects": {
+						"trust_tamamo": 2,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Order some and stay out of it.",
+					"result": "The vendor gives you extra. Tamamo glares, then eats one.",
+					"effects": {
+						"stamina": 3,
+						"trust_tamamo": 1
+					}
+				},
+				{
+					"text": "Admit you don't care about sauce.",
+					"result": "Tamamo is deeply offended and deeply amused.",
+					"effects": {
+						"trust_tamamo": -1,
+						"mood": 1
+					}
+				}
+			],
+			"source_note": "Tamamo is strict about takoyaki (wiki)."
+		},
+		{
+			"id": "scouting_tamamo",
+			"title": "Watching Tamamo race",
+			"text": "A race is on TV. Tamamo is running. Oguri cannot look away.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Study her form.",
+					"result": "You see how she moves her knees. It takes the rest of the night to describe.",
+					"effects": {
+						"resolve": 1,
+						"stamina": 2
+					}
+				},
+				{
+					"text": "Cheer anyway.",
+					"result": "She wins. You feel strange about it.",
+					"effects": {
+						"mood": 1,
+						"trust_tamamo": 1
+					}
+				},
+				{
+					"text": "Turn it off.",
+					"result": "The room is quiet. Your hands are not.",
+					"effects": {
+						"resolve": 2,
+						"mood": -1
+					}
+				}
+			],
+			"source_note": "Per the recap, Oguri watches Tamamo before the Tenno Sho. Exact scene unverified."
+		},
+		{
+			"id": "knee_massage",
+			"title": "Mom's massage",
+			"text": "A phone call from home. Your mom asks if you stretch every night.",
+			"after_race": 1,
+			"options": [
+				{
+					"text": "Tell her you do.",
+					"result": "She doesn't believe you. You stretch that night.",
+					"effects": {
+						"stamina": 3,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Tell her you'll start.",
+					"result": "She sounds proud. You start.",
+					"effects": {
+						"mood": 1,
+						"stamina": 2
+					}
+				},
+				{
+					"text": "Ask about the town.",
+					"result": "An hour of gossip. You hang up smiling.",
+					"effects": {
+						"mood": 2
+					}
+				}
+			],
+			"source_note": "Echoes Tamamo's mother's massages; Oguri's call home is game-only."
+		},
+		{
+			"id": "tamamo_siblings",
+			"title": "Tamamo's little siblings",
+			"text": "Two small kids are pulling Tamamo's jacket outside the gate.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Say hello.",
+					"result": "They stare. One hides behind Tamamo. She goes red.",
+					"effects": {
+						"trust_tamamo": 2
+					}
+				},
+				{
+					"text": "Give them a snack.",
+					"result": "They adore you. Tamamo pretends not to be happy.",
+					"effects": {
+						"trust_tamamo": 2,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Wait for them to leave.",
+					"result": "She doesn't notice you. She is busy being a big sister.",
+					"effects": {}
+				}
+			],
+			"source_note": "Tamamo is softer around her younger siblings (wiki)."
+		},
+		{
+			"id": "moving_to_tokyo",
+			"title": "Packing for Tokyo",
+			"text": "The Kasamatsu bus leaves tomorrow. Your bag is half empty.",
+			"after_race": 1,
+			"options": [
+				{
+					"text": "Take the old rope belt.",
+					"result": "A little piece of home goes with you.",
+					"effects": {
+						"mood": 1,
+						"resolve": 1
+					}
+				},
+				{
+					"text": "Leave a note for the team.",
+					"result": "Kitahara cries a bit when he reads it.",
+					"effects": {
+						"trust_kitahara": 2
+					}
+				},
+				{
+					"text": "Pack snacks.",
+					"result": "Only snacks. Belno has to repack the rest.",
+					"effects": {
+						"stamina": 3,
+						"trust_belno": 1
+					}
+				}
+			],
+			"source_note": "Oguri moves from Kasamatsu to Tracen (anime episode summaries)."
+		},
+		{
+			"id": "march_phone_call",
+			"title": "A call from March",
+			"text": "March calls to ask how you're doing. It is the shortest call of your life.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Tell her you're training hard.",
+					"result": "'Good.' She hangs up. She sounds happy.",
+					"effects": {
+						"trust_march": 2,
+						"resolve": 1
+					}
+				},
+				{
+					"text": "Ask how she's running.",
+					"result": "She talks for ten minutes about stride length.",
+					"effects": {
+						"trust_march": 1,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Admit you're nervous.",
+					"result": "'Don't be. You beat me.' She hangs up fast.",
+					"effects": {
+						"mood": 1,
+						"trust_march": 1
+					}
+				}
+			],
+			"source_note": "March vows to keep running (race 1 aftermath). Phone call is game-only."
+		},
+		{
+			"id": "norn_dance",
+			"title": "Norn's dance lesson",
+			"text": "Norn Ace turns up with a speaker and a dance routine she insists you learn.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Learn it.",
+					"result": "You step on her feet. It's still fun.",
+					"effects": {
+						"mood": 2,
+						"trust_norn": 2
+					}
+				},
+				{
+					"text": "Watch only.",
+					"result": "Her dancing is better than you thought. She's smug.",
+					"effects": {
+						"mood": 1,
+						"trust_norn": 1
+					}
+				},
+				{
+					"text": "Ask for a rice ball.",
+					"result": "'You're hopeless.' She hands one over.",
+					"effects": {
+						"stamina": 2,
+						"trust_norn": 1
+					}
+				}
+			],
+			"source_note": "Norn teaches Oguri to dance after losing to her (recap)."
+		},
+		{
+			"id": "dicta_late_night",
+			"title": "Dicta at the track",
+			"text": "Dicta Striker is running laps alone at midnight. She isn't smiling.",
+			"after_race": 3,
+			"options": [
+				{
+					"text": "Run beside her.",
+					"result": "You say nothing. She slows to match you.",
+					"effects": {
+						"resolve": 2,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Bring her water.",
+					"result": "'...Thanks.' She drinks it all.",
+					"effects": {
+						"mood": 1,
+						"resolve": 1
+					}
+				},
+				{
+					"text": "Leave her alone.",
+					"result": "Some runs are not for company.",
+					"effects": {}
+				}
+			],
+			"source_note": "Dicta fights through pain and rebounds partly inspired by Oguri (wiki)."
+		},
+		{
+			"id": "musaka_advice",
+			"title": "Musaka's advice",
+			"text": "Musaka watches you from the rail, arms crossed. She is not smiling.",
+			"after_race": 2,
+			"options": [
+				{
+					"text": "Ask what she sees.",
+					"result": "'A runner who doesn't know why she runs.' It lands hard.",
+					"effects": {
+						"resolve": 2,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Thank her for the Okan chance.",
+					"result": "She nods once. It is the nicest thing she has done.",
+					"effects": {
+						"trust_musaka": 2
+					}
+				},
+				{
+					"text": "Keep running.",
+					"result": "She gives no comment. She stays all afternoon.",
+					"effects": {
+						"resolve": 1
+					}
+				}
+			],
+			"source_note": "Musaka is the trainer who sets the Okan condition; this scene is game-only."
+		},
+		{
+			"id": "hometown_signs",
+			"title": "Signs from home",
+			"text": "A parcel arrives from Kasamatsu. Inside are the town's hand-painted signs.",
+			"after_race": 3,
+			"options": [
+				{
+					"text": "Hang them in your room.",
+					"result": "The whole dorm hears about it.",
+					"effects": {
+						"mood": 2,
+						"resolve": 1
+					}
+				},
+				{
+					"text": "Read them one by one.",
+					"result": "One says SNACKS. You take that personally.",
+					"effects": {
+						"mood": 1,
+						"stamina": 2
+					}
+				},
+				{
+					"text": "Put them away.",
+					"result": "They'd make you homesick. You keep them for after the race.",
+					"effects": {
+						"resolve": 1
+					}
+				}
+			],
+			"source_note": "Echoes the 'win it for the folks back home' beat; game-only."
+		}
+	]
+}
