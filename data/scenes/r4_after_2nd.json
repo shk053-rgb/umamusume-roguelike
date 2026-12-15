@@ -1,0 +1,127 @@
+{
+	"id": "r4_after_2nd",
+	"title": "Race 4 after (second): Japan Cup",
+	"next": "scene:r5_pre",
+	"source_note": "Game-only middle outcome between the win and the third-place slump. Manga lines: 'I thought you were done for!', 'Not over yet...!!'.",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "Oguri comes from the far outside and nearly catches the leaders. She finishes second, a hair behind."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "oguri",
+			"text": "Not over yet...!!"
+		},
+		{
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "tamamo",
+			"text": "I thought ya were done for!"
+		},
+		{
+			"say": "tamamo",
+			"text": "...Ya almost had it, though. Don't go quiet on me now."
+		},
+		{
+			"choice": "(How do I take second?)",
+			"options": [
+				{
+					"text": "\"Next time I'll win.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "There it is."
+						}
+					]
+				},
+				{
+					"text": "\"It hurts, but I want to run again.\"",
+					"effects": {
+						"mood": 1,
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Good. Hurtin' means ya care."
+						}
+					]
+				},
+				{
+					"text": "\"I'm hungry.\"",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Of course ya are. Come on, Uchi's buyin'."
+						}
+					]
+				}
+			]
+		},
+		{
+			"bg": "dorm",
+			"hide": [
+				"tamamo"
+			],
+			"show": [
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "belno",
+			"text": "You were so close! I counted. Two bodies' length! We can fix that!"
+		},
+		{
+			"hide": [
+				"belno"
+			],
+			"narrate": "No slump this time. The Arima Kinen is next."
+		}
+	]
+}

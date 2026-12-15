@@ -24,6 +24,7 @@ func _ready() -> void:
 	dialogue.advanced.connect(_run)
 	dialogue.chosen.connect(_on_chosen)
 	_queue = scene.steps.duplicate()
+	Meta.mark_scene_seen(GameState.scene_id)
 	_run()
 
 

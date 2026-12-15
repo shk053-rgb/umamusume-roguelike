@@ -1,8 +1,7 @@
 extends Control
 ## Codex: characters and races from data/codex.json. Unlocked entries show a portrait (or the
 ## race card) and can be clicked for the bio; locked ones are black silhouettes with "???".
-## There is no per-scene "seen" log in the save yet, so scene unlocks use what the save does
-## know: finished runs (any scene counts as seen) or the races done in the current run.
+## Scene unlocks use save.scenes_seen.
 
 const SILHOUETTE := {"hair": "#000000", "outfit": "#000000", "eyes": "#000000", "ears": true, "long_hair": true}
 const GENERIC := {"hair": "#8a8a98", "outfit": "#5a5e68", "eyes": "#3a3a48", "ears": true, "long_hair": true}
@@ -142,8 +141,13 @@ static func is_unlocked(e: Dictionary) -> bool:
 	return false
 
 
-## No scene log exists, so: any finished run counts everything; otherwise races done this run.
+## Uses save.scenes_seen (written by the VN player). Saves from before that list existed fall
+## back to: any finished run counts everything; otherwise the races done this run.
 static func scene_seen(id: String) -> bool:
+	if Meta.save.get("scenes_seen", []).has(id):
+		return true
+	if Meta.save.has("scenes_seen") and not Meta.save["scenes_seen"].is_empty():
+		return false
 	if int(Meta.save.get("runs", 0)) >= 1:
 		return true
 	var re := RegEx.create_from_string("^r(\\d)_")

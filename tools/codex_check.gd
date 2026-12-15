@@ -43,6 +43,25 @@ func _go() -> void:
 	_check(S.is_unlocked({"unlock": {"ending_seen_any": true}}), "after an ending: ending entry open")
 	_check(S.is_unlocked({"unlock": {"ending_seen": "cooked"}}), "ending_seen by short id")
 	_check(not S.is_unlocked({"unlock": {"ending_seen": "dominant"}}), "an unseen ending stays locked")
+	# scenes_seen and race-result gates
+	meta.save["scenes_seen"] = ["r2_pre"]
+	_check(S.scene_seen("r2_pre"), "scene in scenes_seen counts as seen")
+	_check(not S.scene_seen("r3_pre"), "scene not in scenes_seen is not seen once the list is in use")
+	meta.mark_scene_seen("r3_pre")
+	_check(S.scene_seen("r3_pre"), "mark_scene_seen adds a scene")
+	meta.results = {}
+	_check(not Gate.check("race4_won", meta.save), "gate: race4_won false before the race")
+	meta.record_race("japan_cup", true, false, 1)
+	_check(Gate.check("race4_won", meta.save), "gate: race4_won true after a win")
+	_check(Gate.check("race4_place <= 2", meta.save), "gate: race4_place <= 2 after a win")
+	meta.record_race("japan_cup", false, false, 2)
+	_check(Gate.check("race4_place <= 2 and not race4_won", meta.save), "gate: second place")
+	meta.record_race("japan_cup", false)
+	_check(not Gate.check("race4_place <= 2", meta.save), "gate: unknown place is false")
+	_check(Gate.check("not race4_won", meta.save), "gate: not race4_won after a loss")
+	meta.record_race("first_race_tamamo", true, true, 1)
+	_check(Gate.check("race3_dominant", meta.save), "gate: race3_dominant")
+	meta.results = {}
 	# the screen itself
 	var screen: Control = load("res://scenes/meta/codex_screen.tscn").instantiate()
 	root.add_child(screen)

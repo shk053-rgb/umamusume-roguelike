@@ -111,11 +111,22 @@ func race_number(race_id: String) -> int:
 
 
 ## Call after each race. `dominant` = won by a wide margin.
-func record_race(race_id: String, won: bool, dominant: bool = false) -> void:
+func record_race(race_id: String, won: bool, dominant: bool = false, place: int = -1) -> void:
 	results[race_number(race_id)] = {"won": won, "dominant": won and dominant}
+	if place > 0: ## finishing place (1 = win), for gates like "race4_place <= 2"
+		results[race_number(race_id)]["place"] = place
 	if won and race_number(race_id) == 3: ## remembered across runs, for "beat_tamamo_before" gates
 		save["flags"] = save.get("flags", {})
 		save["flags"]["beat_tamamo"] = true
+		SaveData.write(save)
+
+
+## Remembers that a story scene was shown (for the codex). Saved across runs.
+func mark_scene_seen(id: String) -> void:
+	var seen: Array = save.get("scenes_seen", [])
+	if id != "" and not seen.has(id):
+		seen.append(id)
+		save["scenes_seen"] = seen
 		SaveData.write(save)
 
 
