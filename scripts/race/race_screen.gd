@@ -32,7 +32,7 @@ var mute := Button.new()
 
 
 func _ready() -> void:
-	data = GameState.load_json("res://data/races/%s.json" % GameState.race_id)
+	data = GameState.load_json(GameState.race_path())
 	RaceLayout.build(self)
 	add_child(sfx)
 	cut.finished.connect(_on_cut_done)
@@ -47,8 +47,9 @@ func _ready() -> void:
 	react_pick.item_selected.connect(func(_i: int) -> void: start())
 	mood.drag_ended.connect(func(_changed: bool) -> void: start())
 	mute.pressed.connect(func() -> void:
-		sfx.muted = not sfx.muted
-		mute.text = "Sound off" if sfx.muted else "Sound on")
+		var bus := AudioServer.get_bus_index("SFX")
+		AudioServer.set_bus_mute(bus, not AudioServer.is_bus_mute(bus))
+		mute.text = "Sound off" if AudioServer.is_bus_mute(bus) else "Sound on")
 	_pick_story_difficulty()
 	start()
 
@@ -115,7 +116,7 @@ func _stride() -> void:
 	var g := sim.tap_stride()
 	if g == "":
 		return
-	sfx.play_sfx(g)
+	Audio.play(g)
 	var label := g.to_upper()
 	if g != "miss" and sim.stride.combo >= 4:
 		label += " x%d" % sim.stride.combo
@@ -150,6 +151,7 @@ func _process(dt: float) -> void:
 				mode = "race"
 				view.racing = true
 				view.announce(data.announcer.start)
+				Audio.play("start_gun")
 				_flash("OPENING")
 		"race":
 			var beat_before := floori(sim.t / float(sim.cfg.beat))
@@ -162,7 +164,7 @@ func _process(dt: float) -> void:
 					_finish()
 			if mode == "race":
 				if floori(sim.t / float(sim.cfg.beat)) > beat_before:
-					sfx.play_sfx("beat")
+					Audio.play("beat")
 				var call := caller.update(sim)
 				if call != "":
 					view.announce(call)
@@ -189,12 +191,12 @@ func _handle_events() -> void:
 		match e.k:
 			"burst":
 				_say(lines.burst, 1.0)
-				sfx.play_sfx("spurt")
+				Audio.play("burst")
 				view.shake = maxf(view.shake, 6.0)
 				view.announce(calls.burst)
-			"gap": sfx.play_sfx("gap")
+			"gap": Audio.play("gap")
 			"overtake":
-				sfx.play_sfx("overtake")
+				Audio.play("overtake")
 				view.pop("OVERTAKE!", Color("#7be07b"), 22)
 				view.shake = maxf(view.shake, 3.0)
 			"tired": _say(lines.tired, 2.0)
@@ -215,7 +217,7 @@ func _handle_events() -> void:
 			"fire":
 				mode = "cut"
 				dialogue.hide()
-				sfx.play_sfx("lightning")
+				Audio.play("white_lightning")
 				view.shake = 16.0
 				view.announce(calls.fire)
 				cut.begin(e)
@@ -244,6 +246,7 @@ func _on_chosen(key: String) -> void:
 func _finish() -> void:
 	mode = "done"
 	view.racing = false
+	Audio.play("finish")
 	sim.release_burst()
 	while sim.finish_order.size() < sim.runners.size() and sim.t < 200.0:
 		sim.done = false
@@ -254,7 +257,7 @@ func _finish() -> void:
 	var win := sim.me.fin < sim.tam.fin
 	view.announce(data.announcer.win if win else str(data.announcer.lose).format({"place": RaceHud._ordinal(sim.place_of_me())}))
 	if win:
-		sfx.play_sfx("win")
+		Audio.play("win")
 	results.show_result(sim, data)
 
 

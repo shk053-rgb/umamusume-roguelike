@@ -2,7 +2,7 @@
 	"id": "ending_dominant",
 	"title": "Ending: Dominant winner (secret)",
 	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
-	"next": "scene:opening_kasamatsu",
+	"next": "end:summary",
 	"backgrounds": {
 		"tok": {
 			"top": "#9fc4ea",

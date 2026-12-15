@@ -12,6 +12,7 @@ const NARRATOR_COL := Color("#ffd23f")
 var _who := Label.new()
 var _text := Label.new()
 var _choices := HBoxContainer.new()
+var _blip_at: int = 0 ## last character count that played a blip
 var waiting: bool = false ## True while a tap is needed to continue.
 var chars_per_sec: float = 70.0 ## Typewriter speed. Tapping shows the whole line at once.
 
@@ -42,6 +43,8 @@ func say(line: Array, wait: bool) -> void:
 	_who.modulate = TAMAMO_COL if who.begins_with("Tamamo") else (OGURI_COL if who != "" else NARRATOR_COL)
 	_text.text = line[1]
 	_text.visible_ratio = 0.0
+	chars_per_sec = Audio.text_cps()
+	_blip_at = 0
 	_clear_choices()
 	waiting = wait
 	offset_top = -150.0 if wait else -96.0 # quick in-race lines use a smaller box
@@ -68,6 +71,10 @@ func ask(line: Array, options: Array) -> void:
 func _process(dt: float) -> void:
 	if _text.visible_ratio < 1.0:
 		_text.visible_ratio += dt * chars_per_sec / maxf(1.0, _text.text.length())
+		var shown := int(_text.visible_ratio * _text.text.length())
+		if shown >= _blip_at + 3 and _text.visible_ratio < 1.0:
+			_blip_at = shown
+			Audio.play("blip")
 
 
 func tap() -> void:

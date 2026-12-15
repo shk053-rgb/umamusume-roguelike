@@ -1,0 +1,108 @@
+{
+	"_about": "Event pool. effects: stamina (race start), mood, trust_tamamo. Run stats carry across the run.",
+	"events": [
+		{
+			"id": "shared_track",
+			"title": "Same track",
+			"text": "Tamamo is warming up on the same lane. She says nothing.",
+			"options": [
+				{
+					"text": "Nod to her.",
+					"result": "A small nod back. Something unlocks.",
+					"effects": {
+						"trust_tamamo": 1
+					}
+				},
+				{
+					"text": "Ask her to race.",
+					"result": "She smirks. 'Not today.'",
+					"effects": {
+						"trust_tamamo": 1,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Look away.",
+					"result": "The air stays cold.",
+					"effects": {
+						"trust_tamamo": -1
+					}
+				}
+			]
+		},
+		{
+			"id": "dropped_towel",
+			"title": "The dropped towel",
+			"text": "Tamamo's towel lands at Oguri's feet.",
+			"options": [
+				{
+					"text": "Hand it back.",
+					"result": "'...Thanks.' It is almost a smile.",
+					"effects": {
+						"trust_tamamo": 1
+					}
+				},
+				{
+					"text": "Toss it over.",
+					"result": "A little rude. Tamamo notices.",
+					"effects": {
+						"trust_tamamo": -1,
+						"mood": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "rival_question",
+			"title": "She asks a question",
+			"text": "'What do you eat before a race?' Tamamo asks, as if it was nothing.",
+			"options": [
+				{
+					"text": "The truth: a lot.",
+					"result": "Tamamo almost laughs.",
+					"effects": {
+						"trust_tamamo": 1
+					}
+				},
+				{
+					"text": "A secret.",
+					"result": "Tamamo narrows her eyes.",
+					"effects": {
+						"trust_tamamo": 0,
+						"mood": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "fan_rumor",
+			"title": "A rumor",
+			"text": "A first-year says Tamamo thinks Oguri is just a glutton.",
+			"options": [
+				{
+					"text": "Laugh it off.",
+					"result": "Easy. Nothing happens.",
+					"effects": {
+						"mood": 1
+					}
+				},
+				{
+					"text": "Confront her.",
+					"result": "Tamamo is surprised you came. She hears you out.",
+					"effects": {
+						"trust_tamamo": 1,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Stew about it.",
+					"result": "The thought stays with you.",
+					"effects": {
+						"trust_tamamo": -1,
+						"mood": -1
+					}
+				}
+			]
+		}
+	]
+}

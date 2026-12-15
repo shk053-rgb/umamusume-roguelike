@@ -2,7 +2,7 @@
 	"id": "opening_kasamatsu",
 	"title": "Opening: Kasamatsu",
 	"source_note": "Events follow the anime's first episode. Wording is placeholder until Sam supplies real lines from the manga.",
-	"next": "race:first_race_tamamo",
+	"next": "scene:r1_pre",
 	"backgrounds": {
 		"regional_stands": {"top": "#9cc3e0", "bottom": "#4f7a4a", "label": "Regional track, the stands"},
 		"cafeteria": {"top": "#f0d9a8", "bottom": "#a07a50", "label": "Kasamatsu academy cafeteria"},

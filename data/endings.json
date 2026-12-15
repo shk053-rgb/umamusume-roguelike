@@ -1,17 +1,99 @@
 {
-	"note": "How to pick the ending after Race 5. Not wired in yet: the race code needs to record wins per race, and GameState needs a way to choose a scene from these rules.",
+	"note": "After Race 5 Meta.ending() walks 'rules' top to bottom, first match wins. Fields: min_wins/max_wins, won/lost (race numbers 1-5), min_resolve, min_trust_tamamo. 'awards' = upgrades the player may pick on the end screen. 'memory' = short line saved for the next run.",
 	"rules": [
-		{"scene": "ending_dominant", "needs": "won Race 3 (Tamamo) and won Race 5, wins >= 4, resolve and trust_tamamo high"},
-		{"scene": "ending_win_most", "needs": "wins >= 3"},
-		{"scene": "ending_win_few", "needs": "wins <= 2 and won Race 5 (underdog comeback)"},
-		{"scene": "ending_lose_most", "needs": "wins 1-2, lost Race 5"},
-		{"scene": "ending_cooked", "needs": "wins == 0 or only Race 1"}
+		{
+			"title": "Beyond the Zone",
+			"min_wins": 4,
+			"won": [
+				3,
+				5
+			],
+			"min_resolve": 3,
+			"min_trust_tamamo": 2,
+			"awards": 2,
+			"memory": "Last time I ran away from everyone. Tamamo wants a rematch.",
+			"scene": "ending_dominant"
+		},
+		{
+			"title": "The Gray Cinderella",
+			"min_wins": 3,
+			"awards": 1,
+			"memory": "I won most of the season. Tamamo is watching me closely now.",
+			"scene": "ending_win_most"
+		},
+		{
+			"title": "Close Enough to Touch",
+			"max_wins": 2,
+			"won": [
+				5
+			],
+			"awards": 1,
+			"memory": "I won a few, and the last one counted. I know I can beat her.",
+			"scene": "ending_win_few"
+		},
+		{
+			"title": "Left Behind",
+			"max_wins": 0,
+			"awards": 1,
+			"memory": "She beat me every time. Something has to change.",
+			"scene": "ending_cooked"
+		},
+		{
+			"title": "Left Behind",
+			"min_wins": 1,
+			"max_wins": 1,
+			"won": [
+				1
+			],
+			"lost": [
+				2,
+				3,
+				4,
+				5
+			],
+			"awards": 1,
+			"memory": "She beat me every time. Something has to change.",
+			"scene": "ending_cooked"
+		},
+		{
+			"title": "Almost Nothing",
+			"min_wins": 1,
+			"max_wins": 2,
+			"lost": [
+				5
+			],
+			"awards": 1,
+			"memory": "I barely won anything. I need to read her timing.",
+			"scene": "ending_lose_most"
+		}
 	],
 	"race_to_scene": {
-		"gold_junior_march": ["r1_win", "r1_lose"],
-		"mainichi_okan": ["r2_win", "r2_lose"],
-		"first_race_tamamo": ["r3_win", "r3_lose"],
-		"japan_cup": ["r4_after"],
-		"arima_kinen": ["r5_win", "r5_lose"]
-	}
+		"gold_junior_march": [
+			"r1_win",
+			"r1_lose"
+		],
+		"mainichi_okan": [
+			"r2_win",
+			"r2_lose"
+		],
+		"first_race_tamamo": [
+			"r3_win",
+			"r3_lose"
+		],
+		"japan_cup": [
+			"r4_after"
+		],
+		"arima_kinen": [
+			"r5_win",
+			"r5_lose"
+		]
+	},
+	"race_order": [
+		"gold_junior_march",
+		"mainichi_okan",
+		"first_race_tamamo",
+		"japan_cup",
+		"arima_kinen"
+	],
+	"dominant_lengths": 3
 }
