@@ -1,0 +1,115 @@
+{
+	"id": "inari_2",
+	"title": "Inari route 2: Showtime",
+	"route": "inari",
+	"source_note": "DRAFT, Inari One route (disabled, see data/routes.json). Outline from the concept doc: Inari is a chic Edo classmate with a white kitsune mask on the right side of her head, dislikes waiting in lines and flattery, wants to beat Oguri. Everything here is [guess] wording and beats except the facts just listed. Teaches the bluff cue: her visible flash before 'Showtime' is sometimes a feint; the player should watch her stamina, not the cue. Before the Mainichi Okan.",
+	"next": "scene:inari_3",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		},
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Tracen track, the week of the Mainichi Okan. Inari One is waiting in Oguri's lane, arms crossed, mask on her head.",
+			"bg": "trk",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "inari",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "inari",
+			"text": "You've been watching me, so I'll save you the trouble. Showtime."
+		},
+		{
+			"narrate": "She takes off down the straight. A white flash crosses her eyes, and she is suddenly three bodies ahead.",
+			"fx": [
+				{
+					"name": "speed_lines",
+					"dur": 1.0
+				}
+			]
+		},
+		{
+			"say": "inari",
+			"text": "That's the show! Gasp! Applaud!"
+		},
+		{
+			"say": "oguri",
+			"text": "...Wow. You're fast."
+		},
+		{
+			"say": "inari",
+			"text": "Obviously. But here's the secret, since I'm in a generous mood: sometimes I flash and don't go."
+		},
+		{
+			"say": "oguri",
+			"text": "Why would you tell me that?"
+		},
+		{
+			"say": "inari",
+			"text": "Because a bluff you can't fall for is just a pose. Where's the fun in that?"
+		},
+		{
+			"choice": "(How do I take that?)",
+			"options": [
+				{
+					"text": "\"Then I'll watch how tired you are, not the flash.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "inari",
+							"text": "...Huh. Hmph. That's a boring answer. It's also the right one. Don't tell anyone I said so."
+						}
+					]
+				},
+				{
+					"text": "\"I'll chase every flash.\"",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"say": "inari",
+							"text": "Oh, I'd love that! Run yourself ragged for my sake, darling."
+						}
+					]
+				},
+				{
+					"text": "\"Can we get takoyaki?\"",
+					"effects": {
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"say": "inari",
+							"text": "...You ask me that, now? In the middle of my speech? ...Fine. But I'm not waiting in line."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "She leaves with a swish of sleeves and a click of sandals. Oguri looks down the empty straight. The flash, she realizes, was the only thing she remembers."
+		}
+	]
+}

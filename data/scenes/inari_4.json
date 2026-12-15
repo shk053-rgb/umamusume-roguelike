@@ -1,0 +1,131 @@
+{
+	"id": "inari_4",
+	"title": "Inari route 4: The festival",
+	"route": "inari",
+	"source_note": "DRAFT, Inari One route (disabled, see data/routes.json). Outline from the concept doc: Inari is a chic Edo classmate with a white kitsune mask on the right side of her head, dislikes waiting in lines and flattery, wants to beat Oguri. Everything here is [guess] wording and beats except the facts just listed. Festival interlude from her likes (goldfish scooping, shooting stalls). Foreshadows beat 3: she is worried about fading from the spotlight. Last scene of the draft; it ends at the title until the route is built.",
+	"next": "title:",
+	"backgrounds": {
+		"festival": {
+			"top": "#2a1840",
+			"bottom": "#c8603a",
+			"label": "Summer festival street at night, paper lanterns and stalls"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "A summer festival, lanterns strung over narrow streets, drums somewhere in the dark. Inari One walks ahead, sandals clicking, mask pushed up on her head.",
+			"bg": "festival",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "inari",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "inari",
+			"text": "Rules for tonight! One: no talking about races. Two: no flattering me. Three: you carry the goldfish."
+		},
+		{
+			"say": "oguri",
+			"text": "Okay. Is there takoyaki?"
+		},
+		{
+			"say": "inari",
+			"text": "...You did that on purpose. Rule four: yes, there's takoyaki."
+		},
+		{
+			"narrate": "Goldfish scooping. Inari's paper scoop tears on her first try, her second, and her third. The old man at the stall pretends not to laugh."
+		},
+		{
+			"say": "inari",
+			"text": "It's the water. The water is cheating."
+		},
+		{
+			"narrate": "Oguri scoops one fish, very quietly, on the first try, and holds the bag out."
+		},
+		{
+			"say": "oguri",
+			"text": "Here. Thank you for taking me."
+		},
+		{
+			"say": "inari",
+			"text": "...Tch. Keep it. It matches your hair."
+		},
+		{
+			"narrate": "At the shooting stall, Inari hits every prize but the biggest one. The tin fox on the top shelf doesn't move."
+		},
+		{
+			"show": [
+				{
+					"id": "inari",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"say": "inari",
+			"text": "Funny. Ten shots, and I always hit the small ones."
+		},
+		{
+			"say": "inari",
+			"text": "You know what the Okan board looked like? Everyone looking at you. Even when I won, it was your name they said."
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"Your name sounded nicer.\"",
+					"effects": {
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"say": "inari",
+							"text": "...Liar. ...Thank you. ...Don't say it again."
+						}
+					]
+				},
+				{
+					"text": "\"Let's get the fox together.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "inari",
+							"text": "Together. Hmph. ...Fine. But I aim."
+						}
+					]
+				},
+				{
+					"text": "Say nothing and hold the goldfish.",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"narrate": "They stand there, listening to the drums. It turns out that is enough."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "The drums swell. Far off, fireworks start, and Inari tilts her head back to watch with the mask glowing white on the side of her face."
+		},
+		{
+			"say": "inari",
+			"text": "...Don't tell anyone I stood in a line for this."
+		},
+		{
+			"narrate": "(The route continues with the Spring Tenno Sho, her big win, and the first signs that the spotlight is starting to move on. Not written yet.)"
+		}
+	]
+}

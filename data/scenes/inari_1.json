@@ -1,0 +1,110 @@
+{
+	"id": "inari_1",
+	"title": "Inari route 1: The classmate",
+	"route": "inari",
+	"source_note": "DRAFT, Inari One route (disabled, see data/routes.json). Outline from the concept doc: Inari is a chic Edo classmate with a white kitsune mask on the right side of her head, dislikes waiting in lines and flattery, wants to beat Oguri. Everything here is [guess] wording and beats except the facts just listed. Beat 1: Inari teases Oguri at school, then notices her work ethic and quietly follows her to the track.",
+	"next": "scene:inari_2",
+	"backgrounds": {
+		"cafeteria": {
+			"top": "#f0e0c0",
+			"bottom": "#a08060",
+			"label": "Tracen cafeteria"
+		},
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		},
+		"dusk": {
+			"top": "#e8a070",
+			"bottom": "#40355a",
+			"label": "Track at dusk"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Tracen Academy, lunchtime. The cafeteria line goes all the way to the door, and Oguri is third from the front with two trays.",
+			"bg": "cafeteria",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				}
+			],
+			"say": "oguri",
+			"text": "Thank you for the meal."
+		},
+		{
+			"narrate": "Someone behind her sighs, loudly, in the way only a person who hates lines can."
+		},
+		{
+			"show": [
+				{
+					"id": "inari",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "inari",
+			"text": "Honestly. Twenty minutes for a bowl of rice. Is this a cafeteria or a pilgrimage?"
+		},
+		{
+			"say": "oguri",
+			"text": "It moves fast once you're at the front."
+		},
+		{
+			"say": "inari",
+			"text": "Oh, you're the Kasamatsu girl. The one who ran past the fence and got herself a legend."
+		},
+		{
+			"say": "oguri",
+			"text": "I just ran. Do you want some of my rice?"
+		},
+		{
+			"say": "inari",
+			"text": "...Don't flatter me with food. I'll take it, but don't flatter me."
+		},
+		{
+			"narrate": "She introduces herself with a flip of dark twin tails and a click of wooden sandals. Inari One, Edo-born, a white fox mask tilted over her right ear like a hat she forgot she was wearing."
+		},
+		{
+			"say": "inari",
+			"text": "Remember the name. In a year you'll be asked to sign my program."
+		},
+		{
+			"narrate": "The lunch bell rings. She is gone before Oguri finishes her second tray.",
+			"hide": [
+				"inari"
+			]
+		},
+		{
+			"bg": "dusk",
+			"hide": [
+				"inari"
+			],
+			"narrate": "Evening. Oguri runs her laps alone, low to the ground. She doesn't see the figure on the far railing, arms folded, mask pushed back, watching every stride."
+		},
+		{
+			"show": [
+				{
+					"id": "inari",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "inari",
+			"text": "...Tch. She's up before the sun, and she's still here at dusk."
+		},
+		{
+			"say": "inari",
+			"text": "(That isn't luck. That's work. I hate it when it's work.)"
+		},
+		{
+			"narrate": "Inari slips away before the last lap ends. Whatever she came to tease, she doesn't say."
+		}
+	]
+}

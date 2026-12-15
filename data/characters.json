@@ -152,5 +152,16 @@
 		"long_hair": false,
 		"note": "Aggressive overseas runner who elbows rivals out of position. Colours are placeholders; real art is assets/characters/michelle_my_baby/.",
 		"accent": "#d86a4a"
+	},
+	"inari": {
+		"name": "Inari One",
+		"hair": "#4a2f22",
+		"eyes": "#33a6a6",
+		"outfit": "#7a4aa0",
+		"ears": true,
+		"long_hair": true,
+		"accent": "#8a5ad0",
+		"look": "small, tall ears, dark brown twin tails, teal eyes, purple kimono-style uniform, rope choker, wooden sandals, white kitsune mask on the right side of the head",
+		"note": "Inari One (Inari route, draft): chic Edo classmate, a bit of a troublemaker; dislikes waiting in lines and flattery; wants to beat Oguri. Wiki look. Colours are placeholders; no art yet."
 	}
 }

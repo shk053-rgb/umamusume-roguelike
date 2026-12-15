@@ -73,6 +73,6 @@ func _target_exists(t: String) -> bool:
 	match p[0]:
 		"scene":
 			return FileAccess.file_exists("res://data/scenes/%s.json" % p[1])
-		"race", "ending", "end", "event":
+		"race", "ending", "end", "event", "title":
 			return true # races may reuse the Tamamo race; the rest are handled by GameState
 	return false

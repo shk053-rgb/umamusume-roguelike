@@ -56,3 +56,7 @@ Where they are used now: `opening_kasamatsu`, `r1_pre`, `r2_pre`, `r3_pre` (two)
 Branching on results: Race 4 uses gated `goto` steps at the top of `r4_after` to jump to `r4_after_win` or `r4_after_2nd`. Race 3 uses gated lines in `r3_lose` and `r3_win`.
 
 `save.scenes_seen` lists every scene the VN player has shown (across runs). The codex reads it.
+
+## Draft routes (disabled)
+
+`data/routes.json` lists the story routes and whether each is `enabled`. Everything is off for now. Scenes of a route carry `"route": "<id>"` and start with that route's prefix (`inari_1` to `inari_4` for the Inari One draft, from the concept doc outline). They are checked by `scene_check` and `vn_check` like any other scene (they are exempt from the "unreachable" warning) but nothing starts them until a route is enabled and the title / new-run flow reads `GameState.route_enabled(id)` and the route's `start`. All Inari wording is a guess; the facts used are her look, dislikes (lines, flattery) and that she wants to beat Oguri.
