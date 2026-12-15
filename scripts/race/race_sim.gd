@@ -29,6 +29,7 @@ var rattled: bool = false ## Tamamo flashed past: spurt works at reduced power.
 var shaken_until: float = -1.0
 var phase: int = 0
 var power_bonus: float = 0.0
+var tap_offset: float = 0.0 ## seconds the player usually taps late (calibration); taps are judged that much earlier
 var finish_order: Array[RaceRunner] = []
 var events: Array[Dictionary] = [] ## Things the screen should react to (lines, sounds, cutscene...).
 
@@ -59,7 +60,7 @@ func _init(data: Dictionary, seed_value: int) -> void:
 func tap_stride() -> String:
 	if done or tired:
 		return ""
-	var g := stride.tap(cfg, t)
+	var g := stride.tap(cfg, t - tap_offset)
 	if g != "":
 		events.append({"k": "stride", "grade": g, "combo": stride.combo, "tapped": true})
 	return g

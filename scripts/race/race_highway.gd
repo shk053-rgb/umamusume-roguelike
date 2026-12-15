@@ -48,14 +48,15 @@ func _draw() -> void:
 	var cy := h * 0.55
 	var hx := minf(150.0, w * 0.14)
 	var ring := minf(24.0, h * 0.24)
-	var pps := (w - hx - 20.0) / AHEAD
+	var pps := (w - hx - 20.0) / AHEAD * GameState.note_speed_mult() ## faster scroll shows fewer seconds
+	var bold := GameState.high_contrast_notes
 	var beat: float = sim.cfg.beat
 	draw_rect(Rect2(0, 0, w, h), Color("#0b140e"))
 	var band := BLUE if sim.holding else (GOLD if sim.phase >= 2 else Color.WHITE)
 	draw_rect(Rect2(0, cy - ring - 6.0, w, ring * 2.0 + 12.0), Color(band, 0.08))
 	var t := sim.t
 	var k := ceili(t / beat)
-	while k * beat < t + AHEAD:
+	while hx + (k * beat - t) * pps < w:
 		var gx := hx + (k * beat - t) * pps
 		draw_rect(Rect2(gx - 1.0, cy - ring - 6.0, 2.0, ring * 2.0 + 12.0), Color(1, 1, 1, 0.06))
 		k += 1
@@ -67,11 +68,15 @@ func _draw() -> void:
 			continue
 		var r := ring * (0.55 if n.off else 0.8)
 		var a := 0.3 if n.hit == "miss" else 1.0
+		if bold: ## high-contrast notes: white core, thick black outline
+			r *= 1.1
+			draw_circle(Vector2(x, cy), r + 3.0, Color(0, 0, 0, a))
 		if sim.holding:
-			draw_colored_polygon(PackedVector2Array([Vector2(x, cy - r), Vector2(x + r, cy), Vector2(x, cy + r), Vector2(x - r, cy)]), Color(BLUE, a))
+			draw_colored_polygon(PackedVector2Array([Vector2(x, cy - r), Vector2(x + r, cy), Vector2(x, cy + r), Vector2(x - r, cy)]), Color(Color.WHITE if bold else BLUE, a))
 		else:
-			draw_circle(Vector2(x, cy), r, Color(Color("#fff6d6") if n.off else GOLD, a))
-			draw_arc(Vector2(x, cy), r, 0.0, TAU, 24, Color(0, 0, 0, 0.35 * a), 2.0)
+			var fill := (Color.WHITE if n.off else Color("#ffe000")) if bold else (Color("#fff6d6") if n.off else GOLD)
+			draw_circle(Vector2(x, cy), r, Color(fill, a))
+			draw_arc(Vector2(x, cy), r, 0.0, TAU, 24, Color(0, 0, 0, (1.0 if bold else 0.35) * a), 4.0 if bold else 2.0)
 	for b in _bursts:
 		var q: float = b.t / 0.3
 		draw_arc(Vector2(hx, cy), ring + q * 26.0, 0.0, TAU, 40, Color(GOLD if b.g == "perfect" else Color.WHITE, 1.0 - q), 4.0)

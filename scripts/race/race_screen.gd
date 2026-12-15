@@ -91,6 +91,7 @@ func start() -> void:
 	caller = RaceAnnouncer.new(data, race_id)
 	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
 	_fires_shown = false
+	sim.tap_offset = GameState.timing_offset_ms / 1000.0
 	view.sim = sim
 	highway.sim = sim
 	highway.racing = false
