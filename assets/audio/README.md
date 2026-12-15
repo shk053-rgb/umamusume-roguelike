@@ -17,8 +17,8 @@ With no file, a quiet generated beep plays instead (music stays silent). Code: `
 | `overtake.ogg` | Oguri takes the gap | quick rising two-note |
 | `win.ogg` | Oguri wins the race | short fanfare |
 
-## music/ (called with `Audio.play_music("<name>")`, no calls wired in yet)
-`title`, `story`, `race`, `race_final` (last stretch), `ending`. Loop them.
+## music/ (`Audio.play_music("<name>")`, wired in `GameState.go_to` and the race screen)
+`story` (title, VN, events), `race` (120 BPM), `big_moment` (White Lightning, Zone, endings), `victory` and `defeat` (stings, play once). Others loop. `Audio.start_crowd()` / `stop_crowd()` run `sfx/crowd_loop` under races, and every button plays `sfx/click`. Sources and BPM: `CREDITS.md`.
 
 ## Settings
 Music and SFX volumes and text speed are on the title screen > Settings and saved in the save file.

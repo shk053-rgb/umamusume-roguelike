@@ -184,6 +184,7 @@ func _process(dt: float) -> void:
 				view.racing = true
 				view.announce(caller.line("start", sim))
 				Audio.play("start_gun")
+				Audio.start_crowd()
 				_flash("OPENING")
 		"race":
 			var beat_before := floori(sim.t / float(sim.cfg.beat))
@@ -259,12 +260,14 @@ func _handle_events() -> void:
 				_show_panels("fires", func() -> void: _say(lines.get("kick", lines.cue2), 1.8))
 			"zone":
 				view.pop("THE ZONE", Color("#9fd0ff"), 26)
+				Audio.play_music("big_moment")
 				_show_panels("zone", func() -> void: _say(["Oguri Cap", "(...Quiet. I can hear my own heartbeat.)"], 2.0))
 			"phase": _start_beat(int(e.n))
 			"fire":
 				mode = "cut"
 				dialogue.hide()
 				Audio.play("white_lightning")
+				Audio.play_music("big_moment")
 				view.shake = 16.0
 				view.announce(caller.line("fire", sim))
 				cut.begin(e)
@@ -334,6 +337,7 @@ func _finish() -> void:
 	mode = "done"
 	view.racing = false
 	Audio.play("finish")
+	Audio.stop_crowd()
 	sim.release_burst()
 	while sim.finish_order.size() < sim.runners.size() and sim.t < 200.0:
 		sim.done = false
@@ -343,8 +347,8 @@ func _finish() -> void:
 	dialogue.hide()
 	var win := sim.place_of_me() == 1
 	view.announce(caller.line("win" if win else "lose", sim))
-	if win:
-		Audio.play("win")
+	Audio.play("win")
+	Audio.play_music("victory" if win else "defeat")
 	_show_panels("finish_win" if sim.place_of_me() == 1 else "finish_lose", func() -> void: results.show_result(sim, data, race_id))
 
 
