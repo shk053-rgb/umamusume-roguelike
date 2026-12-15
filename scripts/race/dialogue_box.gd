@@ -13,6 +13,7 @@ var _who := Label.new()
 var _text := Label.new()
 var _choices := HBoxContainer.new()
 var waiting: bool = false ## True while a tap is needed to continue.
+var chars_per_sec: float = 70.0 ## Typewriter speed. Tapping shows the whole line at once.
 
 
 func _ready() -> void:
@@ -40,6 +41,7 @@ func say(line: Array, wait: bool) -> void:
 	_who.text = who
 	_who.modulate = TAMAMO_COL if who.begins_with("Tamamo") else (OGURI_COL if who != "" else NARRATOR_COL)
 	_text.text = line[1]
+	_text.visible_ratio = 0.0
 	_clear_choices()
 	waiting = wait
 	show()
@@ -50,7 +52,7 @@ func ask(line: Array, options: Array) -> void:
 	say(line, false)
 	for o: Array in options:
 		var b := Button.new()
-		b.text = "%s\n%s" % [o[1], o[2]]
+		b.text = str(o[1]) if str(o[2]) == "" else "%s\n%s" % [o[1], o[2]]
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(240, 56)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -61,8 +63,15 @@ func ask(line: Array, options: Array) -> void:
 		_choices.add_child(b)
 
 
+func _process(dt: float) -> void:
+	if _text.visible_ratio < 1.0:
+		_text.visible_ratio += dt * chars_per_sec / maxf(1.0, _text.text.length())
+
+
 func tap() -> void:
-	if waiting:
+	if _text.visible_ratio < 1.0:
+		_text.visible_ratio = 1.0
+	elif waiting:
 		waiting = false
 		advanced.emit()
 

@@ -1,6 +1,6 @@
 extends Control
-## Entry scene. For now it jumps straight into the first race prototype.
+## Entry scene. Starts a new run: the opening story scene, then the first race.
 
 
 func _ready() -> void:
-	get_tree().change_scene_to_file.call_deferred("res://scenes/race/race.tscn")
+	GameState.start_run()

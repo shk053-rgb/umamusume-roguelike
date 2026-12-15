@@ -1,0 +1,9 @@
+{
+	"oguri": {"name": "Oguri Cap", "hair": "#dfe3ea", "eyes": "#3d7fe0", "outfit": "#e4e6ee", "ears": true, "long_hair": true},
+	"belno": {"name": "Belno Light", "hair": "#c58a4a", "eyes": "#6a4a2a", "outfit": "#e4e6ee", "ears": true, "long_hair": true, "note": "colours are placeholders, not checked against the source"},
+	"march": {"name": "Fujimasa March", "hair": "#3b3448", "eyes": "#b0402a", "outfit": "#e4e6ee", "ears": true, "long_hair": true, "note": "colours are placeholders, not checked against the source"},
+	"kitahara": {"name": "Kitahara", "hair": "#2b2522", "eyes": "#3a2a20", "outfit": "#5b5e66", "ears": false, "long_hair": false},
+	"announcer": {"name": "Announcer"},
+	"classmate": {"name": "Classmate"},
+	"tamamo": {"name": "Tamamo Cross", "hair": "#f5f7fb", "eyes": "#2f6fd6", "outfit": "#1f6fe0", "ears": true, "long_hair": true}
+}
