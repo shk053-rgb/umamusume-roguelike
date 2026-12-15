@@ -38,9 +38,11 @@ func _ready() -> void:
 	for i in VOICES:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"
+		p.playback_type = AudioServer.PLAYBACK_TYPE_STREAM ## generated sounds cannot use the web "sample" mode
 		add_child(p)
 		_sfx_players.append(p)
 	_music_player.bus = "Music"
+	_music_player.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 	add_child(_music_player)
 	settings.merge(Meta.save.get("settings", {}), true)
 	apply()

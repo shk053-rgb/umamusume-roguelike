@@ -106,7 +106,7 @@ func toggle_backlog() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_L:
+	if e.is_action_pressed("backlog") and not e.is_echo():
 		toggle_backlog()
 		return
 	if backlog.visible: ## reading the log: Esc closes it, nothing else advances the story
@@ -117,7 +117,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP:
 		backlog.show_log(log_lines)
 		return
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER]:
+	if e.is_action_pressed("advance") and not e.is_echo():
 		dialogue.tap()
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		dialogue.tap()

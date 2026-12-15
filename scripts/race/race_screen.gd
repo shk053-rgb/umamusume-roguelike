@@ -1,8 +1,8 @@
 extends Control
 ## First race vs Tamamo. Builds the screen and runs the flow:
 ## intro talk -> countdown -> Opening (2x speed) -> beat -> Middle -> beat -> Final stretch -> results.
-## Controls: STRIDE on the beat (Space/F/Enter or tap the track), lanes (W/S or arrows),
-## hold SPURT once (J or Shift).
+## Controls (actions are set up in scripts/meta/controls.gd): STRIDE on the beat (Space/F/Enter, A,
+## or tap), lanes (W/S, arrows, d-pad), hold SPURT once (J/Shift, B/RT). Touch devices get TouchPad.
 
 const REACT_LEVELS := [["Never (fixed timing)", 0.0], ["Sometimes (first race)", 0.25], ["Often", 0.5], ["Always (hard)", 1.0]]
 const STEP := 1.0 / 60.0
@@ -58,6 +58,8 @@ func _ready() -> void:
 	hud.burst_down.connect(_down)
 	hud.burst_up.connect(_up)
 	view.gui_input.connect(_on_view_input)
+	if Controls.touch_enabled():
+		_add_touch_pad()
 	results.again.connect(start)
 	react_pick.item_selected.connect(func(_i: int) -> void: start())
 	mood.drag_ended.connect(func(_changed: bool) -> void: start())
@@ -105,20 +107,28 @@ func start() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if not e is InputEventKey or e.echo:
+	if e is InputEventMouseButton or e is InputEventScreenTouch or e.is_echo():
 		return
-	match e.keycode:
-		KEY_SPACE, KEY_F, KEY_ENTER:
-			if e.pressed:
-				_stride()
-		KEY_J, KEY_SHIFT:
-			_down() if e.pressed else _up()
-		KEY_W, KEY_UP:
-			if e.pressed:
-				_lane(-1)
-		KEY_S, KEY_DOWN:
-			if e.pressed:
-				_lane(1)
+	if e.is_action_pressed("stride"):
+		_stride()
+	elif e.is_action_pressed("lane_up"):
+		_lane(-1)
+	elif e.is_action_pressed("lane_down"):
+		_lane(1)
+	elif Input.is_action_just_pressed("spurt"):
+		_down()
+	elif Input.is_action_just_released("spurt"):
+		_up()
+
+
+func _add_touch_pad() -> void:
+	var pad := TouchPad.new()
+	add_child(pad)
+	pad.stride.connect(_stride)
+	pad.lane.connect(_lane)
+	pad.spurt_down.connect(_down)
+	pad.spurt_up.connect(_up)
+	hud.set_buttons_visible(false) ## the big on-screen buttons replace the small ones
 
 
 func _on_view_input(e: InputEvent) -> void:

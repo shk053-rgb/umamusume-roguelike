@@ -18,6 +18,7 @@ var _info := Label.new()
 var _note := Label.new()
 var _bars := Control.new()
 var spurt := Button.new()
+var _pad_nodes: Array[Control] = [] ## the lane / STRIDE / SPURT buttons
 
 
 func _ready() -> void:
@@ -34,15 +35,24 @@ func _ready() -> void:
 	left.add_child(_note)
 	var lanes := VBoxContainer.new()
 	add_child(lanes)
+	_pad_nodes.append(lanes)
 	lanes.add_child(_button("▲", Vector2(60, 44), func() -> void: lane_pressed.emit(-1)))
 	lanes.add_child(_button("▼", Vector2(60, 44), func() -> void: lane_pressed.emit(1)))
-	add_child(_button("STRIDE\n(Space)", Vector2(150, 92), func() -> void: stride_pressed.emit()))
+	var stride_button := _button("STRIDE\n(Space)", Vector2(150, 92), func() -> void: stride_pressed.emit())
+	add_child(stride_button)
+	_pad_nodes.append(stride_button)
 	spurt.text = "HOLD\nSPURT (J)"
 	spurt.custom_minimum_size = Vector2(130, 92)
 	spurt.focus_mode = Control.FOCUS_NONE
 	spurt.button_down.connect(func() -> void: burst_down.emit())
 	spurt.button_up.connect(func() -> void: burst_up.emit())
 	add_child(spurt)
+	_pad_nodes.append(spurt)
+
+
+func set_buttons_visible(on: bool) -> void:
+	for n in _pad_nodes:
+		n.visible = on
 
 
 func _button(text: String, min_size: Vector2, on_down: Callable) -> Button:

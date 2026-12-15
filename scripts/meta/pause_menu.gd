@@ -31,7 +31,7 @@ func is_open() -> bool:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ESCAPE, KEY_P]:
+	if e.is_action_pressed("pause") and not e.is_echo():
 		if is_open():
 			close()
 		elif _in_game():
@@ -65,7 +65,7 @@ func _clear() -> void:
 func _main_page() -> void:
 	_clear()
 	_label("Paused", 34)
-	_button("Resume", close)
+	_button("Resume", close).grab_focus() ## so a gamepad can pick right away
 	_button("Settings", _settings_page)
 	_button("Quit to title", _quit)
 
@@ -90,9 +90,10 @@ func _label(text: String, size: int) -> void:
 	_box.add_child(l)
 
 
-func _button(text: String, fn: Callable) -> void:
+func _button(text: String, fn: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(0, 48)
 	b.pressed.connect(fn)
 	_box.add_child(b)
+	return b

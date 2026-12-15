@@ -58,7 +58,7 @@ func ask(line: Array, options: Array) -> void:
 	for o: Array in options:
 		var b := Button.new()
 		b.text = str(o[1]) if str(o[2]) == "" else "%s\n%s" % [o[1], o[2]]
-		b.focus_mode = Control.FOCUS_NONE
+		b.focus_mode = Control.FOCUS_ALL
 		b.custom_minimum_size = Vector2(240, 56)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
@@ -66,6 +66,8 @@ func ask(line: Array, options: Array) -> void:
 			hide()
 			chosen.emit(o[0]))
 		_choices.add_child(b)
+		if Controls.gamepad_connected() and _choices.get_child_count() == 1:
+			b.grab_focus.call_deferred() ## a gamepad can pick with the d-pad and A
 
 
 func _process(dt: float) -> void:
