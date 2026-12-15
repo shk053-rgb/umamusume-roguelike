@@ -43,23 +43,6 @@
 			"scene": "ending_cooked"
 		},
 		{
-			"title": "Left Behind",
-			"min_wins": 1,
-			"max_wins": 1,
-			"won": [
-				1
-			],
-			"lost": [
-				2,
-				3,
-				4,
-				5
-			],
-			"awards": 1,
-			"memory": "She beat me every time. Something has to change.",
-			"scene": "ending_cooked"
-		},
-		{
 			"title": "Almost Nothing",
 			"min_wins": 1,
 			"max_wins": 2,

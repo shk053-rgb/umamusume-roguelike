@@ -85,7 +85,7 @@ func judge(cfg: Dictionary, grade: String, note: Dictionary) -> String:
 		mom -= float(cfg.miss_loss) if tapped else float(cfg.get("auto_miss_loss", 0.035))
 		combo = 0
 		gauge -= float(g.miss)
-	mom = clampf(mom, 0.0, 1.0)
+	mom = clampf(mom, float(cfg.get("mom_floor", 0.0)), 1.0)
 	gauge = clampf(gauge, 0.0, 100.0)
 	max_combo = maxi(max_combo, combo)
 	stats[grade] += 1
@@ -93,7 +93,7 @@ func judge(cfg: Dictionary, grade: String, note: Dictionary) -> String:
 
 
 func decay(cfg: Dictionary, dt: float) -> void:
-	mom = maxf(0.0, mom - float(cfg.mom_decay) * dt)
+	mom = maxf(float(cfg.get("mom_floor", 0.0)), mom - float(cfg.mom_decay) * dt) ## mom_floor: beginner safety net
 
 
 func taps() -> int:
