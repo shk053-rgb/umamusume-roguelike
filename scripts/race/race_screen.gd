@@ -1,7 +1,7 @@
 extends Control
 ## First race vs Tamamo. Builds the screen and runs the flow:
-## intro talk -> countdown -> Opening (2x speed) -> beat -> Middle -> beat -> Final stretch -> results.
-## Controls (actions are set up in scripts/meta/controls.gd): STRIDE on the beat (Space/F/Enter, A,
+## intro talk -> countdown -> Opening -> beat -> Middle -> beat -> Final stretch -> results.
+## Controls (actions are set up in scripts/meta/controls.gd): STRIDE on each note (Space/F/Enter, A,
 ## or tap), lanes (W/S, arrows, d-pad), hold SPURT once (J/Shift, B/RT). Touch devices get TouchPad.
 
 const REACT_LEVELS := [["Never (fixed timing)", 0.0], ["Sometimes (first race)", 0.25], ["Often", 0.5], ["Always (hard)", 1.0]]
@@ -26,6 +26,7 @@ var _queue: Array = []
 var _queue_done: Callable
 
 var view := RaceView.new()
+var highway := RaceHighway.new()
 var dialogue := DialogueBox.new()
 var hud := RaceHud.new()
 var results := RaceResults.new()
@@ -91,6 +92,8 @@ func start() -> void:
 	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
 	_fires_shown = false
 	view.sim = sim
+	highway.sim = sim
+	highway.racing = false
 	hud.sim = sim
 	cut.setup(self)
 	view.cam = 0.0
@@ -141,19 +144,18 @@ func _stride() -> void:
 		dialogue.tap()
 		return
 	if mode == "tut": ## the paused tutorial prompt waits for the first STRIDE tap
-		mode = "race"
+		_resume()
 		dialogue.hide()
+		return
 	if mode != "race":
 		return
-	var g := sim.tap_stride()
-	if g == "":
-		return
-	Audio.play(g)
-	var label := g.to_upper()
-	if g != "miss" and sim.stride.combo >= 4:
-		label += " x%d" % sim.stride.combo
-	var col := Color("#ff8a80") if g == "miss" else (Color("#ffd23f") if g == "perfect" else Color.WHITE)
-	view.pop(label, col, 20 if g == "perfect" else 16)
+	sim.tap_stride() ## the judgment shows through the "stride" event
+
+
+## Back to racing after a pause; notes due in the next beat are dropped so nobody gets a free MISS.
+func _resume() -> void:
+	mode = "race"
+	sim.stride.clear_until(sim.t + float(sim.cfg.beat))
 
 
 func _lane(dir: int) -> void:
@@ -182,12 +184,14 @@ func _process(dt: float) -> void:
 			if count <= 0.0:
 				mode = "race"
 				view.racing = true
+				highway.racing = true
 				view.announce(caller.line("start", sim))
 				Audio.play("start_gun")
 				_flash("OPENING")
 		"race":
 			var beat_before := floori(sim.t / float(sim.cfg.beat))
-			acc += dt * (2.0 if sim.phase == 0 else 1.0)
+			var half_before := floori(sim.t * 2.0 / float(sim.cfg.beat))
+			acc += dt
 			while acc >= STEP and mode == "race":
 				sim.step(STEP)
 				acc -= STEP
@@ -196,7 +200,9 @@ func _process(dt: float) -> void:
 					_finish()
 			if mode == "race":
 				if floori(sim.t / float(sim.cfg.beat)) > beat_before:
-					Audio.play("beat")
+					_music_beat(floori(sim.t / float(sim.cfg.beat)))
+				elif floori(sim.t * 2.0 / float(sim.cfg.beat)) > half_before:
+					Audio.play("hat")
 				var call := caller.update(sim)
 				if call != "":
 					view.announce(call)
@@ -226,11 +232,26 @@ func _handle_events() -> void:
 	var lines: Dictionary = data.race_lines
 	for e: Dictionary in sim.events:
 		match e.k:
+			"stride":
+				highway.judge(e.grade)
+				Audio.play(e.grade)
+				if e.combo in [10, 25, 50, 100]:
+					view.pop("%d COMBO!" % e.combo, Color("#ffd23f"), 22)
 			"burst":
 				_say(lines.burst, 1.0)
 				Audio.play("burst")
-				view.shake = maxf(view.shake, 6.0)
+				view.shake = maxf(view.shake, 10.0)
+				view.flash = 0.6
+				_flash("SPURT!", ["power %d%%" % roundi(float(e.power) * 100.0)])
 				view.announce(caller.line("burst", sim))
+			"release":
+				if e.kind == "perfect":
+					Audio.play("release")
+					view.flash = 0.4
+					_flash("PERFECT RELEASE", ["half the cost back, full momentum"])
+				elif e.kind == "overrun":
+					Audio.play("overrun")
+					view.pop("OVERRUN", Color("#ff8a80"), 22)
 			"gap": Audio.play("gap")
 			"overtake":
 				Audio.play("overtake")
@@ -281,7 +302,7 @@ func _show_panels(moment: String, then: Callable) -> void:
 	var list := RaceExtras.panels(race_id, moment)
 	if list.is_empty():
 		if mode != "done":
-			mode = "race"
+			_resume()
 		then.call()
 		return
 	var was_done := mode == "done"
@@ -291,7 +312,10 @@ func _show_panels(moment: String, then: Callable) -> void:
 	_play(list, func() -> void:
 		bw.hide()
 		view.frozen = false
-		mode = "done" if was_done else "race"
+		if was_done:
+			mode = "done"
+		else:
+			_resume()
 		then.call())
 
 
@@ -326,13 +350,14 @@ func _on_chosen(key: String) -> void:
 	sim.choose(data.choices[key])
 	if not pressed:
 		sim.release_burst()
-	mode = "race"
+	_resume()
 	_flash(beat_data.name)
 
 
 func _finish() -> void:
 	mode = "done"
 	view.racing = false
+	highway.racing = false
 	Audio.play("finish")
 	sim.release_burst()
 	while sim.finish_order.size() < sim.runners.size() and sim.t < 200.0:
@@ -348,14 +373,24 @@ func _finish() -> void:
 	_show_panels("finish_win" if sim.place_of_me() == 1 else "finish_lose", func() -> void: results.show_result(sim, data, race_id))
 
 
+## The race music for now: a kick on every beat, a snare on the off beats in the
+## final stretch, and a rising blip while the spurt is held. Real music can replace it.
+func _music_beat(n: int) -> void:
+	Audio.play("kick")
+	if sim.phase >= 2 and n % 2 == 1:
+		Audio.play("snare")
+	if sim.holding:
+		Audio.play("spurt_note")
+
+
 func _say(line: Array, secs: float) -> void:
 	dialogue.say(line, false)
 	line_timer = secs
 
 
-func _flash(text: String) -> void:
+func _flash(text: String, sub: PackedStringArray = []) -> void:
 	view.overlay = text
-	view.sub_lines = []
+	view.sub_lines = sub
 	overlay_timer = 1.1
 
 

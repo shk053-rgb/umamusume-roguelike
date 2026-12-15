@@ -22,11 +22,12 @@ static func build(s: Control) -> void:
 	s.view.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s.view.clip_contents = true
 	col.add_child(s.view)
+	s.view.add_child(s.highway)
 	s.dialogue.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	s.dialogue.offset_left = 12
 	s.dialogue.offset_right = -12
-	s.dialogue.offset_top = -150
-	s.dialogue.offset_bottom = -12
+	s.dialogue.offset_top = -150 - RaceHighway.HEIGHT
+	s.dialogue.offset_bottom = -12 - RaceHighway.HEIGHT
 	s.dialogue.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	s.view.add_child(s.dialogue)
 	col.add_child(s.hud)

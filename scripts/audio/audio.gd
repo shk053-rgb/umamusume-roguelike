@@ -19,8 +19,14 @@ const PLACEHOLDERS := {
 	"gap": [990.0, 990.0, 0.08, 0.0, 0.08],
 	"overtake": [660.0, 1100.0, 0.18, 0.0, 0.14],
 	"win": [523.0, 1046.0, 0.6, 0.0, 0.18],
+	"kick": [150.0, 45.0, 0.16, 0.0, 0.4],
+	"hat": [8000.0, 8000.0, 0.03, 1.0, 0.04],
+	"snare": [260.0, 180.0, 0.12, 0.8, 0.14],
+	"spurt_note": [988.0, 1175.0, 0.1, 0.0, 0.06],
+	"release": [784.0, 1568.0, 0.4, 0.0, 0.2],
+	"overrun": [120.0, 80.0, 0.4, 0.3, 0.2],
 }
-const VOICES := 6 ## sounds that can overlap (a stride tick on top of the spurt whoosh)
+const VOICES := 10 ## sounds that can overlap (a stride tick on top of the spurt whoosh)
 
 var settings: Dictionary = {"music": 0.8, "sfx": 0.8, "text_speed": 1}
 var played: Array[String] = [] ## names played, for tests

@@ -1,7 +1,7 @@
 class_name RaceHud
 extends HBoxContainer
-## Bottom panel: place and distance, stamina (red = what the spurt still owes),
-## momentum, the gap to Tamamo with her reach zone, and the buttons.
+## Bottom panel: three cards (stamina + momentum, the spurt gauge, place + gap to the rival)
+## and the buttons. Each card is drawn by hand so the meters stay simple and readable.
 
 signal stride_pressed
 signal burst_down
@@ -12,47 +12,65 @@ const GOLD := Color("#ffd23f")
 const BAD := Color("#ff6b5e")
 const OK := Color("#7be07b")
 const TAM := Color("#5fb4ff")
+const BLUE := Color("#5fd0ff")
+const MUTE := Color(1, 1, 1, 0.55)
 
 var sim: RaceSim
-var _info := Label.new()
-var _note := Label.new()
-var _bars := Control.new()
 var spurt := Button.new()
+var _cards: Array[Control] = []
 var _pad_nodes: Array[Control] = [] ## the lane / STRIDE / SPURT buttons
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 12)
-	var left := VBoxContainer.new()
-	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_child(left)
-	_info.add_theme_font_size_override("font_size", 18)
-	left.add_child(_info)
-	_bars.custom_minimum_size = Vector2(0, 72)
-	_bars.draw.connect(_draw_bars)
-	left.add_child(_bars)
-	_note.add_theme_font_size_override("font_size", 13)
-	left.add_child(_note)
+	add_theme_constant_override("separation", 10)
+	for f: Callable in [_draw_body, _draw_spurt, _draw_race]:
+		_cards.append(_card(f))
 	var lanes := VBoxContainer.new()
 	add_child(lanes)
 	_pad_nodes.append(lanes)
-	lanes.add_child(_button("▲", Vector2(60, 44), func() -> void: lane_pressed.emit(-1)))
-	lanes.add_child(_button("▼", Vector2(60, 44), func() -> void: lane_pressed.emit(1)))
-	var stride_button := _button("STRIDE\n(Space)", Vector2(150, 92), func() -> void: stride_pressed.emit())
-	add_child(stride_button)
-	_pad_nodes.append(stride_button)
-	spurt.text = "HOLD\nSPURT (J)"
-	spurt.custom_minimum_size = Vector2(130, 92)
+	lanes.add_child(_button("▲", Vector2(58, 46), func() -> void: lane_pressed.emit(-1)))
+	lanes.add_child(_button("▼", Vector2(58, 46), func() -> void: lane_pressed.emit(1)))
+	spurt.text = "SPURT\nhold J"
+	spurt.custom_minimum_size = Vector2(120, 96)
 	spurt.focus_mode = Control.FOCUS_NONE
+	spurt.add_theme_font_size_override("font_size", 20)
 	spurt.button_down.connect(func() -> void: burst_down.emit())
 	spurt.button_up.connect(func() -> void: burst_up.emit())
 	add_child(spurt)
 	_pad_nodes.append(spurt)
+	var stride_button := _button("STRIDE\nSpace", Vector2(150, 96), func() -> void: stride_pressed.emit())
+	for st: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		stride_button.add_theme_color_override(st, Color("#1a1a1a"))
+	stride_button.add_theme_stylebox_override("normal", _box(GOLD, 12))
+	stride_button.add_theme_stylebox_override("hover", _box(GOLD.lightened(0.15), 12))
+	stride_button.add_theme_stylebox_override("pressed", _box(GOLD.darkened(0.15), 12))
+	add_child(stride_button)
+	_pad_nodes.append(stride_button)
 
 
 func set_buttons_visible(on: bool) -> void:
 	for n in _pad_nodes:
 		n.visible = on
+
+
+func _card(draw_fn: Callable) -> Control:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", _box(Color("#13231a"), 12, 12))
+	add_child(panel)
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0, 72)
+	c.draw.connect(func() -> void: draw_fn.call(c))
+	panel.add_child(c)
+	return c
+
+
+static func _box(col: Color, radius: int, pad: int = 6) -> StyleBoxFlat:
+	var b := StyleBoxFlat.new()
+	b.bg_color = col
+	b.set_corner_radius_all(radius)
+	b.set_content_margin_all(pad)
+	return b
 
 
 func _button(text: String, min_size: Vector2, on_down: Callable) -> Button:
@@ -68,78 +86,107 @@ func _button(text: String, min_size: Vector2, on_down: Callable) -> Button:
 func refresh(beat_open: bool) -> void:
 	if sim == null:
 		return
-	var to_go := maxi(0, ceili(float(sim.cfg.length) - sim.me.pos))
-	var combo := "   combo x%d" % sim.stride.combo if sim.stride.combo >= 2 else ""
-	_info.text = "Place %s    %dm to go    %s%s" % [_ordinal(sim.place_of_me()), to_go, _state(), combo]
 	spurt.disabled = sim.done or (sim.burst_used and not sim.holding and not beat_open)
-	if sim.zone.active(sim):
-		_set_note("THE ZONE: everything goes quiet...", Color("#9fd0ff"))
-	elif sim.tired:
-		_set_note("Out of stamina", BAD)
-	elif sim.stamina < float(sim.cfg.low_at):
-		_set_note("Danger: low stamina, slowing down", BAD)
-	elif sim.lanes.drafting:
-		_set_note("Drafting: saving stamina", OK)
-	elif sim.lanes.blocked:
-		_set_note("Blocked! Change lanes", BAD)
-	else:
-		_set_note("Tap STRIDE with the click. Draft behind runners to save stamina.", Color(1, 1, 1, 0.6))
-	_bars.queue_redraw()
+	spurt.modulate = BLUE.lightened(0.4) if not sim.burst_used and sim.stride.gauge >= 60.0 else Color.WHITE
+	for c in _cards:
+		c.queue_redraw()
 
 
-func _set_note(t: String, c: Color) -> void:
-	_note.text = t
-	_note.modulate = c
+func _bar(c: Control, y: float, frac: float, col: Color, hgt: float = 12.0) -> void:
+	c.draw_rect(Rect2(0, y, c.size.x, hgt), Color(1, 1, 1, 0.1))
+	c.draw_rect(Rect2(0, y, c.size.x * clampf(frac, 0.0, 1.0), hgt), col)
 
 
-func _state() -> String:
-	if sim.holding:
-		return "SPURT %.1fs left%s" % [float(sim.cfg.max_hold) - sim.held, " (half power)" if sim.rattled else ""]
-	if sim.rattled and not sim.burst_used:
-		return "Rattled: spurt at half power"
-	return "Spurt used" if sim.burst_used else "Spurt ready"
-
-
-func _draw_bars() -> void:
-	var w := _bars.size.x
+func _text(c: Control, y: float, left: String, right: String = "", col: Color = MUTE, fs: int = 12) -> void:
 	var font := ThemeDB.fallback_font
-	# stamina, with the danger zone marked
+	c.draw_string(font, Vector2(0, y), left, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, MUTE)
+	if right != "":
+		c.draw_string(font, Vector2(0, y), right, HORIZONTAL_ALIGNMENT_RIGHT, c.size.x, fs, col)
+
+
+## Stamina (red = what the spurt still owes, pink = danger zone) and momentum.
+func _draw_body(c: Control) -> void:
 	var cap := float(sim.cfg.get("start_stamina", 100.0))
-	var s := sim.stamina / cap
-	var d := minf(sim.debt, sim.stamina) / cap
-	var low := float(sim.cfg.low_at) / cap
-	_bars.draw_rect(Rect2(0, 0, w, 16), Color(1, 1, 1, 0.12))
-	_bars.draw_rect(Rect2(0, 0, w * low, 16), Color(1, 0.3, 0.3, 0.18))
-	var col := BAD if sim.stamina < float(sim.cfg.low_at) else (GOLD if sim.holding else Color("#d6dde4"))
-	_bars.draw_rect(Rect2(0, 0, w * (s - d), 16), col)
-	_bars.draw_rect(Rect2(w * (s - d), 0, w * d, 16), Color("#c0392b"))
-	_bars.draw_string(font, Vector2(4, 13), "STAMINA", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0, 0, 0, 0.7))
-	# momentum
-	_bars.draw_rect(Rect2(0, 22, w, 10), Color(1, 1, 1, 0.12))
-	_bars.draw_rect(Rect2(0, 22, w * sim.stride.mom, 10), GOLD)
-	_bars.draw_string(font, Vector2(4, 31), "MOMENTUM", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0, 0, 0, 0.7))
-	_draw_gap(w, font)
+	var low := float(sim.cfg.low_at)
+	var d := minf(sim.debt, sim.stamina)
+	var note := "%d" % roundi(sim.stamina)
+	var col := MUTE
+	if sim.zone.active(sim):
+		note = "THE ZONE"
+		col = Color("#9fd0ff")
+	elif sim.tired:
+		note = "out of stamina"
+		col = BAD
+	elif sim.stamina < low:
+		note = "danger: slowing"
+		col = BAD
+	elif sim.lanes.drafting:
+		note = "drafting: saving"
+		col = OK
+	elif sim.lanes.blocked:
+		note = "blocked! change lanes"
+		col = BAD
+	_text(c, 12, "STAMINA", note, col)
+	c.draw_rect(Rect2(0, 18, c.size.x, 14), Color(1, 1, 1, 0.1))
+	c.draw_rect(Rect2(0, 18, c.size.x * low / cap, 14), Color(1, 0.3, 0.3, 0.2))
+	var fill := BAD if sim.stamina < low else (OK if sim.lanes.drafting else Color("#e8ecef"))
+	c.draw_rect(Rect2(0, 18, c.size.x * (sim.stamina - d) / cap, 14), fill)
+	c.draw_rect(Rect2(c.size.x * (sim.stamina - d) / cap, 18, c.size.x * d / cap, 14), Color("#c0392b"))
+	_text(c, 52, "MOMENTUM", "%d combo" % sim.stride.combo if sim.stride.combo >= 2 else "", MUTE)
+	_bar(c, 58, sim.stride.mom, GOLD, 10.0)
 
 
-## Gap meter: Oguri in the middle, Tamamo left (behind) or right (ahead).
-## The gold zone is "out of her reach": be that far ahead when she strikes.
-func _draw_gap(w: float, font: Font) -> void:
+## Spurt gauge: charges with good hits. While held: a timer bar with the gold release window.
+func _draw_spurt(c: Control) -> void:
+	var mx: float = sim.cfg.max_hold
+	var sweet: Array = sim.cfg.get("sweet", [4.5, 6.0])
+	if sim.holding:
+		var in_gold := sim.held >= float(sweet[0]) and sim.held <= float(sweet[1])
+		var tip := "LET GO NOW!" if in_gold else ("hold... wait for gold" if sim.held < float(sweet[0]) else "too long!")
+		_text(c, 12, "SPURT" + (" (half power)" if sim.rattled else ""), tip, GOLD if in_gold else MUTE)
+		_bar(c, 22, sim.held / mx, Color(BLUE, 0.5), 24.0)
+		c.draw_rect(Rect2(c.size.x * float(sweet[0]) / mx, 22, c.size.x * (float(sweet[1]) - float(sweet[0])) / mx, 24), Color(1, 0.82, 0.25, 0.6))
+		c.draw_rect(Rect2(c.size.x * sim.held / mx - 1.5, 18, 3, 32), Color.WHITE)
+	else:
+		var tip := "power %d%%" % roundi(_power_now() * 100.0)
+		if sim.burst_used:
+			tip = "used: perfect release" if sim.release == "perfect" else "used"
+		elif sim.rattled:
+			tip = "rattled: half power"
+		_text(c, 12, "SPURT", tip)
+		_bar(c, 22, 0.0 if sim.burst_used else sim.stride.gauge / 100.0, BLUE, 24.0)
+	if not sim.burst_used:
+		_text(c, 66, "hits charge it. hold, let go in the gold", "", MUTE, 11)
+
+
+func _power_now() -> float:
+	var mp := float(RaceStride.gauge_cfg(sim.cfg).min_power)
+	return mp + (1.0 - mp) * sim.stride.gauge / 100.0
+
+
+## Place, distance left, and the gap to the rival (gold zone = out of her reach).
+func _draw_race(c: Control) -> void:
+	var font := ThemeDB.fallback_font
+	var to_go := maxi(0, ceili(float(sim.cfg.length) - sim.me.pos))
+	c.draw_string(font, Vector2(0, 28), _ordinal(sim.place_of_me()), HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color.WHITE)
+	c.draw_string(font, Vector2(0, 26), "%dm to go" % to_go, HORIZONTAL_ALIGNMENT_RIGHT, c.size.x, 14, MUTE)
+	var w := c.size.x
 	var y := 40.0
 	var span := 70.0
 	var reach := float(sim.cfg.tamamo.reach)
 	var px := func(g: float) -> float: return w * (0.5 + clampf(g / span, -1.0, 1.0) * 0.5)
-	_bars.draw_rect(Rect2(0, y, w, 14), Color(1, 1, 1, 0.08))
+	c.draw_rect(Rect2(0, y, w, 12), Color(1, 1, 1, 0.08))
 	var gap := sim.me.pos - sim.tam.pos
 	var text := "she has struck"
 	if sim.ai.style != "lightning":
-		text = "ahead of her" if gap > 0.0 else "behind her"
+		text = "ahead" if gap > 0.0 else "behind"
 	elif sim.ai.state != "fired":
 		var x0: float = px.call(-span)
-		_bars.draw_rect(Rect2(x0, y, float(px.call(-reach)) - x0, 14), Color(1, 0.82, 0.25, 0.35))
-		text = "out of her reach" if gap > reach else "inside her reach"
-	_bars.draw_circle(Vector2(w * 0.5, y + 7), 6, GOLD)
-	_bars.draw_circle(Vector2(px.call(-gap), y + 7), 6, TAM)
-	_bars.draw_string(font, Vector2(0, y + 26), "%s  %+.0fm   %s" % [sim.tam.short_name, -gap, text], HORIZONTAL_ALIGNMENT_CENTER, w, 12)
+		c.draw_rect(Rect2(x0, y, float(px.call(-reach)) - x0, 12), Color(1, 0.82, 0.25, 0.35))
+		text = "OUT OF REACH" if gap > reach else "in her reach"
+	c.draw_circle(Vector2(w * 0.5, y + 6), 6, GOLD)
+	c.draw_circle(Vector2(px.call(-gap), y + 6), 6, TAM)
+	c.draw_string(font, Vector2(0, y + 26), "%s %+.0fm  %s" % [sim.tam.short_name, -gap, text], HORIZONTAL_ALIGNMENT_CENTER, w, 12, MUTE)
 
 
 static func _ordinal(n: int) -> String:

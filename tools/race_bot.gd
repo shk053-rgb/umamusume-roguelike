@@ -1,16 +1,18 @@
 class_name RaceBot
 extends RefCounted
 ## A pretend player for balance checks (tools/sim_check.gd, tools/race_check.gd).
-## It taps STRIDE with human-like timing errors, takes gaps, may draft, and spurts once,
-## about "lead" metres before the rival's usual strike point (a habit a player learns).
+## It taps STRIDE on the notes with human-like timing errors, takes gaps, may draft, and
+## spurts once, about "lead" metres before the rival's usual strike point (a habit a player
+## learns), letting go after "hold" seconds (inside the gold window = perfect release).
 
 const SKILLS := {
-	"none": {"tap": 0.0, "sigma": 0.1, "lanes": false, "draft": false, "lead": 100.0},
-	"sloppy": {"tap": 0.7, "sigma": 0.12, "lanes": false, "draft": false, "lead": 100.0},
-	"decent": {"tap": 0.9, "sigma": 0.07, "lanes": true, "draft": false, "lead": 100.0},
-	"good": {"tap": 1.0, "sigma": 0.045, "lanes": true, "draft": true, "lead": 90.0},
-	"decent_late": {"tap": 0.9, "sigma": 0.07, "lanes": true, "draft": false, "lead": 20.0},
-	"decent_no_spurt": {"tap": 0.9, "sigma": 0.07, "lanes": true, "draft": false, "lead": -9999.0},
+	"none": {"tap": 0.0, "sigma": 0.1, "lanes": false, "draft": false, "lead": 100.0, "hold": 6.0},
+	"sloppy": {"tap": 0.7, "sigma": 0.11, "lanes": false, "draft": false, "lead": 100.0, "hold": 4.0},
+	"decent": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 100.0, "hold": 5.6},
+	"good": {"tap": 0.98, "sigma": 0.045, "lanes": true, "draft": true, "lead": 90.0, "hold": 5.5},
+	"decent_late": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 20.0, "hold": 5.6},
+	"decent_no_release": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 100.0, "hold": 99.0},
+	"decent_no_spurt": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": -9999.0, "hold": 6.0},
 }
 
 
@@ -24,21 +26,27 @@ static func play(data: Dictionary, seed_value: int, sk: Dictionary) -> RaceSim:
 		spurt_at = 1e9
 	var br := RandomNumberGenerator.new()
 	br.seed = seed_value * 31 + 7
-	var next_tap: float = c.beat + br.randfn(0.0, sk.sigma)
+	var planned_until := 0.0 ## notes up to this time already have a planned tap (or a skip)
+	var taps: Array[float] = []
 	var last_lane := 0.0
 	var t0 := 0.0
 	while not sim.done:
-		if sk.tap > 0.0 and sim.t >= next_tap:
-			if br.randf() < sk.tap:
-				sim.tap_stride()
-			next_tap = (roundi(sim.t / c.beat) + 1) * float(c.beat) + br.randfn(0.0, sk.sigma)
+		for n: Dictionary in sim.stride.notes:
+			if float(n.t) > planned_until:
+				planned_until = n.t
+				if br.randf() < float(sk.tap):
+					taps.append(float(n.t) + br.randfn(0.0, sk.sigma))
+					taps.sort()
+		while not taps.is_empty() and sim.t >= taps[0]:
+			taps.pop_front()
+			sim.tap_stride()
 		if sk.lanes and sim.t - last_lane > 0.6:
 			last_lane = sim.t
 			_steer(sim, sk)
 		if not sim.burst_used and sim.me.pos >= spurt_at:
 			sim.press_burst()
 			t0 = sim.t
-		if sim.holding and sim.t - t0 >= 6.0:
+		if sim.holding and sim.t - t0 >= float(sk.hold):
 			sim.release_burst()
 		sim.step(1.0 / 60.0)
 		for e: Dictionary in sim.events:

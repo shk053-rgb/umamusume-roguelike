@@ -21,6 +21,8 @@ var holding: bool = false
 var burst_used: bool = false
 var burst_t: float = -1.0
 var held: float = 0.0
+var burst_gauge: float = 0.0 ## spurt gauge when SPURT was pressed
+var release: String = "" ## "", "perfect", "early", "late", "overrun"
 var tired: bool = false
 var rattled: bool = false ## Tamamo flashed past: spurt works at reduced power.
 var shaken_until: float = -1.0
@@ -34,6 +36,7 @@ func _init(data: Dictionary, seed_value: int) -> void:
 	cfg = data.tuning
 	rng.seed = seed_value
 	stride.mom = float(cfg.get("start_mom", 0.3))
+	stride.setup(cfg)
 	stamina = float(cfg.get("start_stamina", 100.0))
 	for d: Dictionary in data.runners:
 		var r := RaceRunner.from_data(d)
@@ -57,7 +60,7 @@ func tap_stride() -> String:
 		return ""
 	var g := stride.tap(cfg, t)
 	if g != "":
-		events.append({"k": "stride", "grade": g, "combo": stride.combo})
+		events.append({"k": "stride", "grade": g, "combo": stride.combo, "tapped": true})
 	return g
 
 
@@ -72,11 +75,36 @@ func press_burst() -> void:
 	holding = true
 	burst_used = true
 	burst_t = t
-	events.append({"k": "burst"})
+	burst_gauge = stride.gauge
+	stride.gauge = 0.0
+	events.append({"k": "burst", "power": spurt_power()})
 
 
-func release_burst() -> void:
+## Let go of SPURT. Inside the gold window (tuning "sweet", seconds held) it is a PERFECT
+## RELEASE: part of the cost back and full momentum. auto = held to the limit (overrun).
+func release_burst(auto: bool = false) -> void:
+	if not holding:
+		return
 	holding = false
+	var sweet: Array = cfg.get("sweet", [4.5, 6.0])
+	if not auto and held >= float(sweet[0]) and held <= float(sweet[1]):
+		debt *= 1.0 - float(cfg.get("sweet_refund", 0.5))
+		stride.mom = maxf(stride.mom, float(cfg.get("sweet_mom", 1.0)))
+		stride.stats.release += 1
+		release = "perfect"
+	else:
+		release = "overrun" if auto else ("early" if held < float(sweet[0]) else "late")
+		if auto:
+			var o: Dictionary = cfg.get("overrun", {"debt": 4.0, "mom": 0.3})
+			debt += float(o.debt)
+			stride.mom = float(o.mom)
+	events.append({"k": "release", "kind": release})
+
+
+## Spurt strength from the gauge when it was pressed: min_power..1.
+func spurt_power() -> float:
+	var mp := float(RaceStride.gauge_cfg(cfg).min_power)
+	return mp + (1.0 - mp) * burst_gauge / 100.0
 
 
 ## Apply a story-beat choice (effects are listed under "choices" in the JSON).
@@ -94,6 +122,9 @@ func step(dt: float) -> void:
 		return
 	t += dt
 	stride.decay(cfg, dt)
+	stride.add_notes(cfg, t, phase)
+	for i in stride.expire(cfg, t, tired):
+		events.append({"k": "stride", "grade": "miss", "combo": 0, "tapped": false})
 	lanes.update(self, dt)
 	zone.update(self)
 	_update_stamina(dt)
@@ -133,7 +164,8 @@ func _my_speed() -> float:
 	var v: float = cfg.tired_v + (top - float(cfg.tired_v)) * k
 	if holding:
 		var power: float = float(cfg.rattled_power) if rattled else 1.0
-		v += float(cfg.burst_add) * (1.0 + power_bonus) * power
+		var ramp := minf(1.0, (t - burst_t) / float(cfg.get("spurt_ramp", 0.4)))
+		v += float(cfg.burst_add) * (1.0 + power_bonus) * power * spurt_power() * ramp
 	if lanes.drafting:
 		v += float(cfg.draft.speed)
 	v += zone.bonus(self)
@@ -147,7 +179,7 @@ func _update_stamina(dt: float) -> void:
 		held += dt
 		debt += float(cfg.debt_rate) * dt
 		if held >= float(cfg.max_hold):
-			release_burst()
+			release_burst(true)
 	var drain: float = float(cfg.drain) + stride.mom * float(cfg.mom_drain)
 	drain += float(uphill(me.pos).get("drain", 0.0))
 	var loss := drain * (float(cfg.draft.save) if lanes.drafting else 1.0) * dt

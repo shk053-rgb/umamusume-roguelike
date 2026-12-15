@@ -42,6 +42,8 @@ func _process(dt: float) -> void:
 	head_on_t = maxf(0.0, head_on_t - dt)
 	call_t += dt
 	shake *= pow(0.88, dt * 60.0)
+	if not frozen:
+		flash = maxf(0.0, flash - dt * 3.0)
 	zoom += ((1.15 if sim.holding else 1.0) - zoom) * minf(1.0, dt * 3.6)
 	for p in pops:
 		p.t += dt
@@ -55,7 +57,7 @@ func _draw() -> void:
 	if sim == null:
 		return
 	var w := size.x
-	var h := size.y
+	var h := size.y - RaceHighway.HEIGHT ## the note lane (RaceHighway) sits under the track
 	var length: float = sim.cfg.length
 	var ppm := maxf(6.5, w / 80.0) * zoom
 	var font := ThemeDB.fallback_font
@@ -116,6 +118,8 @@ func _runner(u: RaceRunner, at: Vector2, s: float, lane_h: float, now: float, fo
 		var ph := fmod(sim.t / float(sim.cfg.beat), 1.0)
 		_ellipse(ring, 3.4 * s * (1.0 + (1.0 - ph) * 0.9), Color(1, 0.82, 0.25, 0.3 + 0.7 * ph), 2.0)
 		_ellipse(ring, 3.4 * s, GOLD, 3.0)
+		if sim.holding:
+			_spurt_aura(at, s, now)
 		if sim.lanes.drafting:
 			for i in 3:
 				var xx := at.x + 2.0 * s + fmod(now * 160.0 + i * 20.0, 40.0)
@@ -131,6 +135,8 @@ func _runner(u: RaceRunner, at: Vector2, s: float, lane_h: float, now: float, fo
 		draw_polyline(pts, Color(0.78, 0.92, 1.0, 0.9), 3.0)
 	var speed := 9.0 + sim.me.v * 0.35 if is_me else 13.0
 	var ph2 := 1.0 if frozen and not is_tam else now * speed + u.lane * 1.7
+	if is_me and racing and not frozen:
+		ph2 = sim.t / float(sim.cfg.beat) * PI ## Oguri's feet land on the beat
 	var length: float = sim.cfg.length
 	var lunge := 0.35 if is_me and u.pos > length - 25.0 and u.pos < length + 5.0 else 0.0
 	RunnerArt.draw(self, u, at, s, ph2, struck, lunge)
@@ -154,6 +160,23 @@ func _runner(u: RaceRunner, at: Vector2, s: float, lane_h: float, now: float, fo
 			var a: float = 1.0 - p.t / 0.7
 			draw_string_outline(font, Vector2(at.x - 100, top - 34 - (1.0 - a) * 24), p.txt, HORIZONTAL_ALIGNMENT_CENTER, 200, p.size, 4, Color(0, 0, 0, 0.5 * a))
 			draw_string(font, Vector2(at.x - 100, top - 34 - (1.0 - a) * 24), p.txt, HORIZONTAL_ALIGNMENT_CENTER, 200, p.size, Color(p.col, a))
+
+
+## Spurt: blue streaks behind Oguri and a ring that fills while SPURT is held.
+## The gold arc is the release window (let go there for a PERFECT RELEASE).
+func _spurt_aura(at: Vector2, s: float, now: float) -> void:
+	for i in 5:
+		var yy := at.y - 6.0 * s + i * 2.6 * s
+		var xx := at.x - 4.0 * s - fmod(now * 330.0 + i * 37.0, 60.0)
+		draw_line(Vector2(xx, yy), Vector2(xx - 30.0, yy), Color(0.37, 0.82, 1.0, 0.55), 3.0)
+	var c := at + Vector2(0, -2.5 * s)
+	var r := 8.2 * s
+	var mx: float = sim.cfg.max_hold
+	var sweet: Array = sim.cfg.get("sweet", [4.5, 6.0])
+	var ang := func(sec: float) -> float: return -PI / 2.0 + sec / mx * TAU
+	draw_arc(c, r, 0.0, TAU, 48, Color(1, 1, 1, 0.15), 4.0)
+	draw_arc(c, r, ang.call(float(sweet[0])), ang.call(float(sweet[1])), 16, Color(1, 0.82, 0.25, 0.85), 5.0)
+	draw_arc(c, r - 4.0, -PI / 2.0, ang.call(sim.held), 48, Color("#5fd0ff"), 2.5)
 
 
 func _ellipse(c: Vector2, r: float, col: Color, width: float) -> void:
