@@ -1,0 +1,40 @@
+{
+  "id": "r5_dicta_win",
+  "title": "Night race: Dicta stops it",
+  "source_note": "After the optional dicta_night mini-race when Oguri pulled ahead (the source beat: Dicta stops the race just as Oguri pulls ahead).",
+  "next": "scene:r5_prep",
+  "backgrounds": {
+    "night": {
+      "top": "#1c2340",
+      "bottom": "#3a4666",
+      "label": "Night track"
+    }
+  },
+  "steps": [
+    {
+      "bg": "night",
+      "look": "color",
+      "show": [
+        {
+          "id": "oguri",
+          "at": "left",
+          "expr": "neutral"
+        },
+        {
+          "id": "dicta",
+          "at": "right",
+          "expr": "serious"
+        }
+      ],
+      "narrate": "Oguri pulls ahead, lower to the ground than before. Dicta pulls up a second later."
+    },
+    {
+      "say": "dicta",
+      "text": "That's enough. I saw what I needed. Don't tell anyone I got scared."
+    },
+    {
+      "say": "oguri",
+      "text": "...Thank you, Dicta."
+    }
+  ]
+}

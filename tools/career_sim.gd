@@ -102,7 +102,8 @@ func _race(id: String, seed_value: int) -> String:
 	var sim := RaceBot.play(data, seed_value, skill)
 	var won := sim.place_of_me() == 1
 	var lengths := absf(sim.tam.fin - sim.me.fin) * 17.0 / 2.5
-	meta.results[num] = {"won": won, "dominant": won and lengths >= float(meta.endings.get("dominant_lengths", 3)), "place": sim.place_of_me()}
+	if num > 0: ## side races (Dicta's night race) do not count
+		meta.results[num] = {"won": won, "dominant": won and lengths >= float(meta.endings.get("dominant_lengths", 3)), "place": sim.place_of_me()}
 	if won and num == 3:
 		meta.save["flags"] = meta.save.get("flags", {})
 		meta.save["flags"]["beat_tamamo"] = true

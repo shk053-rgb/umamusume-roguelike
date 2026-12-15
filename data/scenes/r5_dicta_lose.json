@@ -1,0 +1,40 @@
+{
+  "id": "r5_dicta_lose",
+  "title": "Night race: Dicta holds her off",
+  "source_note": "After the optional dicta_night mini-race when Dicta stayed ahead. Our wording.",
+  "next": "scene:r5_prep",
+  "backgrounds": {
+    "night": {
+      "top": "#1c2340",
+      "bottom": "#3a4666",
+      "label": "Night track"
+    }
+  },
+  "steps": [
+    {
+      "bg": "night",
+      "look": "color",
+      "show": [
+        {
+          "id": "oguri",
+          "at": "left",
+          "expr": "neutral"
+        },
+        {
+          "id": "dicta",
+          "at": "right",
+          "expr": "serious"
+        }
+      ],
+      "narrate": "Dicta stays a stride ahead all the way to the line. Neither of them is smiling."
+    },
+    {
+      "say": "dicta",
+      "text": "You're still not there. Good. Then I'll beat you at your best on the day, and nobody can say otherwise."
+    },
+    {
+      "say": "oguri",
+      "text": "(Not there yet... but close. I can feel it.)"
+    }
+  ]
+}

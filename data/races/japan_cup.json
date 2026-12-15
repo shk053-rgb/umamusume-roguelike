@@ -75,14 +75,22 @@
     },
     "zone": {
       "combo": 8,
-      "secs": 4.0,
-      "speed": 1.2
+      "secs": 5.5,
+      "speed": 2.5,
+      "_note": "Japan Cup: only the Zone can turn the late comeback into a win (no-Zone good bot ~3%, with Zone ~20%)."
+    },
+    "late_surge": {
+      "to_go": 180,
+      "add": 0.8
     }
   },
   "habit_lines": {
     "pressure": "Michelle My Baby is right on Oguri's shoulder! She won't give her an inch!",
     "rattle": "Obey Your Master is sitting on Tamamo Cross... is she getting under her skin?",
-    "marker": "Tony Bianca has parked right beside Tamamo Cross. That door is shut!"
+    "surge": "A foreign dark horse on the outside! Obey Your Master takes the lead with 200 to go!",
+    "break": "Tony Bianca breaks out of the pack! She's chasing the leaders!",
+    "fracture": "Tony Bianca is down! Something's wrong with her leg!",
+    "late_surge": "Oguri Cap comes late! From the far outside!"
   },
   "runners": [
     {
@@ -110,21 +118,42 @@
     {
       "id": "f0",
       "name": "Obey Your Master",
-      "habit": {"kind": "rattle", "gap": 6, "secs": 12, "slow": 0.5},
+      "habit": [
+        {
+          "kind": "rattle",
+          "gap": 6,
+          "secs": 12,
+          "slow": 0.5
+        },
+        {
+          "kind": "surge",
+          "to_go": 200,
+          "add": 4.5
+        }
+      ],
       "short": "Obey Your Master",
       "hair": "#7a2a3a",
       "fit": "#6a2a6a",
       "trim": "#f2efe6",
       "num": 1,
       "lane": 0,
-      "v0": 15.9,
-      "v1": 17.0,
-      "at": 0.917
+      "v0": 16.5,
+      "v1": 16.8,
+      "at": 0.8
     },
     {
       "id": "f1",
       "name": "Tony Bianca",
-      "habit": {"kind": "marker", "ahead": 1.0},
+      "habit": {
+        "kind": "break_fade",
+        "at": 0.55,
+        "add": 1.3,
+        "secs": 7,
+        "fade": 0.35,
+        "floor": 15.0,
+        "fracture": 0.3,
+        "hurt": 12.0
+      },
       "short": "Tony Bianca",
       "hair": "#e8d8a0",
       "fit": "#3a6a3a",
@@ -138,7 +167,11 @@
     {
       "id": "f2",
       "name": "Michelle My Baby",
-      "habit": {"kind": "pressure", "gap": 4, "drain": 1.2},
+      "habit": {
+        "kind": "pressure",
+        "gap": 4,
+        "drain": 1.2
+      },
       "short": "Michelle My Baby",
       "hair": "#2a2226",
       "fit": "#d9534f",

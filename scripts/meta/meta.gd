@@ -112,6 +112,8 @@ func race_number(race_id: String) -> int:
 
 ## Call after each race. `dominant` = won by a wide margin.
 func record_race(race_id: String, won: bool, dominant: bool = false, place: int = -1) -> void:
+	if race_number(race_id) == 0:
+		return ## side races (Dicta's night race) do not count toward the season
 	results[race_number(race_id)] = {"won": won, "dominant": won and dominant}
 	if place > 0: ## finishing place (1 = win), for gates like "race4_place <= 2"
 		results[race_number(race_id)]["place"] = place

@@ -73,6 +73,10 @@
 		"arima_kinen": [
 			"r5_win",
 			"r5_lose"
+		],
+		"dicta_night": [
+			"r5_dicta_win",
+			"r5_dicta_lose"
 		]
 	},
 	"race_order": [

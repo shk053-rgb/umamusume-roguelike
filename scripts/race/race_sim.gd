@@ -133,6 +133,8 @@ func step(dt: float) -> void:
 	_update_stamina(dt)
 	for u in runners:
 		u.v = speed_of(u) - float(uphill(u.pos).get("slow", 0.0))
+		if u == me: ## the hill: a tired Oguri climbs slower (uphill "low_slow" at 0 stamina)
+			u.v -= float(uphill(u.pos).get("low_slow", 0.0)) * (1.0 - stamina / float(cfg.get("start_stamina", 100.0)))
 		if u == me and lanes.blocked:
 			u.v = minf(u.v, lanes.front.v + 0.4)
 		u.pos += u.v * dt
@@ -145,8 +147,23 @@ func step(dt: float) -> void:
 		if u.fin < 0.0 and u.pos >= float(cfg.length):
 			u.fin = t
 			finish_order.append(u)
+	_check_stop()
 	if me.fin >= 0.0 and tam.fin >= 0.0:
 		done = true
+
+
+## Mini-races (tuning "stop_when_ahead": from, gap): the rival stops the race once Oguri is
+## "gap" metres in front after "from" metres. Everyone is given a finish time from where they are.
+func _check_stop() -> void:
+	var s: Dictionary = cfg.get("stop_when_ahead", {})
+	if s.is_empty() or done or me.pos < float(s.from) or me.pos - tam.pos < float(s.gap):
+		return
+	for u in ranking():
+		if u.fin < 0.0:
+			u.fin = t + (me.pos - u.pos) / maxf(1.0, u.v)
+			finish_order.append(u)
+	events.append({"k": "stopped"})
+	done = true
 
 
 func speed_of(u: RaceRunner) -> float:
@@ -173,7 +190,7 @@ func _my_speed() -> float:
 	if lanes.drafting:
 		v += float(cfg.draft.speed)
 	v += zone.bonus(self)
-	v += catch_up()
+	v += catch_up() + habits.oguri_bonus(self)
 	if t < shaken_until:
 		v -= float(cfg.shake_slow)
 	return v - lanes.wide_cost(self)
@@ -213,7 +230,7 @@ func catch_up() -> float:
 	return clampf(behind * float(c.per_m), 0.0, float(c.max))
 
 
-## The uphill stretch (tuning "uphill": from, to, slow, drain) if pos is on it, else {}.
+## The uphill stretch (tuning "uphill": from, to, slow, drain, low_slow) if pos is on it, else {}.
 func uphill(pos: float) -> Dictionary:
 	var h: Dictionary = cfg.get("uphill", {})
 	return h if not h.is_empty() and pos >= float(h.from) and pos < float(h.to) else {}

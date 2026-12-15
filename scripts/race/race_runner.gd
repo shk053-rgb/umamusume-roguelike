@@ -14,7 +14,7 @@ var target_lane: float ## The lane she is moving towards.
 var pos: float = 0.0
 var fin: float = -1.0 ## Race time when she crossed the line, -1 if not yet.
 var filler: Dictionary = {} ## Speed plan for background runners (v0, v1, at).
-var habit: Dictionary = {} ## Named rival habit (see RaceHabits), {} if none.
+var habit: Variant = {} ## Named rival habit(s) (see RaceHabits): {} if none, a dict, or a list.
 var wobble: float = 0.0
 var offset: float = 0.0
 var v: float = 0.0 ## Speed this step (m/s).

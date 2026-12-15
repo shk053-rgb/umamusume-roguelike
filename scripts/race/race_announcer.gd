@@ -69,7 +69,7 @@ func update(sim: RaceSim) -> String:
 		out = line("down", sim)
 	_last_place = place
 	var phases: Array = sim.cfg.phases
-	if sim.me.pos >= float(phases[0]) + 40.0 and _once("mid"):
+	if not phases.is_empty() and sim.me.pos >= float(phases[0]) + 40.0 and _once("mid"):
 		out = line("midpoint", sim)
 	if to_go < 400.0 and _once("f400"):
 		out = line("final_stretch", sim) if not own.is_empty() else line("f400", sim)
