@@ -55,7 +55,7 @@
 					},
 					"then": [
 						{
-							"narrate": "Belno finds her afterward on the bench and says nothing. That is the right thing to say."
+							"narrate": "Belno finds her afterward on the bench. She hands over a melon bun and says nothing. It is exactly the right thing to say."
 						}
 					]
 				},
@@ -76,7 +76,7 @@
 					"effects": {},
 					"then": [
 						{
-							"narrate": "The teacher stares. Then, slowly, nods."
+							"narrate": "The teacher stares. Then, slowly, nods. The cafeteria closes in twenty minutes, after all."
 						}
 					]
 				}
@@ -94,7 +94,7 @@
 				}
 			],
 			"say": "musaka",
-			"text": "Win the Mainichi Okan. Do that, and you earn a race against Tamamo Cross in the Fall Tenno Sho."
+			"text": "Win the Mainichi Okan. Do that, and you earn a race against Tamamo Cross in the Fall Tenno Sho. That is the only road I can offer."
 		},
 		{
 			"say": "oguri",
@@ -168,7 +168,7 @@
 					},
 					"then": [
 						{
-							"narrate": "They race to the vending machine and back. Oguri wins. The classmate buys her a drink and a bun."
+							"narrate": "They race to the vending machine and back. Oguri wins. The classmate buys her a drink and a bun, then, after a pause, another bun."
 						}
 					]
 				},
@@ -187,7 +187,7 @@
 								}
 							],
 							"say": "kitahara",
-							"text": "We saw the schedule. We're all rooting for you."
+							"text": "We saw the schedule! We're all rooting for you. I mean, I'm rooting. Belno's mom is rooting. Even March is... rooting? Don't tell her I said that."
 						},
 						{
 							"hide": [

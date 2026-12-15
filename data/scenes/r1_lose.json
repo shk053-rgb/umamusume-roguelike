@@ -31,7 +31,7 @@
 		},
 		{
 			"say": "kitahara",
-			"text": "That was the wager. We aim for the Tokai Derby instead, like I said. You stay with us."
+			"text": "That was the wager. We aim for the Tokai Derby instead, like I said. You stay with us. ...I'm sorry. I mean, I'm also glad. Sorry."
 		},
 		{
 			"show": [
@@ -42,7 +42,7 @@
 				}
 			],
 			"say": "march",
-			"text": "It was a good race. Better than most."
+			"text": "Good race. Better than most."
 		},
 		{
 			"choice": "(How do I take the loss?)",
@@ -75,7 +75,7 @@
 								}
 							],
 							"say": "kitahara",
-							"text": "Then I won't make you. I'll wait."
+							"text": "Then I won't make you. I'll just... be here. Quietly. I'm good at quiet."
 						}
 					]
 				},
@@ -84,7 +84,7 @@
 					"effects": {},
 					"then": [
 						{
-							"narrate": "A small comfort. She means it, mostly."
+							"narrate": "A small comfort. She means it, mostly. Her stomach growls, loudly, and even Kitahara laughs."
 						}
 					]
 				}

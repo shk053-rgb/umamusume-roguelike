@@ -27,7 +27,7 @@
 				}
 			],
 			"say": "musaka",
-			"text": "Good. That earns you the Tenno Sho. Tamamo Cross won't be gentle."
+			"text": "Good. That earns you the Tenno Sho. Tamamo Cross will not be gentle."
 		},
 		{
 			"show": [
@@ -70,7 +70,7 @@
 								}
 							],
 							"say": "musaka",
-							"text": "...Good. Say that to her face."
+							"text": "...Good. Then say it to her face. Not to me."
 						}
 					]
 				},

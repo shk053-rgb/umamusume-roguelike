@@ -27,7 +27,7 @@
 				}
 			],
 			"say": "musaka",
-			"text": "You didn't earn it this time. The Tenno Sho will go without you, unless you find another way in."
+			"text": "You did not earn it this time. The Tenno Sho goes on without you, unless you find another way in."
 		},
 		{
 			"say": "oguri",
@@ -46,7 +46,7 @@
 					},
 					"then": [
 						{
-							"narrate": "She doesn't show it at dinner. She finishes only two trays."
+							"narrate": "She doesn't show it at dinner. She finishes only two trays. Belno notices, and goes pale."
 						}
 					]
 				},
@@ -92,7 +92,7 @@
 								}
 							],
 							"say": "musaka",
-							"text": "...Good. Say that to her face."
+							"text": "...Good. Then say it to her face. Not to me."
 						}
 					]
 				},

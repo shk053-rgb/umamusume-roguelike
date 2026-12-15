@@ -35,7 +35,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "(whispering) I got a good look at the visitors. One of them runs like Tamamo, but meaner."
+			"text": "(whispering) I got a good look at the visitors. One of them is Tamamo-style, but meaner. Her stride is wide, and she watches the outside rail constantly."
 		},
 		{
 			"say": "oguri",
@@ -43,7 +43,7 @@
 		},
 		{
 			"say": "belno",
-			"text": "...Maybe. Don't look at it."
+			"text": "...Maybe. It's for the mission. Please don't look at it."
 		},
 		{
 			"choice": "(Prep choice)",
@@ -99,7 +99,7 @@
 					},
 					"then": [
 						{
-							"narrate": "Rice balls from the cafeteria, a note from Norn Ace, and March's old training log."
+							"narrate": "Rice balls from the cafeteria, a note from Norn Ace that says 'dont lose, ok??', and March's old training log."
 						}
 					]
 				},
@@ -174,7 +174,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Big words. Back them up."
+							"text": "Big words, Anta. Back 'em up."
 						}
 					]
 				},
@@ -186,7 +186,7 @@
 					"then": [
 						{
 							"say": "tamamo",
-							"text": "Yeah? So have I, Anta."
+							"text": "Yeah? So have I. Couldn't sleep either, huh?"
 						}
 					]
 				},
@@ -195,7 +195,7 @@
 					"effects": {},
 					"then": [
 						{
-							"narrate": "Tamamo blinks, then awkwardly bows back."
+							"narrate": "Tamamo blinks, then awkwardly bows back. Then she looks around to check nobody saw."
 						}
 					]
 				}

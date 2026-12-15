@@ -87,7 +87,7 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "...You hung on longer than I thought. Not bad."
+			"text": "...Ya hung on longer than Uchi thought. Not bad, Anta."
 		},
 		{
 			"choice": "(What do I say?)",
@@ -107,7 +107,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Heh. Weird kid."
+							"text": "Heh. Yer a weird one."
 						}
 					]
 				},
@@ -126,7 +126,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Ha! I'll be waiting."
+							"text": "Ha! Uchi'll be waitin'."
 						}
 					]
 				},

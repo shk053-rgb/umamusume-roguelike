@@ -40,14 +40,14 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "Hey, Anta. The Arima Kinen is my last race."
+			"text": "Hey, Anta. The Arima Kinen is my last race. Uchi decided."
 		},
 		{
 			"narrate": "Hers is not the voice of someone joking."
 		},
 		{
 			"say": "tamamo",
-			"text": "So beat me, okay? I won't get another shot."
+			"text": "So beat me, okay? Uchi won't get another shot, so ya better not waste it."
 		},
 		{
 			"choice": "(How do I react?)",
@@ -68,7 +68,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "...Can't promise that, Anta."
+							"text": "...Can't promise that, Anta. Don't make that face!"
 						}
 					]
 				},
@@ -87,7 +87,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "There it is. That's the face I want."
+							"text": "There it is! That's the face Uchi wanted."
 						}
 					]
 				},
@@ -106,7 +106,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Doesn't matter. Just run."
+							"text": "Doesn't matter. Just run, Anta."
 						},
 						{
 							"narrate": "Whatever the reason is, she isn't saying."
@@ -144,7 +144,7 @@
 		},
 		{
 			"say": "dicta",
-			"text": "That's enough. I saw what I needed."
+			"text": "That's enough. I saw what I needed. Don't tell anyone I got scared."
 		},
 		{
 			"bg": "trk",
@@ -164,7 +164,7 @@
 				"dicta"
 			],
 			"say": "belno",
-			"text": "Tamamo goes early on this one. Stay close, don't panic, and save your burst for the incline."
+			"text": "Tamamo goes early on this one. I think. Stay close, don't panic, and save your burst for the incline. I measured it. The slope is steeper than it looks."
 		},
 		{
 			"choice": "(Final preparation)",
@@ -202,6 +202,10 @@
 						{
 							"say": "oguri",
 							"text": "Thank you for the meal."
+						},
+						{
+							"say": "belno",
+							"text": "That's... the whole pantry."
 						}
 					]
 				},

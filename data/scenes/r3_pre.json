@@ -30,11 +30,11 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "So you're the Kasamatsu girl. Uchi's been watching ya."
+			"text": "Oh, so yer the Kasamatsu girl. Uchi's been watchin' ya, ya know. Kono Tamamo Cross-sama doesn't waste time on nobodies."
 		},
 		{
 			"say": "tamamo",
-			"text": "Don't embarrass yourself out there. Uchi won't go easy."
+			"text": "Don't go embarrassin' yerself out there, Anta. Uchi won't go easy."
 		},
 		{
 			"choice": "(What do I say to her?)",
@@ -54,7 +54,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "...Ha! Ya say that like a greeting card."
+							"text": "...Ha! Ya talk like a greetin' card! Well, do yer best, then."
 						}
 					]
 				},
@@ -73,7 +73,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "There it is. Now we're talking."
+							"text": "There it is! Now we're talkin'."
 						}
 					]
 				},
@@ -92,7 +92,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Wha...? Uchi's trying to be scary here, Anta!"
+							"text": "Wha...? Uchi's tryin' ta be scary here, Anta! ...There's a takoyaki stand by gate two. Don't tell anyone I told ya."
 						}
 					]
 				}

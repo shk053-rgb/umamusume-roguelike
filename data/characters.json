@@ -67,5 +67,14 @@
 	},
 	"teacher": {
 		"name": "Teacher"
+	},
+	"norn": {
+		"name": "Norn Ace",
+		"hair": "#e8b84a",
+		"eyes": "#b05a8a",
+		"outfit": "#e4e6ee",
+		"ears": true,
+		"long_hair": true,
+		"note": "placeholder colours, not checked"
 	}
 }
