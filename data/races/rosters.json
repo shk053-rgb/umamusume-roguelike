@@ -1,0 +1,66 @@
+{
+	"_note": "Named runners per race with a one-line racing habit. Habits come from the concept doc's research notes (anime recaps and manga page descriptions). Entries with placeholder true are invented fillers. Race lineups are not verified; rosters are our design.",
+	"runners": {
+		"oguri": {
+			"name": "Oguri Cap",
+			"habit": "Runs low to the ground. Can get boxed in. Comeback from the far outside."
+		},
+		"march": {
+			"name": "Fujimasa March",
+			"habit": "Goes out fast and tires in the last stretch. Proud, hurt by broken promises."
+		},
+		"norn_ace": {
+			"name": "Norn Ace",
+			"habit": "Breezy, skips practice, mid-pack. Softens after losing to Oguri.",
+			"placeholder": true
+		},
+		"musaka": {
+			"name": "Musaka",
+			"habit": "Used here as a Tracen runner for the roster; in the doc she is the trainer who sets the Okan condition. Check before using.",
+			"placeholder": true
+		},
+		"tamamo": {
+			"name": "Tamamo Cross",
+			"habit": "Waits in the back half, then White Lightning: passes everyone within reach late. Never loses a head-on fight. Regroups and goes around the outside when shoved."
+		},
+		"obey_your_master": {
+			"name": "Obey Your Master",
+			"habit": "Plays psychological games before the race. Surges into the lead with 200 m left."
+		},
+		"tony_bianca": {
+			"name": "Tony Bianca",
+			"habit": "Overseas favorite. Waits for the right moment and mocks Tamamo's outside running."
+		},
+		"michelle_my_baby": {
+			"name": "Michelle My Baby",
+			"habit": "Aggressive and blunt. Elbows rivals out of position, draining their stamina."
+		},
+		"dicta_striker": {
+			"name": "Dicta Striker",
+			"habit": "Fights through pain, keeps running when hurt. Reached the Zone."
+		}
+	},
+	"races": {
+		"gold_junior_march": [
+			"march",
+			"norn_ace"
+		],
+		"mainichi_okan": [
+			"musaka",
+			"norn_ace"
+		],
+		"first_race_tamamo": [
+			"tamamo"
+		],
+		"japan_cup": [
+			"tamamo",
+			"obey_your_master",
+			"tony_bianca",
+			"michelle_my_baby"
+		],
+		"arima_kinen": [
+			"tamamo",
+			"dicta_striker"
+		]
+	}
+}
