@@ -2,7 +2,6 @@ extends Control
 ## First race vs Tamamo. Builds the screen and runs the flow:
 ## intro talk -> countdown -> Opening (2x speed) -> beat -> Middle -> beat -> Final stretch -> results.
 
-const DATA_PATH := "res://data/races/first_race_tamamo.json"
 const REACT_LEVELS := [["Never (fixed timing)", 0.0], ["Sometimes (first race)", 0.25], ["Often", 0.5], ["Always (hard)", 1.0]]
 const STEP := 1.0 / 60.0
 
@@ -28,7 +27,7 @@ var mood := HSlider.new()
 
 
 func _ready() -> void:
-	data = JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+	data = GameState.load_json("res://data/races/%s.json" % GameState.race_id)
 	RaceLayout.build(self)
 	dialogue.advanced.connect(_next_line)
 	dialogue.chosen.connect(_on_chosen)
