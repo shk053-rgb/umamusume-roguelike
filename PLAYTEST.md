@@ -8,7 +8,7 @@
 ## How to play
 - **Space, Enter or a click** moves the story along. A first click finishes the line, a second moves on.
 - Pick choices with the mouse.
-- In a race: **hold** the burst button (see on-screen hint) and release it at the right time. Choices on the way change your stamina and timing.
+- In a race: **hold the HOLD TO BURST button (or Space)** and let go at the right time. Choices on the way change your stamina and timing.
 - After a race press **Continue the story**.
 - A full run is: opening, race 1 to race 5 with story scenes between them, then an ending, then an upgrade pick, then a new run.
 - Your upgrades are saved on your computer (`meta_save.json`). To start fresh, delete that file (in Godot: **Project > Open User Data Folder**).
