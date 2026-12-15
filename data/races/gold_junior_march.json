@@ -1,0 +1,297 @@
+{
+	"title": "Gold Junior",
+	"tuning": {
+		"length": 800,
+		"base": 16.0,
+		"drain": 0.8,
+		"burst_add": 7,
+		"debt_rate": 5,
+		"pay_rate": 20,
+		"tired_v": 13,
+		"max_hold": 8,
+		"low_at": 20,
+		"wind_drain": 0.5,
+		"shake_secs": 3,
+		"shake_slow": 1,
+		"rattled_power": 0.5,
+		"phases": [
+			280,
+			384
+		],
+		"mood": 0,
+		"react": 0.25,
+		"tamamo": {
+			"early": 16.75,
+			"fire_at": 99999,
+			"jitter": 0,
+			"cue_secs": 2.4,
+			"reach": 1000000000.0,
+			"after": 16.0,
+			"fade": 0.0,
+			"floor": 16.0,
+			"luck": 0.0,
+			"mood_shift": 0,
+			"react_margin": 0,
+			"react_cue": 1.4,
+			"react_reach": 0,
+			"react_delay": [
+				0.6,
+				1
+			],
+			"early_cost": 0.0,
+			"noise": 0.2
+		}
+	},
+	"runners": [
+		{
+			"id": "oguri",
+			"name": "Oguri Cap",
+			"short": "Oguri",
+			"hair": "#c3c8cf",
+			"fit": "#2d4e9c",
+			"trim": "#ffffff",
+			"num": 6,
+			"lane": 3,
+			"player": true
+		},
+		{
+			"id": "march",
+			"name": "Fujimasa March",
+			"short": "March",
+			"hair": "#3b3448",
+			"fit": "#8a2a3a",
+			"trim": "#f2efe6",
+			"num": 3,
+			"lane": 4,
+			"rival": true
+		},
+		{
+			"id": "f0",
+			"name": "Kasamatsu Dawn",
+			"short": "Kasamatsu Dawn",
+			"hair": "#5a3a22",
+			"fit": "#e0a43a",
+			"trim": "#f2efe6",
+			"num": 1,
+			"lane": 0,
+			"v0": 15.5,
+			"v1": 15.2,
+			"at": 0.55
+		},
+		{
+			"id": "f1",
+			"name": "Rice Field",
+			"short": "Rice Field",
+			"hair": "#d8b25a",
+			"fit": "#7fae5a",
+			"trim": "#f2efe6",
+			"num": 2,
+			"lane": 1,
+			"v0": 15.4,
+			"v1": 15.4,
+			"at": 0.5
+		},
+		{
+			"id": "f2",
+			"name": "Harbor Light",
+			"short": "Harbor Light",
+			"hair": "#2a2226",
+			"fit": "#5a8ad9",
+			"trim": "#f2efe6",
+			"num": 4,
+			"lane": 2,
+			"v0": 15.3,
+			"v1": 15.5,
+			"at": 0.6
+		},
+		{
+			"id": "f3",
+			"name": "Blue Lantern",
+			"short": "Blue Lantern",
+			"hair": "#3b2f4f",
+			"fit": "#c27bd6",
+			"trim": "#f2efe6",
+			"num": 5,
+			"lane": 5,
+			"v0": 15.2,
+			"v1": 15.6,
+			"at": 0.7
+		}
+	],
+	"choices": {
+		"pack": {
+			"stamina": 4
+		},
+		"move": {
+			"distance": 8,
+			"stamina": -2
+		},
+		"watch": {
+			"cue_bonus": 1.2
+		},
+		"rhythm": {
+			"power_bonus": 0.05
+		}
+	},
+	"intro": [
+		[
+			"",
+			"Kasamatsu. The Gold Junior. Win, and Oguri leaves for the national stage."
+		],
+		[
+			"Kitahara",
+			"Easy, easy. Settle in behind March. Don't, uh, waste it early."
+		],
+		[
+			"Fujimasa March",
+			"Don't hold back on me, Oguri."
+		],
+		[
+			"Oguri Cap",
+			"I won't."
+		]
+	],
+	"beats": [
+		{
+			"name": "MIDDLE",
+			"lines": [
+				[
+					"",
+					"March is out front, running hard. The pack settles."
+				],
+				[
+					"Belno Light",
+					"(from the rail) She's burning her stamina. Wait for her to slow!"
+				]
+			],
+			"question": [
+				"Oguri Cap",
+				"(Where do I run the middle?)"
+			],
+			"options": [
+				[
+					"pack",
+					"Tuck into the pack",
+					"Save a little stamina"
+				],
+				[
+					"move",
+					"Move up toward the front",
+					"Gain ground, cost a little stamina"
+				]
+			]
+		},
+		{
+			"name": "FINAL STRETCH",
+			"lines": [
+				[
+					"",
+					"The final stretch. March's pace is dropping."
+				],
+				[
+					"Kitahara",
+					"Now's a good time. Go if you want!"
+				]
+			],
+			"question": [
+				"Oguri Cap",
+				"(What do I focus on?)"
+			],
+			"options": [
+				[
+					"watch",
+					"Watch March",
+					"Hear her tell a little sooner"
+				],
+				[
+					"rhythm",
+					"Find my own rhythm",
+					"A slightly stronger burst"
+				]
+			]
+		}
+	],
+	"race_lines": {
+		"burst": [
+			"Oguri Cap",
+			"Now!"
+		],
+		"cue1": [
+			"Fujimasa March",
+			"hff... hff..."
+		],
+		"cue2": [
+			"Fujimasa March",
+			"(I'm not done yet...)"
+		],
+		"notice": [
+			"Fujimasa March",
+			"(She's pulling away. Not yet!)"
+		],
+		"tired": [
+			"Oguri Cap",
+			"(My legs... they won't answer.)"
+		],
+		"safe": [
+			"Fujimasa March",
+			"Tch! She's gone!"
+		],
+		"passed": [
+			"Oguri Cap",
+			"(Keep going!)"
+		]
+	},
+	"after": {
+		"never": {
+			"label": "no burst",
+			"o": "(I kept waiting for the right moment... and it never came. I didn't even try.)",
+			"t": "You didn't even try?"
+		},
+		"gassed": {
+			"label": "gassed",
+			"o": "(I went way too hard. By the last stretch I was so gassed I couldn't even kick.)",
+			"t": "You went too hard, too soon.",
+			"win_o": "(I emptied everything... and somehow it was enough. I can barely stand.)"
+		},
+		"early": {
+			"label": "too early",
+			"o": "(I opened the gap too early. When it mattered, there was nothing left in my legs.)",
+			"t": "Too early. You ran out of legs.",
+			"win_o": "(I went early and just barely held on. My legs are still shaking.)"
+		},
+		"late": {
+			"label": "too late",
+			"o": "(She was already gone when I moved. I waited too long.)",
+			"t": "Too slow. I was already gone."
+		},
+		"short": {
+			"label": "let go too soon",
+			"o": "(I let go too soon. One more breath and I'd have been out of her reach.)",
+			"t": "Close. But close doesn't count."
+		},
+		"rattled": {
+			"label": "caught in reach",
+			"o": "(I moved, but not far enough. She was right on my shoulder when the lightning hit.)",
+			"t": "Not far enough."
+		},
+		"good": {
+			"label": "well timed",
+			"o": "(I timed it right. She was just... faster at the very end. Next time.)",
+			"t": "...Good race. Better than most.",
+			"win_o": "(I felt her coming. But this time, I was already gone.)"
+		}
+	},
+	"win_tamamo": "...You beat me. I'm not done. I'll keep running.",
+	"course": {
+		"real_distance_m": 1600,
+		"surface": "dirt",
+		"track": "Kasamatsu (local circuit)",
+		"sim_scale": 0.5,
+		"verified": false,
+		"note": "Gold Junior distance and surface are not confirmed from the source; 1600 m dirt is a placeholder guess for a local-circuit junior race."
+	},
+	"rival_style": {
+		"kind": "fast_start_then_fade",
+		"note": "March goes out fast and tires late. The rival AI cannot do this yet (needs a code change); until then she runs a steady pace and never fires White Lightning."
+	}
+}
