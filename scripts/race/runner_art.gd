@@ -7,7 +7,8 @@ const SKIN := Color("#f1d0b8")
 const LEAN := 0.22
 
 
-static func draw(ci: CanvasItem, u: RaceRunner, at: Vector2, s: float, ph: float, glow: bool) -> void:
+static func draw(ci: CanvasItem, u: RaceRunner, at: Vector2, s: float, ph: float, glow: bool, lunge: float = 0.0) -> void:
+	var lean := LEAN + lunge
 	var sw := sin(ph)
 	ci.draw_set_transform(at + Vector2(0, 5.4 * s), 0.0, Vector2(1.0, 0.27))
 	ci.draw_circle(Vector2.ZERO, 3.2 * s, Color(0, 0, 0, 0.25))
@@ -20,7 +21,7 @@ static func draw(ci: CanvasItem, u: RaceRunner, at: Vector2, s: float, ph: float
 	var a := 0.85 * sin(ph + PI)
 	_limb(ci, Vector2(0, 0.6 * s), a, a - 0.25 - 0.9 * maxf(0.0, cos(ph + PI)), 2.5 * s, SKIN.darkened(0.15), 0.85 * s)
 	# leaning upper body
-	ci.draw_set_transform(at, LEAN, Vector2.ONE)
+	ci.draw_set_transform(at, lean, Vector2.ONE)
 	_limb(ci, Vector2(0.8, -3.0) * s, -0.9 * sw, -0.9 * sw + 1.4, 1.2 * s, u.fit.darkened(0.3), 0.6 * s)
 	_seg(ci, Vector2(0, -0.2) * s, Vector2(0.7, -3.2) * s, u.fit, 2.1 * s)
 	ci.draw_colored_polygon(PackedVector2Array([Vector2(-1.3, 0.9) * s, Vector2(1.3, 0.9) * s, Vector2(0.9, -0.4) * s, Vector2(-0.8, -0.4) * s]), u.trim)
@@ -31,7 +32,7 @@ static func draw(ci: CanvasItem, u: RaceRunner, at: Vector2, s: float, ph: float
 	a = 0.85 * sin(ph)
 	_limb(ci, Vector2(0, 0.6 * s), a, a - 0.25 - 0.9 * maxf(0.0, cos(ph)), 2.5 * s, SKIN, 0.9 * s)
 	# head, hair, ears
-	ci.draw_set_transform(at, LEAN, Vector2.ONE)
+	ci.draw_set_transform(at, lean, Vector2.ONE)
 	_curve(ci, Vector2(0.6, -5.4) * s, Vector2(-1.2, -5.2) * s, Vector2(-2.2, -3.2 + sw * 0.5) * s, u.hair, 1.5 * s)
 	ci.draw_circle(Vector2(1.0, -4.9) * s, 1.3 * s, u.hair)
 	ci.draw_circle(Vector2(1.55, -4.65) * s, 0.95 * s, SKIN)

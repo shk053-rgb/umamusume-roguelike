@@ -41,24 +41,29 @@ static func _top_bar(s: Control) -> HBoxContainer:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 12)
 	var title := Label.new()
-	title.text = "%s: Oguri vs Tamamo   (prototype, 1000m)" % s.data.title
+	title.text = "%s: Oguri vs Tamamo" % s.data.title
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.add_theme_font_size_override("font_size", 22)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(title)
-	bar.add_child(_label("Tamamo reacts:"))
+	bar.add_child(_label("Tamamo:"))
 	for lvl: Array in s.REACT_LEVELS:
 		s.react_pick.add_item(lvl[0])
 	s.react_pick.select(1)
 	s.react_pick.focus_mode = Control.FOCUS_NONE
 	bar.add_child(s.react_pick)
-	bar.add_child(_label("Mood: relaxed"))
+	bar.add_child(_label("Mood: calm"))
 	s.mood.min_value = -1.0
 	s.mood.max_value = 1.0
 	s.mood.step = 0.5
-	s.mood.custom_minimum_size = Vector2(120, 0)
+	s.mood.custom_minimum_size = Vector2(90, 0)
 	s.mood.focus_mode = Control.FOCUS_NONE
 	bar.add_child(s.mood)
 	bar.add_child(_label("fired up"))
+	s.mute.text = "Sound on"
+	s.mute.focus_mode = Control.FOCUS_NONE
+	bar.add_child(s.mute)
 	return bar
 
 

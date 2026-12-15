@@ -44,12 +44,14 @@ func say(line: Array, wait: bool) -> void:
 	_text.visible_ratio = 0.0
 	_clear_choices()
 	waiting = wait
+	offset_top = -150.0 if wait else -96.0 # quick in-race lines use a smaller box
 	show()
 
 
 ## Show choice buttons. Each option is [key, title, hint].
 func ask(line: Array, options: Array) -> void:
 	say(line, false)
+	offset_top = -150.0
 	for o: Array in options:
 		var b := Button.new()
 		b.text = str(o[1]) if str(o[2]) == "" else "%s\n%s" % [o[1], o[2]]
