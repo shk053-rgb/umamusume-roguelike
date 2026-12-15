@@ -27,6 +27,7 @@ func _ready() -> void:
 	continue_button = _button(box, "Continue", Meta.resume)
 	continue_button.disabled = not Meta.has_checkpoint()
 	_button(box, "Endings", GameState.go_to.bind("gallery:"))
+	_button(box, "Codex", func() -> void: get_tree().change_scene_to_file("res://scenes/meta/codex_screen.tscn"))
 	diff_button = _button(box, "", _cycle)
 	diff_button.text = LABELS[LEVELS.find(GameState.difficulty)]
 	_button(box, "Settings", GameState.go_to.bind("settings:"))
