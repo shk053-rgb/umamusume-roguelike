@@ -22,7 +22,10 @@ const PLACEHOLDERS := {
 }
 const VOICES := 6 ## sounds that can overlap (a stride tick on top of the spurt whoosh)
 
-var settings: Dictionary = {"music": 0.8, "sfx": 0.8, "text_speed": 1}
+const NOTE_SPEEDS := [["Slow", 0.75], ["Normal", 1.0], ["Fast", 1.35]]
+## Saved player settings. timing_offset_ms / note_speed / high_contrast are read through GameState.
+var settings: Dictionary = {"music": 0.8, "sfx": 0.8, "text_speed": 1,
+		"timing_offset_ms": 0.0, "note_speed": 1, "high_contrast": false}
 var played: Array[String] = [] ## names played, for tests
 var _cache: Dictionary = {}
 var _sfx_players: Array[AudioStreamPlayer] = []

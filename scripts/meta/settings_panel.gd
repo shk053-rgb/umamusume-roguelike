@@ -7,6 +7,10 @@ var music_slider := HSlider.new()
 var sfx_slider := HSlider.new()
 var speed_pick := OptionButton.new()
 var touch_pick := OptionButton.new()
+var note_speed_pick := OptionButton.new()
+var contrast_check := CheckButton.new()
+var calibrate_button := Button.new()
+var offset_label := Label.new()
 var controls_box := VBoxContainer.new()
 
 
@@ -23,11 +27,49 @@ func _ready() -> void:
 	touch_pick.select(["auto", "on", "off"].find(Audio.settings.get("touch", "auto")))
 	_row("Touch buttons in races", touch_pick, 0.0)
 	touch_pick.item_selected.connect(func(i: int) -> void: _change("touch", ["auto", "on", "off"][i]))
+	_build_rhythm_options()
 	_build_controls()
 	music_slider.value_changed.connect(func(v: float) -> void: _change("music", v))
 	sfx_slider.value_changed.connect(func(v: float) -> void: _change("sfx", v))
 	sfx_slider.drag_ended.connect(func(_c: bool) -> void: Audio.play("burst")) ## sample sound
 	speed_pick.item_selected.connect(func(i: int) -> void: _change("text_speed", i))
+
+
+## Note speed, high-contrast notes and the timing calibration button (all read by the rhythm race).
+func _build_rhythm_options() -> void:
+	for n: Array in Audio.NOTE_SPEEDS:
+		note_speed_pick.add_item(n[0])
+	note_speed_pick.select(clampi(int(Audio.settings.get("note_speed", 1)), 0, Audio.NOTE_SPEEDS.size() - 1))
+	_row("Note speed", note_speed_pick, 0.0)
+	note_speed_pick.item_selected.connect(func(i: int) -> void: _change("note_speed", i))
+	contrast_check.text = "High-contrast notes"
+	contrast_check.button_pressed = bool(Audio.settings.get("high_contrast", false))
+	contrast_check.toggled.connect(func(on: bool) -> void: _change("high_contrast", on))
+	add_child(contrast_check)
+	calibrate_button.text = "Calibrate timing"
+	calibrate_button.custom_minimum_size = Vector2(0, 40)
+	calibrate_button.pressed.connect(open_calibration)
+	add_child(calibrate_button)
+	offset_label.add_theme_font_size_override("font_size", 14)
+	add_child(offset_label)
+	refresh_offset_label()
+
+
+func refresh_offset_label() -> void:
+	offset_label.text = "Timing offset: %+d ms (0 = not calibrated)" % roundi(GameState.timing_offset_ms)
+
+
+func open_calibration() -> CalibrationPanel:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS ## still works over the paused pause menu
+	add_child(layer)
+	var cal := CalibrationPanel.new()
+	layer.add_child(cal)
+	cal.closed.connect(func() -> void:
+		refresh_offset_label()
+		layer.queue_free())
+	return cal
 
 
 ## A "Controls" button that opens or closes the list of keys and gamepad buttons.

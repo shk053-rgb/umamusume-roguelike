@@ -12,6 +12,20 @@ var last_target: String = ""
 ## saved. The race reads react_chance() later; nothing in the race uses it yet.
 var difficulty: String = "sometimes"
 const REACT := {"never": 0.0, "sometimes": 0.25, "often": 0.5}
+## Rhythm race settings, saved with the other settings (set on the Settings screen).
+## timing_offset_ms: how late the player's taps usually land after the beat (negative = early), from
+## the calibration screen. The race judges a tap at (tap_time - timing_offset_ms / 1000).
+var timing_offset_ms: float:
+	get: return float(Audio.settings.get("timing_offset_ms", 0.0))
+	set(v):
+		Audio.settings["timing_offset_ms"] = clampf(v, -300.0, 300.0)
+		Audio.save_settings()
+## true = notes drawn in big, high-contrast colours (white/yellow on black, thick outline).
+var high_contrast_notes: bool:
+	get: return bool(Audio.settings.get("high_contrast", false))
+	set(v):
+		Audio.settings["high_contrast"] = v
+		Audio.save_settings()
 var scene_id: String = "" ## Which data/scenes/<id>.json the VN screen plays.
 
 
@@ -19,6 +33,13 @@ func start_run() -> void:
 	stats = {"mood": 0, "resolve": 0}
 	Meta.begin_run()
 	go_to("scene:opening_kasamatsu")
+
+
+## How fast notes travel down the lane: 0.75 (Slow), 1.0 (Normal), 1.35 (Fast). Multiply the scroll
+## speed (or divide the time a note is visible) by this. It must not change when a note is judged.
+func note_speed_mult() -> float:
+	var i := clampi(int(Audio.settings.get("note_speed", 1)), 0, Audio.NOTE_SPEEDS.size() - 1)
+	return float(Audio.NOTE_SPEEDS[i][1])
 
 
 func react_chance() -> float:
