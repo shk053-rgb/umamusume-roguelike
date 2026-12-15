@@ -58,6 +58,8 @@ func _play(gs: Node, id: String, pick_last: bool) -> void:
 			vn.dialogue.tap()
 			lines += 1
 	_lines_total += lines
+	if vn.log_lines.size() < lines:
+		_bad.append("%s: backlog has %d entries for %d lines" % [id, vn.log_lines.size(), lines])
 	if gs.last_target == "":
 		_bad.append("%s (pick_last=%s): stuck after %d frames, %d lines" % [id, pick_last, frames, lines])
 	elif not _target_exists(gs.last_target):

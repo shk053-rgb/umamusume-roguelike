@@ -13,6 +13,8 @@ var stage := VnStage.new()
 var bw := ColorRect.new()
 var dialogue := DialogueBox.new()
 var stats_label := Label.new()
+var backlog := BacklogPanel.new()
+var log_lines: Array = [] ## [speaker name, text] for each line shown so far
 
 
 func _ready() -> void:
@@ -47,9 +49,34 @@ func _build() -> void:
 	stats_label.modulate = Color(1, 1, 1, 0.45)
 	stats_label.add_theme_font_size_override("font_size", 13)
 	add_child(stats_label)
+	var log_button := Button.new()
+	log_button.text = "Log (L)"
+	log_button.focus_mode = Control.FOCUS_NONE
+	log_button.position = Vector2(1170, 8)
+	log_button.pressed.connect(toggle_backlog)
+	add_child(log_button)
+	add_child(backlog)
+
+
+func toggle_backlog() -> void:
+	if backlog.visible:
+		backlog.hide()
+	else:
+		backlog.show_log(log_lines)
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_L:
+		toggle_backlog()
+		return
+	if backlog.visible: ## reading the log: Esc closes it, nothing else advances the story
+		if e is InputEventKey and e.pressed and e.keycode == KEY_ESCAPE:
+			backlog.hide()
+			get_viewport().set_input_as_handled()
+		return
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP:
+		backlog.show_log(log_lines)
+		return
 	if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_SPACE, KEY_ENTER]:
 		dialogue.tap()
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
@@ -70,7 +97,9 @@ func _run() -> void:
 			stage.speaker = who
 			stage.queue_redraw()
 			var display: String = characters.get(who, {}).get("name", who.capitalize()) if who != "" else ""
-			dialogue.say([display, step.get("text", step.get("narrate", ""))], true)
+			var line: String = step.get("text", step.get("narrate", ""))
+			log_lines.append([display, line])
+			dialogue.say([display, line], true)
 			return
 		if step.has("choice"):
 			_options = step.options
@@ -79,6 +108,7 @@ func _run() -> void:
 				opts.append([str(i), _options[i].text, ""])
 			var who: String = step.get("speaker", scene.get("speaker", _main_speaker()))
 			stage.speaker = who
+			log_lines.append([characters.get(who, {}).get("name", who.capitalize()), step.choice])
 			dialogue.ask([characters.get(who, {}).get("name", who.capitalize()), step.choice], opts)
 			return
 		if step.has("goto"):
@@ -116,6 +146,7 @@ func _apply_staging(step: Dictionary) -> void:
 
 func _on_chosen(key: String) -> void:
 	var opt: Dictionary = _options[int(key)]
+	log_lines.append(["", "> " + str(opt.text)])
 	GameState.add(opt.get("effects", {}))
 	stats_label.text = "Story stats (debug): " + JSON.stringify(GameState.stats)
 	var then: Array = opt.get("then", [])
