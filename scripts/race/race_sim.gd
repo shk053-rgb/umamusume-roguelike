@@ -95,7 +95,7 @@ func release_burst(auto: bool = false) -> void:
 	else:
 		release = "overrun" if auto else ("early" if held < float(sweet[0]) else "late")
 		if auto:
-			var o: Dictionary = cfg.get("overrun", {"debt": 4.0, "mom": 0.3})
+			var o: Dictionary = cfg.get("overrun", {"debt": 8.0, "mom": 0.2})
 			debt += float(o.debt)
 			stride.mom = float(o.mom)
 	events.append({"k": "release", "kind": release})

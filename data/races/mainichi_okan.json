@@ -57,7 +57,7 @@
       "jitter": 25,
       "cue_secs": 2.4,
       "reach": 40,
-      "after": 20.5,
+      "after": 20.3,
       "fade": 0.25,
       "floor": 16.0,
       "luck": 0.6,
