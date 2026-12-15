@@ -1,0 +1,90 @@
+{
+	"_note": "Short announcer callouts for races, 3-5 per event. Hype style after the manga announcer pages. Short quotes from the manga: 'White Lightning!', 'It's Oguri Cap!!!'. The rest is our own wording. {rival} = rival name, {m} = metres left.",
+	"start": [
+		"And they're off!",
+		"The gates fly open!",
+		"Here we go, the field breaks clean!",
+		"They're away, and the crowd is on its feet!"
+	],
+	"oguri_moves_inside": [
+		"Oguri Cap hugs the rail!",
+		"Oguri cuts to the inside, saving every step!",
+		"She slips down the inside lane!"
+	],
+	"oguri_moves_middle": [
+		"Oguri Cap settles in the middle of the pack!",
+		"Oguri holds the center, waiting!",
+		"She sits mid-pack, eyes forward!"
+	],
+	"oguri_moves_outside": [
+		"Oguri swings wide!",
+		"Oguri takes the outside, looking for room!",
+		"She goes around, plenty of ground to cover!"
+	],
+	"boxed_in": [
+		"Oguri is boxed in! Nowhere to go!",
+		"The wall closes! She can't go inside or outside!",
+		"Trapped in the pack! Can she find a gap?",
+		"Blocked at the front! She can't sprint from there!"
+	],
+	"drafting": [
+		"Oguri tucks in behind {rival}, saving her legs!",
+		"Right on {rival}'s heels, out of the wind!",
+		"Slipstreaming! Oguri is catching her breath!"
+	],
+	"overtake": [
+		"Oguri passes {rival}!",
+		"{rival} is overtaken!",
+		"Oguri goes by on the outside!",
+		"Another one down! Oguri moves up!",
+		"She's through, past {rival}!"
+	],
+	"tamamo_breathing": [
+		"Look at Tamamo Cross. She's breathing slow and easy.",
+		"Tamamo is far too calm back there...",
+		"Something's about to happen with Tamamo. Listen to her breathe.",
+		"She's quiet. Too quiet."
+	],
+	"shes_coming": [
+		"She's coming!",
+		"She's coming! She's coming!",
+		"She's coming!! Here she comes!!"
+	],
+	"white_lightning": [
+		"White Lightning!",
+		"Here it is! White Lightning!!",
+		"Tamamo Cross is flying, it's White Lightning!",
+		"Nobody can stop her, White Lightning!"
+	],
+	"head_on_clash": [
+		"Oguri and Tamamo, side by side!",
+		"Head to head! Neither will give an inch!",
+		"They're level! Tamamo never loses a head-on fight!",
+		"Shoulder to shoulder, what a battle!"
+	],
+	"final_200m": [
+		"Two hundred to go!",
+		"Two hundred metres left, and it's wide open!",
+		"It all comes down to the last two hundred!",
+		"Last 200, and here comes the charge!"
+	],
+	"photo_finish": [
+		"It's too close to call!",
+		"A photo finish! Wait for the board!",
+		"Nose to nose at the line!",
+		"Nobody knows who won!"
+	],
+	"win": [
+		"Oguri Cap wins!",
+		"It's Oguri Cap! Oguri Cap wins it!!",
+		"She did it! Oguri Cap crosses first!",
+		"Oguri Cap takes the race!",
+		"First across the line, Oguri Cap!"
+	],
+	"loss": [
+		"{rival} wins it, with Oguri Cap close behind!",
+		"Oguri Cap falls just short!",
+		"A hard-fought loss for Oguri Cap!",
+		"Not today for Oguri Cap, but what a race!"
+	]
+}
