@@ -72,6 +72,15 @@
 			"narrate": "And Tamamo crosses the line first."
 		},
 		{
+			"if": "race3_place == 2",
+			"then": [
+				{
+					"say": "tamamo",
+					"text": "Ya had me worried for a second there. Don't tell anyone."
+				}
+			]
+		},
+		{
 			"bg": "tok",
 			"look": "color",
 			"show": [
@@ -88,6 +97,15 @@
 			],
 			"say": "tamamo",
 			"text": "...Ya hung on longer than Uchi thought. Not bad, Anta."
+		},
+		{
+			"if": "race3_place >= 4",
+			"then": [
+				{
+					"say": "tamamo",
+					"text": "...Honestly? Ya weren't even close, Oguri. Where was the fire?"
+				}
+			]
 		},
 		{
 			"choice": "(What do I say?)",

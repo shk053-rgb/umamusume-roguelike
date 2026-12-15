@@ -44,7 +44,13 @@ Condition format: atoms joined by `and` / `or` (and binds tighter), optional `no
 - `last_ending == X` or `!= X`: ending of the previous run, from `save.memory[-1].ending`. X is the ending scene id without `ending_`: `dominant`, `win_most`, `win_few`, `lose_most`, `cooked` (cooked = the "lose all" ending).
 - `last_wins >= N`: wins in the previous run (`save.memory[-1].wins`).
 - `ending_seen X`: X is in `save.endings_seen`.
+- `raceN_won`, `raceN_dominant`: result of race N (1 to 5) in the current run, e.g. `race4_won`.
+- `raceN_place <= K` (also `>=`, `==`, `<`, `>`): finishing place in race N. It is false until the race code passes the place to `GameState.finish_race(won, dominant, place)` (the third argument is optional; `sim.place_of_me()` has it). Write the third-or-worse version as the default and gate the better ones.
 - `beat_tamamo_before`: needs one new save field, `save.flags.beat_tamamo`, set when Race 3 is won in any run.
 - All conditions are false on a first run.
 
 Where they are used now: `opening_kasamatsu`, `r1_pre`, `r2_pre`, `r3_pre` (two), `r4_pre`, `r4_after`, `r5_pre`, `ending_win_most`. `tools/scene_check.gd` checks the `then` steps and walks them as if the gate were true.
+
+Branching on results: Race 4 uses gated `goto` steps at the top of `r4_after` to jump to `r4_after_win` or `r4_after_2nd`. Race 3 uses gated lines in `r3_lose` and `r3_win`.
+
+`save.scenes_seen` lists every scene the VN player has shown (across runs). The codex reads it.

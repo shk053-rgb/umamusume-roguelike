@@ -24,6 +24,24 @@ static func _atom(atom: String, save: Dictionary) -> bool:
 	var last: Dictionary = memory[-1] if not memory.is_empty() else {}
 	if atom == "beat_tamamo_before":
 		return bool(save.get("flags", {}).get("beat_tamamo", false))
+	var rm := RegEx.create_from_string("^race(\\d)_(won|dominant|place)(?: (<=|>=|==|<|>) (\\d+))?$").search(atom)
+	if rm: ## this run's results: race4_won, race3_dominant, race4_place <= 2 (place needs finish_race's place)
+		var meta_node: Node = (Engine.get_main_loop() as SceneTree).root.get_node("Meta")
+		var res: Dictionary = meta_node.results.get(int(rm.get_string(1)), {})
+		match rm.get_string(2):
+			"won": return bool(res.get("won", false))
+			"dominant": return bool(res.get("dominant", false))
+		if not res.has("place"):
+			return false ## place not recorded: treat as unknown (false)
+		var pa := float(res["place"])
+		var pb := float(rm.get_string(4))
+		match rm.get_string(3):
+			"<=": return pa <= pb
+			">=": return pa >= pb
+			"==": return pa == pb
+			"<": return pa < pb
+			">": return pa > pb
+		return false
 	if atom.begins_with("ending_seen "):
 		return save.get("endings_seen", []).has("ending_" + atom.substr(12).strip_edges())
 	var p := atom.split(" ", false)
