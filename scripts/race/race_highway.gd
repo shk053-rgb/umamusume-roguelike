@@ -81,6 +81,10 @@ func _draw() -> void:
 	for b in _bursts:
 		var q: float = b.t / 0.3
 		draw_arc(Vector2(hx, cy), ring + q * 26.0, 0.0, TAU, 40, Color(GOLD if b.g == "perfect" else Color.WHITE, 1.0 - q), 4.0)
+		if b.g == "perfect": ## hit sparks: short gold rays flying out of the ring
+			for i in 8:
+				var d := Vector2.from_angle(TAU * i / 8.0 + 0.2)
+				draw_line(Vector2(hx, cy) + d * (ring + q * 30.0), Vector2(hx, cy) + d * (ring + 8.0 + q * 44.0), Color(GOLD, 1.0 - q), 3.0)
 	if _judge_t < 0.45:
 		var ja := 1.0 - _judge_t / 0.45
 		var col := GOLD if _judge == "perfect" else (Color.WHITE if _judge == "good" else BAD)

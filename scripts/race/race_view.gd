@@ -25,6 +25,64 @@ var call_text: String = "" ## Announcer line in the top strip.
 var call_t: float = 0.0
 var pops: Array[Dictionary] = [] ## {txt, col, size, t}
 var _off := Vector2.ZERO ## Shake offset for this frame.
+var punch: float = 0.0 ## Camera punch: a quick extra zoom that snaps back (release, White Lightning).
+var flash_col := Color.WHITE ## Flash tint (blue-white for White Lightning).
+var sparks: Array[Dictionary] = [] ## {p, v, life, t, col}; p is relative to Oguri's feet
+var rings: Array[Dictionary] = [] ## Shockwave rings at Oguri: {t, col, life}
+var bolt_t: float = 9.0 ## Time since White Lightning (draws the bolt for a moment)
+var _me_at := Vector2.ZERO ## Where Oguri was drawn last frame (screen)
+var _tam_at := Vector2.ZERO
+
+
+## Effects strength: Settings > "Reduce screen shake and flashes" turns them down.
+func fx() -> float:
+	return 0.35 if GameState.reduce_motion else 1.0
+
+
+## Screen shake in pixels, capped so the runners stay readable.
+func kick_shake(px: float) -> void:
+	shake = clampf(maxf(shake, px * fx()), 0.0, 14.0)
+
+
+func kick_flash(a: float, col: Color = Color.WHITE) -> void:
+	flash = maxf(flash, a * (0.5 if GameState.reduce_motion else 1.0))
+	flash_col = col
+
+
+## Little sparks off Oguri's feet for a good tap (bigger and gold for PERFECT).
+func spark(grade: String) -> void:
+	var n := 6 if grade == "perfect" else 3
+	var col := GOLD if grade == "perfect" else Color(1, 1, 1, 0.9)
+	for i in n:
+		var ang := randf_range(PI * 0.85, PI * 1.45) ## up and back, like kicked-up turf
+		sparks.append({"p": Vector2.ZERO, "v": Vector2.from_angle(ang) * randf_range(90.0, 170.0), "life": 0.35, "t": 0.0, "col": col})
+
+
+## PERFECT RELEASE: camera punch, a gold shockwave and a burst of sparks.
+func release_burst() -> void:
+	punch = maxf(punch, 0.14 * fx())
+	kick_shake(8.0)
+	kick_flash(0.35, Color("#fff3c4"))
+	rings.append({"t": 0.0, "col": GOLD, "life": 0.5})
+	for i in 14:
+		var ang := TAU * i / 14.0 + randf_range(-0.1, 0.1)
+		sparks.append({"p": Vector2(0, -20), "v": Vector2.from_angle(ang) * randf_range(180.0, 280.0), "life": 0.45, "t": 0.0, "col": GOLD})
+
+
+## SPURT pressed: a blue ring and a small punch (the big one waits for the release).
+func spurt_start() -> void:
+	punch = maxf(punch, 0.06 * fx())
+	kick_shake(10.0)
+	kick_flash(0.45)
+	rings.append({"t": 0.0, "col": Color("#5fd0ff"), "life": 0.4})
+
+
+## Tamamo's White Lightning: blue-white flash, hard punch, a bolt onto her.
+func lightning() -> void:
+	punch = maxf(punch, 0.12 * fx())
+	kick_shake(14.0)
+	kick_flash(0.7, Color("#d8ecff"))
+	bolt_t = 0.0
 
 
 func pop(txt: String, col: Color, fs: int = 18) -> void:
@@ -42,6 +100,16 @@ func _process(dt: float) -> void:
 	head_on_t = maxf(0.0, head_on_t - dt)
 	call_t += dt
 	shake *= pow(0.88, dt * 60.0)
+	punch *= pow(0.82, dt * 60.0)
+	bolt_t += dt
+	for sp in sparks:
+		sp.t += dt
+		sp.p += sp.v * dt
+		sp.v *= pow(0.9, dt * 60.0)
+	sparks = sparks.filter(func(sp: Dictionary) -> bool: return sp.t < sp.life)
+	for r in rings:
+		r.t += dt
+	rings = rings.filter(func(r: Dictionary) -> bool: return r.t < r.life)
 	if not frozen:
 		flash = maxf(0.0, flash - dt * 3.0)
 	zoom += ((1.15 if sim.holding else 1.0) - zoom) * minf(1.0, dt * 3.6)
@@ -59,7 +127,7 @@ func _draw() -> void:
 	var w := size.x
 	var h := size.y - RaceHighway.HEIGHT ## the note lane (RaceHighway) sits under the track
 	var length: float = sim.cfg.length
-	var ppm := maxf(6.5, w / 80.0) * zoom
+	var ppm := maxf(6.5, w / 80.0) * zoom * (1.0 + punch)
 	var font := MangaTheme.body()
 	var now := Time.get_ticks_msec() / 1000.0
 	_off = Vector2(randf_range(-0.5, 0.5), randf_range(-0.5, 0.5)) * shake
@@ -93,13 +161,19 @@ func _draw() -> void:
 	order.sort_custom(func(a: RaceRunner, b: RaceRunner) -> bool: return a.lane < b.lane)
 	for u: RaceRunner in order:
 		var x: float = to_x.call(u.pos)
+		var at := Vector2(x, lane_y.call(u.lane)) + _off
+		if u == sim.me:
+			_me_at = at
+		elif u == sim.tam:
+			_tam_at = at
 		if x > -80.0 and x < w + 80.0:
-			_runner(u, Vector2(x, lane_y.call(u.lane)) + _off, s, lane_h, now, font)
+			_runner(u, at, s, lane_h, now, font)
 	draw_set_transform(Vector2.ZERO)
+	_draw_fx(s)
 	if frozen:
 		draw_rect(Rect2(0, 0, w, h), Color(0.04, 0.08, 0.16, 0.4))
 	if flash > 0.0:
-		draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, flash))
+		draw_rect(Rect2(0, 0, w, h), Color(flash_col, flash))
 	_draw_strip(w, length, font)
 	if overlay != "":
 		var big := MangaTheme.display()
@@ -187,15 +261,45 @@ func _ellipse(c: Vector2, r: float, col: Color, width: float) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## White streaks that get thicker the faster Oguri runs.
+## Streaks that get thicker the faster Oguri runs: white, blue while SPURT is held,
+## gold during the kick after a PERFECT RELEASE. Kept faint so runners stay readable.
 func _speed_lines(w: float, h: float, now: float) -> void:
 	var fast := maxf(0.0, sim.me.v - 16.0) / 5.0
 	if frozen or not racing or fast < 0.05:
 		return
+	var col := Color.WHITE
+	if sim.t < sim.kick_until:
+		col = GOLD
+	elif sim.holding:
+		col = Color("#9fe0ff")
 	for i in int(14.0 * fast + 3.0):
 		var y := STRIP_H + 12.0 + fmod(i * 97.0, h - STRIP_H - 20.0)
 		var x := (w + 200.0) - fmod(now * 1000.0 * (0.8 + fast) + i * 173.0, w + 400.0)
-		draw_line(Vector2(x, y), Vector2(x + 40.0 + 120.0 * fast, y), Color(1, 1, 1, minf(0.5, fast * 0.6)), 2.0)
+		draw_line(Vector2(x, y), Vector2(x + 40.0 + 120.0 * fast, y), Color(col, minf(0.45, fast * 0.6)), 2.0)
+
+
+## Sparks, shockwave rings and the White Lightning bolt (screen space, over the runners).
+func _draw_fx(s: float) -> void:
+	var feet := _me_at + Vector2(0, 5.0 * s)
+	for sp in sparks:
+		var a: float = 1.0 - sp.t / sp.life
+		var p: Vector2 = feet + sp.p
+		var tail: Vector2 = sp.v * 0.03
+		draw_line(p - tail, p, Color(sp.col, a), 2.5 if sp.col == GOLD else 2.0)
+	for r in rings:
+		var q: float = r.t / r.life
+		var c := _me_at + Vector2(0, -2.5 * s)
+		draw_arc(c, 10.0 * s * (0.6 + q * 1.6), 0.0, TAU, 40, Color(r.col, (1.0 - q) * 0.9), 5.0 * (1.0 - q) + 1.0)
+	if bolt_t < 0.35 and _tam_at != Vector2.ZERO:
+		var a := 1.0 - bolt_t / 0.35
+		var pts := PackedVector2Array()
+		var top := Vector2(_tam_at.x + 40.0, STRIP_H)
+		for i in 8:
+			var q := i / 7.0
+			var p := top.lerp(_tam_at + Vector2(0, -4.0 * s), q)
+			pts.append(p + Vector2((18.0 if i % 2 else -18.0) * (1.0 - q), 0))
+		draw_polyline(pts, Color(0.85, 0.95, 1.0, a), 6.0)
+		draw_polyline(pts, Color(1, 1, 1, a), 2.0)
 
 
 ## Top strip: everyone's progress, plus the announcer's latest call.

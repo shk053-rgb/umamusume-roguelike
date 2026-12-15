@@ -30,6 +30,7 @@
     "debt_rate": 4.5,
     "pay_rate": 18,
     "max_hold": 7,
+    "sweet_kick": {"add": 3.0, "secs": 3.0},
     "tired_v": 12.5,
     "low_at": 18,
     "rattled_power": 0.5,
@@ -49,7 +50,7 @@
     "mood": 0,
     "react": 0.25,
     "tamamo": {
-      "early": 17.7,
+      "early": 17.9,
       "fire_at": 320,
       "jitter": 25,
       "cue_secs": 2.4,

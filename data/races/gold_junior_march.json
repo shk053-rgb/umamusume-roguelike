@@ -30,6 +30,7 @@
     "debt_rate": 4.5,
     "pay_rate": 18,
     "max_hold": 7,
+    "sweet_kick": {"add": 2.0, "secs": 2.5},
     "tired_v": 12.5,
     "low_at": 18,
     "rattled_power": 0.5,

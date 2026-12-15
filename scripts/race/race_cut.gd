@@ -29,7 +29,7 @@ func begin(e: Dictionary) -> void:
 func update(dt: float) -> void:
 	_t += dt
 	var k := _t / _dur
-	_view.flash = 1.0 - (k - 0.22) / 0.08 if k > 0.22 and k < 0.3 else 0.0
+	_view.flash = (1.0 - (k - 0.22) / 0.08 if k > 0.22 and k < 0.3 else 0.0) * (0.5 if GameState.reduce_motion else 1.0)
 	var ease := clampf((k - 0.25) / 0.55, 0.0, 1.0)
 	_sim.tam.pos = lerpf(_e.from, _e.to, 1.0 - pow(1.0 - ease, 3.0))
 	var names: Array = _e.passed

@@ -258,19 +258,20 @@ func _handle_events() -> void:
 			"stride":
 				highway.judge(e.grade)
 				Audio.play(e.grade)
+				if e.grade != "miss":
+					view.spark(e.grade)
 				if e.combo in [10, 25, 50, 100]:
 					view.pop("%d COMBO!" % e.combo, Color("#ffd23f"), 22)
 			"burst":
 				_say(lines.burst, 1.0)
 				Audio.play("burst")
-				view.shake = maxf(view.shake, 10.0)
-				view.flash = 0.6
+				view.spurt_start()
 				_flash("SPURT!", ["power %d%%" % roundi(float(e.power) * 100.0)])
 				view.announce(caller.line("burst", sim))
 			"release":
 				if e.kind == "perfect":
 					Audio.play("release")
-					view.flash = 0.4
+					view.release_burst()
 					_flash("PERFECT RELEASE", ["half the cost back, full momentum"])
 				elif e.kind == "overrun":
 					Audio.play("overrun")
@@ -285,7 +286,7 @@ func _handle_events() -> void:
 				view.pop("OVERTAKE!", Color("#7be07b"), 22)
 				var passed: RaceRunner = sim.lanes.front
 				view.announce(caller.line("overtake", sim, passed.display_name if passed else ""))
-				view.shake = maxf(view.shake, 3.0)
+				view.kick_shake(3.0)
 			"tired": _say(lines.tired, 2.0)
 			"headon":
 				view.head_on_t = 1.5
@@ -303,7 +304,7 @@ func _handle_events() -> void:
 				view.announce(caller.line("notice", sim))
 			"kick":
 				view.announce(caller.line("kick", sim))
-				view.shake = maxf(view.shake, 5.0)
+				view.kick_shake(5.0)
 				_show_panels("fires", func() -> void: _say(lines.get("kick", lines.cue2), 1.8))
 			"zone":
 				view.pop("THE ZONE", Color("#9fd0ff"), 26)
@@ -315,7 +316,7 @@ func _handle_events() -> void:
 				dialogue.hide()
 				Audio.play("white_lightning")
 				Audio.play_music("big_moment")
-				view.shake = 16.0
+				view.lightning()
 				view.announce(caller.line("fire", sim))
 				cut.begin(e)
 	sim.events.clear()

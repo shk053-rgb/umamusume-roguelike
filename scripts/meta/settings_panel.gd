@@ -9,6 +9,7 @@ var speed_pick := OptionButton.new()
 var touch_pick := OptionButton.new()
 var note_speed_pick := OptionButton.new()
 var contrast_check := CheckButton.new()
+var motion_check := CheckButton.new()
 var calibrate_button := Button.new()
 var offset_label := Label.new()
 var controls_box := VBoxContainer.new()
@@ -46,6 +47,10 @@ func _build_rhythm_options() -> void:
 	contrast_check.button_pressed = bool(Audio.settings.get("high_contrast", false))
 	contrast_check.toggled.connect(func(on: bool) -> void: _change("high_contrast", on))
 	add_child(contrast_check)
+	motion_check.text = "Reduce screen shake and flashes"
+	motion_check.button_pressed = bool(Audio.settings.get("reduce_motion", false))
+	motion_check.toggled.connect(func(on: bool) -> void: _change("reduce_motion", on))
+	add_child(motion_check)
 	calibrate_button.text = "Calibrate timing"
 	calibrate_button.custom_minimum_size = Vector2(0, 40)
 	calibrate_button.pressed.connect(open_calibration)

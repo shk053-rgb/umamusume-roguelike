@@ -26,6 +26,12 @@ var high_contrast_notes: bool:
 	set(v):
 		Audio.settings["high_contrast"] = v
 		Audio.save_settings()
+## true = gentler race camera: less shake, softer flashes and camera punches (Settings screen).
+var reduce_motion: bool:
+	get: return bool(Audio.settings.get("reduce_motion", false))
+	set(v):
+		Audio.settings["reduce_motion"] = v
+		Audio.save_settings()
 var scene_id: String = "" ## Which data/scenes/<id>.json the VN screen plays.
 
 

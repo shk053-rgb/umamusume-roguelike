@@ -22,6 +22,7 @@ var holding: bool = false
 var burst_used: bool = false
 var burst_t: float = -1.0
 var held: float = 0.0
+var kick_until: float = -1.0 ## a PERFECT RELEASE gives a short speed kick (tuning "sweet_kick")
 var burst_gauge: float = 0.0 ## spurt gauge when SPURT was pressed
 var release: String = "" ## "", "perfect", "early", "late", "overrun"
 var tired: bool = false
@@ -94,6 +95,7 @@ func release_burst(auto: bool = false) -> void:
 		stride.mom = maxf(stride.mom, float(cfg.get("sweet_mom", 1.0)))
 		stride.stats.release += 1
 		release = "perfect"
+		kick_until = t + float(cfg.get("sweet_kick", {}).get("secs", 0.0))
 	else:
 		release = "overrun" if auto else ("early" if held < float(sweet[0]) else "late")
 		if auto:
@@ -186,7 +188,14 @@ func _my_speed() -> float:
 	if holding:
 		var power: float = float(cfg.rattled_power) if rattled else 1.0
 		var ramp := minf(1.0, (t - burst_t) / float(cfg.get("spurt_ramp", 0.4)))
-		v += float(cfg.burst_add) * (1.0 + power_bonus) * power * spurt_power() * ramp
+		## past the gold window the spurt fades out (tuning "late_fade", seconds), so letting go
+		## in the window always beats holding on
+		var sweet: Array = cfg.get("sweet", [4.5, 6.0])
+		var fade := clampf(1.0 - (held - float(sweet[1])) / float(cfg.get("late_fade", 0.8)), 0.0, 1.0)
+		v += float(cfg.burst_add) * (1.0 + power_bonus) * power * spurt_power() * ramp * fade
+	if t < kick_until:
+		var kick: Dictionary = cfg.sweet_kick
+		v += float(kick.add) * (kick_until - t) / float(kick.secs)
 	if lanes.drafting:
 		v += float(cfg.draft.speed)
 	v += zone.bonus(self)
