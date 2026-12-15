@@ -20,7 +20,9 @@
 	"prompts": [
 		{
 			"id": "stride",
-			"trigger": "{\"event\":\"race_start\"}",
+			"trigger": {
+				"event": "race_start"
+			},
 			"speaker": "Kitahara",
 			"line": "Tap SPACE on the beat. Right as the ring closes. Don't, uh, rush it.",
 			"hint": "SPACE: tap on the beat",
@@ -30,7 +32,9 @@
 		},
 		{
 			"id": "combo",
-			"trigger": "{\"event\":\"combo_3\"}",
+			"trigger": {
+				"event": "combo_3"
+			},
 			"speaker": "Belno",
 			"line": "Three in a row! Keep that rhythm and your speed builds!",
 			"hint": "Perfect taps build momentum",
@@ -38,7 +42,9 @@
 		},
 		{
 			"id": "miss",
-			"trigger": "{\"at\":120}",
+			"trigger": {
+				"at": 120
+			},
 			"speaker": "Kitahara",
 			"line": "If you miss a beat you lose a little speed. It's okay! Just find the rhythm again.",
 			"hint": "Misses cost speed",
@@ -46,7 +52,9 @@
 		},
 		{
 			"id": "march",
-			"trigger": "{\"event\":\"march_leads\"}",
+			"trigger": {
+				"event": "march_leads"
+			},
 			"speaker": "Belno",
 			"line": "March is going out hard. That drains her. Let her.",
 			"hint": "March is fast early",
@@ -54,7 +62,9 @@
 		},
 		{
 			"id": "lanes",
-			"trigger": "{\"at\":220}",
+			"trigger": {
+				"at": 220
+			},
 			"speaker": "Kitahara",
 			"line": "W and S move you between lanes. Find some room.",
 			"hint": "W / S: change lane",
@@ -62,7 +72,9 @@
 		},
 		{
 			"id": "draft",
-			"trigger": "{\"event\":\"draft_on\"}",
+			"trigger": {
+				"event": "draft_on"
+			},
 			"speaker": "Belno",
 			"line": "Sit right behind a runner and you draft. Less wind, less stamina lost!",
 			"hint": "Draft: save stamina",
@@ -70,7 +82,9 @@
 		},
 		{
 			"id": "blocked",
-			"trigger": "{\"event\":\"blocked\"}",
+			"trigger": {
+				"event": "blocked"
+			},
 			"speaker": "Kitahara",
 			"line": "Whoa, don't ride her heels, you'll get BLOCKED! Move out a lane!",
 			"hint": "BLOCKED: change lane",
@@ -78,7 +92,9 @@
 		},
 		{
 			"id": "gap",
-			"trigger": "{\"event\":\"gap_flash\"}",
+			"trigger": {
+				"event": "gap_flash"
+			},
 			"speaker": "Belno",
 			"line": "There's a GAP! Go through it now, quick!",
 			"hint": "GAP: take it for a boost",
@@ -86,7 +102,9 @@
 		},
 		{
 			"id": "meter",
-			"trigger": "{\"at\":330}",
+			"trigger": {
+				"at": 330
+			},
 			"speaker": "Belno",
 			"line": "The gap meter shows how far ahead of the field you are. The shaded part is the danger zone. Strong runners can reach you there.",
 			"hint": "Gap meter and danger zone",
@@ -94,7 +112,9 @@
 		},
 		{
 			"id": "stamina",
-			"trigger": "{\"event\":\"stamina_low\"}",
+			"trigger": {
+				"event": "stamina_low"
+			},
 			"speaker": "Kitahara",
 			"line": "Your stamina is in the red! Ease off, or you'll hit a wall.",
 			"hint": "Stamina: stay out of the red",
@@ -102,7 +122,9 @@
 		},
 		{
 			"id": "spurt_ready",
-			"trigger": "{\"event\":\"spurt_ready\"}",
+			"trigger": {
+				"event": "spurt_ready"
+			},
 			"speaker": "Kitahara",
 			"line": "Now's a good time. Hold J or Shift to spurt!",
 			"hint": "Hold J / Shift: SPURT",
@@ -110,7 +132,9 @@
 		},
 		{
 			"id": "spurt_cost",
-			"trigger": "{\"event\":\"spurt_ended\"}",
+			"trigger": {
+				"event": "spurt_ended"
+			},
 			"speaker": "Belno",
 			"line": "That's the cost. You're slower for a moment. You only get one spurt per race, so make it count.",
 			"hint": "One spurt only",
@@ -118,7 +142,9 @@
 		},
 		{
 			"id": "final",
-			"trigger": "{\"at\":700}",
+			"trigger": {
+				"at": 700
+			},
 			"speaker": "Kitahara",
 			"line": "This is it! Run, Oguri!",
 			"hint": "Final stretch",
