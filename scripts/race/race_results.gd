@@ -8,6 +8,8 @@ signal again
 const HISTORY_PATH := "user://race_history.json"
 
 var _label := Label.new()
+var _won: bool = false
+var _dominant: bool = false
 
 
 func _ready() -> void:
@@ -27,11 +29,16 @@ func _ready() -> void:
 	b.custom_minimum_size = Vector2(0, 48)
 	b.pressed.connect(func() -> void: again.emit())
 	v.add_child(b)
+	var c := Button.new()
+	c.text = "Continue the story"
+	c.custom_minimum_size = Vector2(0, 48)
+	c.pressed.connect(func() -> void: GameState.finish_race(_won, _dominant))
+	v.add_child(c)
 	hide()
 
 
 func show_result(sim: RaceSim, data: Dictionary) -> void:
-	var win := sim.me.fin < sim.tam.fin
+	var win := sim.place_of_me() == 1
 	var kind := sim.burst_report()
 	var talk: Dictionary = data.after[kind]
 	var history := _load()
@@ -39,6 +46,8 @@ func show_result(sim: RaceSim, data: Dictionary) -> void:
 	history.append({"w": win, "k": kind})
 	_save(history.slice(-20))
 	var lengths := absf(sim.tam.fin - sim.me.fin) * 17.0 / 2.5
+	_won = win
+	_dominant = win and lengths >= float(Meta.endings.get("dominant_lengths", 3))
 	var lines: PackedStringArray = []
 	lines.append("YOU BEAT TAMAMO CROSS!" if win else "Tamamo wins. You finish %s." % RaceHud._ordinal(sim.place_of_me()))
 	lines.append("Margin: about %.1f lengths." % maxf(0.1, lengths))

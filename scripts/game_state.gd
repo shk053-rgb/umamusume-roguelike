@@ -27,6 +27,9 @@ func stat(key: String) -> int:
 ## Targets look like "scene:opening_kasamatsu" or "race:first_race_tamamo".
 func go_to(target: String) -> void:
 	var parts := target.split(":")
+	if parts[0] == "scene" and Meta.take_event_for(parts[1]):
+		Meta.next_after_event = target
+		parts = PackedStringArray(["event"])
 	if parts[0] == "scene":
 		scene_id = parts[1]
 		get_tree().change_scene_to_file.call_deferred("res://scenes/vn/vn_scene.tscn")
@@ -35,6 +38,8 @@ func go_to(target: String) -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/race/race.tscn")
 	elif parts[0] == "event": ## set Meta.next_after_event first, it is where the event screen goes when done
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/event_screen.tscn")
+	elif parts[0] == "ending": ## "ending:pick" = the ending scene chosen from the run's results
+		go_to("scene:" + str(Meta.ending().get("scene", "ending_cooked")))
 	elif parts[0] == "end":
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/end_screen.tscn")
 	else:
@@ -47,3 +52,20 @@ static func load_json(path: String) -> Dictionary:
 		return parsed
 	push_error("Could not read " + path)
 	return {}
+
+
+## The race JSON to load. Races that have no data file yet reuse the Tamamo race as a stand-in.
+func race_path() -> String:
+	var path := "res://data/races/%s.json" % race_id
+	return path if FileAccess.file_exists(path) else "res://data/races/first_race_tamamo.json"
+
+
+## Called when the player presses Continue on the race result. Records it and routes to the
+## story scene for that race (data/endings.json "race_to_scene": [win, lose] or [after]).
+func finish_race(won: bool, dominant: bool) -> void:
+	Meta.record_race(race_id, won, dominant)
+	var scenes: Array = Meta.endings.get("race_to_scene", {}).get(race_id, [])
+	if scenes.is_empty():
+		go_to("end:summary")
+	else:
+		go_to("scene:" + str(scenes[0] if won or scenes.size() == 1 else scenes[1]))

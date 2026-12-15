@@ -1,5 +1,5 @@
 extends Control
-## Plays one small random event from Meta.events (index = Meta.event_index), then moves on to `GameState.next_target`.
+## Plays one small random event from Meta.events (index = Meta.event_index), then moves on to Meta.next_after_event.
 
 var _box: VBoxContainer
 
@@ -39,7 +39,6 @@ func _choose(ev: Dictionary, i: int) -> void:
 
 
 func _done() -> void:
-	Meta.event_index += 1
 	GameState.go_to(Meta.next_after_event)
 
 

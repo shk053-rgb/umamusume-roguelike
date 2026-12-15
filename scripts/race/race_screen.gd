@@ -27,7 +27,7 @@ var mood := HSlider.new()
 
 
 func _ready() -> void:
-	data = GameState.load_json("res://data/races/%s.json" % GameState.race_id)
+	data = GameState.load_json(GameState.race_path())
 	RaceLayout.build(self)
 	dialogue.advanced.connect(_next_line)
 	dialogue.chosen.connect(_on_chosen)

@@ -25,3 +25,12 @@ Order: `opening_kasamatsu` -> `r1_pre` -> race `gold_junior_march` -> `r1_win` o
 - Only `first_race_tamamo` exists as a race so far. The others are named placeholders.
 - Prep choices write stats named `prep_stamina`, `prep_burst` and `tip_belno` for the race code to read. Other stats: `mood`, `resolve`, `trust_<name>`.
 - `opening_kasamatsu` still jumps to the Tamamo race. Change its `next` to `scene:r1_pre` once the Gold Junior race exists.
+
+## Meta layer (upgrades, events, endings)
+
+- `Meta` (autoload, `scripts/meta/meta.gd`): rolls 1-2 events per run (shown before `r2_pre` and `r4_pre`), counts race results, picks the ending, saves to `user://meta_save.json`.
+- After a race, the result panel's "Continue the story" calls `GameState.finish_race(won, dominant)`. It goes to `r<N>_win`/`r<N>_lose` from `data/endings.json`.
+- `r5_win`/`r5_lose` use `"next": "ending:pick"`, which picks the ending scene from `data/endings.json` rules. Each ending scene ends with `"next": "end:summary"` (the upgrade pick screen, then a new run).
+- The race can read `Meta.mods()` (stamina, burst_secs, tired_secs, zone, zone_from_race, tamamo_reach), `Meta.tamamo_mood()` and `Meta.zone_open(race_number)`. Not hooked into the race physics yet.
+- Races with no `data/races/<id>.json` yet fall back to the Tamamo race (`GameState.race_path()`).
+- Content: `data/progression/upgrades.json`, `data/events/*.json`. Check logic with `godot --headless --path . --script tools/meta_check.gd`.

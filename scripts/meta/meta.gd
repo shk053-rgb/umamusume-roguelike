@@ -4,13 +4,17 @@ extends Node
 ## `tamamo_mood()`; it never has to know how they were made.
 
 const UPGRADES := "res://data/progression/upgrades.json"
-const ENDINGS := "res://data/progression/endings.json"
+const ENDINGS := "res://data/endings.json"
+## Events show up before these scenes (slot 0 first, slot 1 only if the run rolled two).
+const EVENT_SLOTS := {"r2_pre": 0, "r4_pre": 1}
 const EVENT_FILES := ["stamina", "trust", "mood"]
 
 var save: Dictionary = {}
 var upgrades: Array = [] ## from upgrades.json
 var endings: Dictionary = {}
-var results: Array = [] ## one entry per finished race: {"won": bool, "dominant": bool}
+var results: Dictionary = {} ## race number (1-5) -> {"won": bool, "dominant": bool}
+var ending_scene: String = "" ## ending picked after race 5
+var _shown: Array = []
 var events: Array = [] ## the 1-2 events picked for this run
 var event_index: int = 0 ## which of `events` the event screen shows next
 var next_after_event: String = "" ## where to go when an event is done
@@ -27,7 +31,8 @@ func _ready() -> void:
 ## Call at the start of a run (GameState.start_run does).
 func begin_run() -> void:
 	save = SaveData.load_save()
-	results = []
+	results = {}
+	_shown = []
 	events = pick_events(rng.randi_range(1, 2))
 	event_index = 0
 	GameState.add({"mood": int(mods().get("mood", 0)), "trust_tamamo": int(mods().get("trust_tamamo", 0))})
@@ -37,12 +42,13 @@ func begin_run() -> void:
 ## stamina (+start stamina), burst_secs (+), tired_secs (- seconds off the tired phase),
 ## zone (1 = Zone window allowed) and zone_from_race, tamamo_reach (metres, added to her reach).
 func mods() -> Dictionary:
-	var out := {"zone_from_race": 5, "stamina": GameState.stat("stamina")}
+	var out := {"stamina": GameState.stat("stamina")}
 	for id: String in save.get("unlocked", []):
 		var up := _upgrade(id)
 		for k: String in up.get("mods", {}):
 			out[k] = float(out.get(k, 0)) + float(up["mods"][k])
-	out["zone_from_race"] = clampi(int(out["zone_from_race"]), 1, 5)
+	## Zone window: from race 4, or race 3 with zone_early. 6 = never.
+	out["zone_from_race"] = (4 - int(out.get("zone_early", 0))) if int(out.get("zone", 0)) > 0 else 6
 	return out
 
 
@@ -76,21 +82,48 @@ func choose(event: Dictionary, option: int) -> String:
 	return opt.get("result", "")
 
 
+## Race number (1-5) for a race id, from endings.json "race_order". 0 if unknown.
+func race_number(race_id: String) -> int:
+	return endings.get("race_order", []).find(race_id) + 1
+
+
 ## Call after each race. `dominant` = won by a wide margin.
-func record_race(won: bool, dominant: bool = false) -> void:
-	results.append({"won": won, "dominant": won and dominant})
+func record_race(race_id: String, won: bool, dominant: bool = false) -> void:
+	results[race_number(race_id)] = {"won": won, "dominant": won and dominant}
+
+
+func won(n: int) -> bool:
+	return results.has(n) and results[n]["won"]
 
 
 func wins() -> int:
-	return results.filter(func(r: Dictionary) -> bool: return r["won"]).size()
+	return results.values().filter(func(r: Dictionary) -> bool: return r["won"]).size()
 
 
+## Which scene is shown before `scene_id`: returns true (and sets up the event screen) once per slot.
+func take_event_for(scene_id: String) -> bool:
+	var slot: int = EVENT_SLOTS.get(scene_id, -1)
+	if slot < 0 or slot >= events.size() or _shown.has(slot):
+		return false
+	_shown.append(slot)
+	event_index = slot
+	return true
+
+
+## The first rule in data/endings.json that fits the run. Sets and returns the rule.
 func ending() -> Dictionary:
 	var w := wins()
-	var dom := results.filter(func(r: Dictionary) -> bool: return r["dominant"]).size()
-	for e: Dictionary in endings.get("endings", []):
-		if w >= int(e["min_wins"]) and dom >= int(e.get("min_dominant", 0)):
-			return e
+	for e: Dictionary in endings.get("rules", []):
+		if w < int(e.get("min_wins", 0)) or w > int(e.get("max_wins", 5)):
+			continue
+		if GameState.stat("resolve") < int(e.get("min_resolve", -99)) or GameState.stat("trust_tamamo") < int(e.get("min_trust_tamamo", -99)):
+			continue
+		if e.get("won", []).any(func(n: int) -> bool: return not won(n)):
+			continue
+		if e.get("lost", []).any(func(n: int) -> bool: return won(n)):
+			continue
+		ending_scene = e["scene"]
+		return e
 	return {}
 
 
@@ -112,9 +145,9 @@ func finish_run() -> void:
 	var e := ending()
 	save["runs"] = int(save["runs"]) + 1
 	save["best_wins"] = maxi(int(save["best_wins"]), wins())
-	if not save["endings_seen"].has(e.get("id", "")):
-		save["endings_seen"].append(e.get("id", ""))
-	save["memory"].append({"ending": e.get("id", ""), "line": e.get("memory", ""), "wins": wins()})
+	if not save["endings_seen"].has(e.get("scene", "")):
+		save["endings_seen"].append(e.get("scene", ""))
+	save["memory"].append({"ending": e.get("scene", ""), "line": e.get("memory", ""), "wins": wins()})
 	save["memory"] = save["memory"].slice(-3) ## keep only the last 3 runs
 	SaveData.write(save)
 

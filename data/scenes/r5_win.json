@@ -2,7 +2,7 @@
 	"id": "r5_win",
 	"title": "Race 5 after (win): Arima Kinen",
 	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Next is a placeholder; real ending routing is described in data/endings.json.",
-	"next": "scene:ending_win_most",
+	"next": "ending:pick",
 	"backgrounds": {
 		"tok": {
 			"top": "#9fc4ea",
