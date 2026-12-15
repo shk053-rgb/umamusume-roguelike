@@ -8,10 +8,10 @@
     "start_mom": 0.3,
     "beat": 0.5,
     "perfect": 0.075,
-    "good": 0.15,
+    "good": 0.22,
     "gain_perfect": 0.13,
     "gain_good": 0.06,
-    "miss_loss": 0.05,
+    "miss_loss": 0.04,
     "mom_decay": 0.09,
     "drain": 0.55,
     "mom_drain": 0.6,
@@ -52,7 +52,7 @@
     "mood": 0,
     "react": 0.25,
     "tamamo": {
-      "early": 17.22,
+      "early": 17.28,
       "fire_at": 580,
       "jitter": 25,
       "cue_secs": 2.4,
@@ -77,7 +77,17 @@
       "combo": 8,
       "secs": 4.0,
       "speed": 1.2
-    }
+    },
+    "mom_floor": 0.4,
+    "auto_miss_loss": 0.02,
+    "gauge": {
+      "perfect": 5,
+      "good": 3,
+      "miss": 1,
+      "start": 40,
+      "min_power": 0.7
+    },
+    "mom_curve": 0.5
   },
   "runners": [
     {

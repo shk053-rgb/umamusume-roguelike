@@ -163,7 +163,8 @@ func _my_speed() -> float:
 	if tired:
 		return cfg.tired_v
 	var k := minf(1.0, stamina / float(cfg.low_at))
-	var top: float = float(cfg.base) + stride.mom * float(cfg.mom_max)
+	## mom_curve below 1 makes low momentum count for more (a softer floor for beginners)
+	var top: float = float(cfg.base) + pow(stride.mom, float(cfg.get("mom_curve", 1.0))) * float(cfg.mom_max)
 	var v: float = cfg.tired_v + (top - float(cfg.tired_v)) * k
 	if holding:
 		var power: float = float(cfg.rattled_power) if rattled else 1.0
@@ -172,6 +173,7 @@ func _my_speed() -> float:
 	if lanes.drafting:
 		v += float(cfg.draft.speed)
 	v += zone.bonus(self)
+	v += catch_up()
 	if t < shaken_until:
 		v -= float(cfg.shake_slow)
 	return v - lanes.wide_cost(self)
@@ -199,6 +201,16 @@ func _update_stamina(dt: float) -> void:
 		tired = true
 		holding = false
 		events.append({"k": "tired"})
+
+
+## Beginner safety net (tuning "catch_up": from, per_m, max): a little extra speed while
+## Oguri is more than "from" metres behind the rival, growing per metre up to "max" m/s.
+func catch_up() -> float:
+	var c: Dictionary = cfg.get("catch_up", {})
+	if c.is_empty():
+		return 0.0
+	var behind := tam.pos - me.pos - float(c.from)
+	return clampf(behind * float(c.per_m), 0.0, float(c.max))
 
 
 ## The uphill stretch (tuning "uphill": from, to, slow, drain) if pos is on it, else {}.

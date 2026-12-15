@@ -44,7 +44,8 @@ func _draw() -> void:
 		return
 	var w := size.x
 	var h := size.y
-	var font := ThemeDB.fallback_font
+	var font := MangaTheme.body()
+	var big := MangaTheme.display()
 	var cy := h * 0.55
 	var hx := minf(150.0, w * 0.14)
 	var ring := minf(24.0, h * 0.24)
@@ -83,11 +84,11 @@ func _draw() -> void:
 	if _judge_t < 0.45:
 		var ja := 1.0 - _judge_t / 0.45
 		var col := GOLD if _judge == "perfect" else (Color.WHITE if _judge == "good" else BAD)
-		draw_string_outline(font, Vector2(hx - 90, 20 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 20, 4, Color(0, 0, 0, 0.6 * ja))
-		draw_string(font, Vector2(hx - 90, 20 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 20, Color(col, ja))
+		draw_string_outline(big, Vector2(hx - 90, 22 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 24, 6, Color(0, 0, 0, 0.6 * ja))
+		draw_string(big, Vector2(hx - 90, 22 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 24, Color(col, ja))
 	var combo := sim.stride.combo
 	if combo >= 2:
-		draw_string(font, Vector2(0, cy + 8), str(combo), HORIZONTAL_ALIGNMENT_CENTER, hx * 0.9 - ring, 30, GOLD if combo >= 20 else Color.WHITE)
+		draw_string(big, Vector2(0, cy + 10), str(combo), HORIZONTAL_ALIGNMENT_CENTER, hx * 0.9 - ring, 36, GOLD if combo >= 20 else Color.WHITE)
 		draw_string(font, Vector2(0, cy + 24), "COMBO", HORIZONTAL_ALIGNMENT_CENTER, hx * 0.9 - ring, 11, Color(1, 1, 1, 0.6))
 	var tip := "SPURT: KEEP THE BEAT" if sim.holding else ("FINAL STRETCH: DOUBLE TIME" if sim.phase >= 2 else "TAP STRIDE AS EACH NOTE HITS THE RING")
 	draw_string(font, Vector2(0, h - 8), tip, HORIZONTAL_ALIGNMENT_RIGHT, w - 14, 12, Color(1, 1, 1, 0.45))
