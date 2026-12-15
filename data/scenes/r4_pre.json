@@ -1,0 +1,205 @@
+{
+	"id": "r4_pre",
+	"title": "Race 4 prep: Japan Cup",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Race id japan_cup is not built yet. Manga context only (no quotes).",
+	"next": "race:japan_cup",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		},
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "trk",
+			"look": "color",
+			"narrate": "Tracen, a week before the Japan Cup. Foreign runners are in town. Belno is wearing a ridiculous disguise."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "belno",
+			"text": "(whispering) I got a good look at the visitors. One of them runs like Tamamo, but meaner."
+		},
+		{
+			"say": "oguri",
+			"text": "Belno... are you wearing a fake mustache?"
+		},
+		{
+			"say": "belno",
+			"text": "...Maybe. Don't look at it."
+		},
+		{
+			"choice": "(Prep choice)",
+			"options": [
+				{
+					"text": "Endurance work.",
+					"effects": {
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "Miles of it."
+						}
+					]
+				},
+				{
+					"text": "Sprint practice.",
+					"effects": {
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"narrate": "Faster, shorter, harder."
+						}
+					]
+				},
+				{
+					"text": "Rest and eat.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1,
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"say": "oguri",
+							"text": "Thank you for the meal."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "An event this week."
+		},
+		{
+			"choice": "(What happens?)",
+			"options": [
+				{
+					"text": "A care package arrives from Kasamatsu.",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"narrate": "Rice balls from the cafeteria, a note from Norn Ace, and March's old training log."
+						}
+					]
+				},
+				{
+					"text": "Musaka offers training advice.",
+					"effects": {
+						"prep_stamina": 1,
+						"trust_musaka": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "musaka",
+									"at": "right",
+									"expr": "serious"
+								}
+							],
+							"say": "musaka",
+							"text": "The foreigners will push. Stay patient."
+						},
+						{
+							"hide": [
+								"musaka"
+							]
+						}
+					]
+				},
+				{
+					"text": "A sleepless night.",
+					"effects": {
+						"mood": -1
+					},
+					"then": [
+						{
+							"narrate": "She can still hear that whisper behind her from the Tenno Sho: 'my feet feel so light.'"
+						}
+					]
+				}
+			]
+		},
+		{
+			"bg": "tok",
+			"hide": [
+				"belno"
+			],
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "The pre-race meeting. Tamamo is already there. The promise from the waiting room hangs between them: neither will lose to the other."
+		},
+		{
+			"choice": "(What do I say to Tamamo?)",
+			"options": [
+				{
+					"text": "\"This time I'll win.\"",
+					"effects": {
+						"resolve": 1,
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "Big words. Back them up."
+						}
+					]
+				},
+				{
+					"text": "\"I've been thinking about our last race.\"",
+					"effects": {
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Yeah? So have I, Anta."
+						}
+					]
+				},
+				{
+					"text": "Quietly bow.",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "Tamamo blinks, then awkwardly bows back."
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,134 @@
+{
+	"id": "r3_win",
+	"title": "Race 3 after (rare win): Fall Tenno Sho",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Rare outcome: opens the secret dominant route (flag it in GameState from the race result).",
+	"next": "scene:r4_pre",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "Final stretch. Tamamo's white lightning splits the field, passing runner after runner."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"narrate": "But Oguri has opened a gap she can hold. Whatever Tamamo's got, it isn't quite enough."
+		},
+		{
+			"say": "announcer",
+			"text": "Oguri Cap crosses first! Oguri Cap!"
+		},
+		{
+			"look": "color",
+			"bg": "tok",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "surprised"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "You... beat me?"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "Uchi's going to remember this."
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"Thank you for the race. It was wonderful.\"",
+					"effects": {
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "Tch. Stop being so nice about it."
+						}
+					]
+				},
+				{
+					"text": "\"Next time, too.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "Ha! Don't get cocky!"
+						}
+					]
+				},
+				{
+					"text": "Say nothing.",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "Oguri just breathes. Tamamo walks past, fists clenched, and says nothing back."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"tamamo"
+			],
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"narrate": "Tamamo trains harder from that day on. From here, she takes every race with Oguri seriously. The joking stops."
+		},
+		{
+			"narrate": "(Story note: dominant route open. The race code should record this from the win.)",
+			"look": "color"
+		}
+	]
+}

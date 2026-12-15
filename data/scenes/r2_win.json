@@ -1,0 +1,89 @@
+{
+	"id": "r2_win",
+	"title": "Race 2 after (win): Mainichi Okan",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder.",
+	"next": "scene:r3_pre",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		}
+	},
+	"steps": [
+		{
+			"bg": "trk",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "musaka",
+			"text": "Good. That earns you the Tenno Sho. Tamamo Cross won't be gentle."
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "In the stands, a small figure with red ear covers watches Oguri cross the line. She doesn't cheer. She watches."
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"Thank you. I'll be ready.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "musaka",
+							"text": "See that you are."
+						}
+					]
+				},
+				{
+					"text": "\"I want to race her. Really race her.\"",
+					"effects": {
+						"resolve": 2,
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "musaka",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "musaka",
+							"text": "...Good. Say that to her face."
+						}
+					]
+				},
+				{
+					"text": "Say nothing, and go train.",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "The track lights are still on long after everyone else has gone."
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -16,3 +16,12 @@ Each `.json` here is one visual-novel scene. `GameState.go_to("scene:<file name>
     - `"goto": "race:<id>"` or `"scene:<id>"` jumps right away.
 
 Characters (names, placeholder colours) are in `data/characters.json`.
+
+## Story scenes (races 1 to 5 and endings)
+
+Order: `opening_kasamatsu` -> `r1_pre` -> race `gold_junior_march` -> `r1_win` or `r1_lose` -> `r2_pre` -> race `mainichi_okan` -> `r2_win` / `r2_lose` -> `r3_pre` -> race `first_race_tamamo` -> `r3_win` / `r3_lose` -> `r4_pre` -> race `japan_cup` -> `r4_after` -> `r5_pre` -> race `arima_kinen` -> `r5_win` / `r5_lose` -> an `ending_*` scene.
+
+- The race code should send the player to the `_win` or `_lose` scene after each race. The mapping is in `data/endings.json`.
+- Only `first_race_tamamo` exists as a race so far. The others are named placeholders.
+- Prep choices write stats named `prep_stamina`, `prep_burst` and `tip_belno` for the race code to read. Other stats: `mood`, `resolve`, `trust_<name>`.
+- `opening_kasamatsu` still jumps to the Tamamo race. Change its `next` to `scene:r1_pre` once the Gold Junior race exists.

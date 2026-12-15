@@ -1,0 +1,63 @@
+{
+	"id": "ending_dominant",
+	"title": "Ending: Dominant winner (secret)",
+	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
+	"next": "scene:opening_kasamatsu",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "The podium. Confetti, and a roar from the crowd that never seems to stop."
+		},
+		{
+			"say": "tamamo",
+			"text": "Ya know what? You're the real rival. First one I ever had."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you. I think I'm fortunate to have met you."
+		},
+		{
+			"say": "tamamo",
+			"text": "Wanna get something to eat? ...Not takoyaki. That's a joke."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you for the meal."
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"narrate": "Tamamo grins, and for a second the lightning crackles around her. A rematch, then."
+		},
+		{
+			"narrate": "THE END. Dominant ending unlocked."
+		}
+	]
+}
