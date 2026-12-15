@@ -13,7 +13,12 @@ static var _fonts: Dictionary = {}
 static func font(name: String) -> Font:
 	if not _fonts.has(name):
 		var path := "res://assets/fonts/%s.ttf" % name
-		_fonts[name] = load(path) if ResourceLoader.exists(path) else ThemeDB.fallback_font
+		var f: Font = load(path) if ResourceLoader.exists(path) else ThemeDB.fallback_font
+		if f is FontFile and f != ThemeDB.fallback_font: ## symbols and digits the comic fonts lack fall back to Godot's default font
+			var ff := (f as FontFile).duplicate() as FontFile
+			ff.fallbacks = [ThemeDB.fallback_font]
+			f = ff
+		_fonts[name] = f
 	return _fonts[name]
 
 

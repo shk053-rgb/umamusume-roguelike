@@ -29,8 +29,8 @@ func _ready() -> void:
 	var lanes := VBoxContainer.new()
 	add_child(lanes)
 	_pad_nodes.append(lanes)
-	buttons.up = _button("▲", Vector2(58, 46), func() -> void: lane_pressed.emit(-1))
-	buttons.down = _button("▼", Vector2(58, 46), func() -> void: lane_pressed.emit(1))
+	buttons.up = _button("UP", Vector2(58, 46), func() -> void: lane_pressed.emit(-1))
+	buttons.down = _button("DN", Vector2(58, 46), func() -> void: lane_pressed.emit(1))
 	lanes.add_child(buttons.up)
 	lanes.add_child(buttons.down)
 	spurt.text = "SPURT\nhold J"

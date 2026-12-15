@@ -93,5 +93,5 @@ func _draw() -> void:
 	var tip := "SPURT: KEEP THE BEAT" if sim.holding else ("FINAL STRETCH: DOUBLE TIME" if sim.phase >= 2 else "TAP STRIDE AS EACH NOTE HITS THE RING")
 	draw_string(font, Vector2(0, h - 8), tip, HORIZONTAL_ALIGNMENT_RIGHT, w - 14, 12, Color(1, 1, 1, 0.45))
 	if racing and sim.t < sim.lanes.gap_until:
-		var arrow := "▲ GAP!" if sim.lanes.gap_dir < 0 else "▼ GAP!"
+		var arrow := "UP GAP!" if sim.lanes.gap_dir < 0 else "DOWN GAP!"
 		draw_string(font, Vector2(0, 20), arrow, HORIZONTAL_ALIGNMENT_RIGHT, w - 14, 18, Color("#7be07b"))
