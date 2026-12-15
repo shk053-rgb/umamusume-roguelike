@@ -1,15 +1,15 @@
 {
-	"_about": "Permanent upgrades. Awarded on the end-of-run screen. 'mods' are added to the values the race reads from Meta.mods. Keys: stamina (+start stamina), burst_secs (+longer burst), tired_secs (-shorter tired phase, seconds), zone (1 = unlocks the Zone window, from race 4), zone_early (1 = the Zone opens one race sooner), tamamo_reach (metres, negative = her pass range is smaller), mood (+start mood), trust_tamamo (+start trust).",
+	"_about": "Permanent upgrades. Awarded on the end-of-run screen. 'mods' are added to the values the race reads from Meta.mods. Keys: stamina (+start stamina), burst_secs (+longer burst, 0.45 per level after the balance pass), tired_secs (-shorter tired phase, seconds), zone (1 = unlocks the Zone window, from race 4), zone_early (1 = the Zone opens one race sooner), tamamo_reach (metres, negative = her pass range is smaller), mood (+start mood), trust_tamamo (+start trust).",
 	"upgrades": [
 		{"id": "iron_lungs", "name": "Iron Lungs", "text": "Start every race with more stamina.", "mods": {"stamina": 6}},
-		{"id": "long_burst", "name": "Long Burst", "text": "Your burst lasts longer.", "mods": {"burst_secs": 0.6}},
+		{"id": "long_burst", "name": "Long Burst", "text": "Your burst can last longer. Careful: if you already hold the burst too long, release a bit sooner or you will run dry.", "mods": {"burst_secs": 0.45}},
 		{"id": "quick_recovery", "name": "Quick Recovery", "text": "The tired phase after a burst is shorter.", "mods": {"tired_secs": 0.5}},
 		{"id": "quick_recovery_2", "name": "Quick Recovery II", "text": "The tired phase gets even shorter.", "mods": {"tired_secs": 0.5}, "needs": "quick_recovery"},
-		{"id": "calm_mind", "name": "Calm Mind", "text": "Start each run in a better mood.", "mods": {"mood": 1}},
+		{"id": "calm_mind", "name": "Calm Mind", "text": "Start each run in a better mood and with a little more stamina.", "mods": {"mood": 1, "stamina": 4}},
 		{"id": "rival_respect", "name": "Rival's Respect", "text": "Tamamo starts out trusting you a little.", "mods": {"trust_tamamo": 1}},
-		{"id": "wide_line", "name": "Wide Line", "text": "Tamamo's pass range is a little shorter.", "mods": {"tamamo_reach": -5}},
+		{"id": "wide_line", "name": "Wide Line", "text": "Tamamo's pass range is shorter.", "mods": {"tamamo_reach": -8}},
 		{"id": "the_zone", "name": "The Zone", "text": "From race 4 a short window opens where everything goes quiet and you run faster.", "mods": {"zone": 1}},
-		{"id": "the_zone_early", "name": "Zone Instinct", "text": "The Zone can open from race 3.", "mods": {"zone_early": 1}, "needs": "the_zone"},
-		{"id": "long_burst_2", "name": "Long Burst II", "text": "Your burst lasts even longer.", "mods": {"burst_secs": 0.6}, "needs": "long_burst"}
+		{"id": "the_zone_early", "name": "Zone Instinct", "text": "The Zone can open from race 3, and your burst lasts a touch longer.", "mods": {"zone_early": 1, "burst_secs": 0.2}, "needs": "the_zone"},
+		{"id": "long_burst_2", "name": "Long Burst II", "text": "Your burst can last even longer. Still release in the gold window; holding to the end drains you.", "mods": {"burst_secs": 0.45}, "needs": "long_burst"}
 	]
 }
