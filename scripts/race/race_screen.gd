@@ -83,6 +83,7 @@ func _process(dt: float) -> void:
 			view.sub_lines = ["OPENING"]
 			if count <= 0.0:
 				mode = "race"
+				Audio.play("start_gun")
 				_flash("OPENING")
 		"race":
 			acc += dt * (2.0 if sim.phase == 0 else 1.0)
@@ -109,7 +110,9 @@ func _handle_events() -> void:
 	var lines: Dictionary = data.race_lines
 	for e: Dictionary in sim.events:
 		match e.k:
-			"burst": _say(lines.burst, 1.2)
+			"burst":
+				Audio.play("burst")
+				_say(lines.burst, 1.2)
 			"tired": _say(lines.tired, 2.0)
 			"cue":
 				_say(lines.cue1, 1.1)
@@ -120,7 +123,9 @@ func _handle_events() -> void:
 				get_tree().create_timer(1.5).timeout.connect(func() -> void: view.glance = false)
 				_say(lines.notice, 1.6)
 			"phase": _start_beat(int(e.n))
-			"fire": _start_cut(e)
+			"fire":
+				Audio.play("white_lightning")
+				_start_cut(e)
 	sim.events.clear()
 
 
@@ -172,6 +177,7 @@ func _update_cut(dt: float) -> void:
 
 func _finish() -> void:
 	mode = "done"
+	Audio.play("finish")
 	sim.release_burst()
 	while sim.finish_order.size() < sim.runners.size() and sim.t < 200.0:
 		sim.done = false

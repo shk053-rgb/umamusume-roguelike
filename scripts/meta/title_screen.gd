@@ -29,6 +29,7 @@ func _ready() -> void:
 	_button(box, "Endings", GameState.go_to.bind("gallery:"))
 	diff_button = _button(box, "", _cycle)
 	diff_button.text = LABELS[LEVELS.find(GameState.difficulty)]
+	_button(box, "Settings", GameState.go_to.bind("settings:"))
 	_button(box, "Quit", get_tree().quit)
 	var memo := Meta.last_memory()
 	if memo != "":

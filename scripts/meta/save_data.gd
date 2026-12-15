@@ -5,7 +5,8 @@ extends RefCounted
 const PATH := "user://meta_save.json"
 
 static func blank() -> Dictionary:
-	return {"unlocked": [], "runs": 0, "best_wins": 0, "endings_seen": [], "memory": [], "difficulty": "sometimes", "checkpoint": {}}
+	return {"unlocked": [], "runs": 0, "best_wins": 0, "endings_seen": [], "memory": [], "difficulty": "sometimes", "checkpoint": {},
+		"settings": {"music": 0.8, "sfx": 0.8, "text_speed": 1}}
 
 
 static func load_save() -> Dictionary:

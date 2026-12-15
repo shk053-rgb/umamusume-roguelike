@@ -11,6 +11,7 @@
 - In a race: **hold the HOLD TO BURST button (or Space)** and let go at the right time. Choices on the way change your stamina and timing.
 - After a race press **Continue the story**.
 - A full run is: opening, race 1 to race 5 with story scenes between them, then an ending, then an upgrade pick, then a new run.
+- Title screen > **Settings** has music and sound volume and text speed. Sounds are quiet placeholder beeps for now (list of real sounds: `assets/audio/README.md`).
 - Your upgrades are saved on your computer (`meta_save.json`). To start fresh, delete that file (in Godot: **Project > Open User Data Folder**).
 
 ## What to look for (tell Oguri what you see)
@@ -29,3 +30,4 @@ Look at the **Output** panel at the bottom of Godot and copy any red lines to Og
 - `godot --headless --path . --script tools/vn_check.gd` plays every story scene automatically.
 - `godot --headless --path . --script tools/meta_check.gd` checks endings and upgrades.
 - `godot --headless --path . --script tools/screens_check.gd` checks the title, endings gallery, end screen and Continue.
+- `godot --headless --path . --script tools/audio_check.gd` checks the sound layer and saved settings.

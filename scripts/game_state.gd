@@ -55,6 +55,8 @@ func go_to(target: String) -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/event_screen.tscn")
 	elif parts[0] == "title":
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/title_screen.tscn")
+	elif parts[0] == "settings":
+		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/settings_screen.tscn")
 	elif parts[0] == "gallery":
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/gallery_screen.tscn")
 	elif parts[0] == "ending": ## "ending:pick" = the ending scene chosen from the run's results
