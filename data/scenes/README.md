@@ -21,7 +21,7 @@ Characters (names, placeholder colours) are in `data/characters.json`.
 
 ## Story scenes (races 1 to 5 and endings)
 
-Order: `opening_kasamatsu` -> `r1_pre` -> race `gold_junior_march` -> `r1_win` or `r1_lose` -> `r2_pre` -> race `mainichi_okan` -> `r2_win` / `r2_lose` -> `r3_pre` -> race `first_race_tamamo` -> `r3_win` / `r3_lose` -> `r4_pre` -> race `japan_cup` -> `r4_after` -> `r5_pre` -> race `arima_kinen` -> `r5_win` / `r5_lose` -> an `ending_*` scene.
+Order: `opening_kasamatsu` -> `r1_pre` -> race `gold_junior_march` -> `r1_win` or `r1_lose` -> `r2_pre` -> race `mainichi_okan` -> `r2_win` / `r2_lose` -> `r3_pre` -> race `first_race_tamamo` -> `r3_win` / `r3_lose` -> `r4_pre` -> race `japan_cup` -> `r4_after` (third-place path: `r4_break` -> `r4_surge` -> `r4_nakayama`; or `r4_after_win` / `r4_after_2nd`) -> `r5_pre` (a redirect to `r5_retire` -> `r5_dicta` -> `r5_prep`) -> race `arima_kinen` -> `r5_win` / `r5_lose` -> an `ending_*` scene.
 
 - The race code should send the player to the `_win` or `_lose` scene after each race. The mapping is in `data/endings.json`.
 - Only `first_race_tamamo` exists as a race so far. The others are named placeholders.

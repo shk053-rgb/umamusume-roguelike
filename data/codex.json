@@ -100,7 +100,7 @@
 			"fun_fact": "In the Arima Kinen she hit her head on the gate and kept running.",
 			"fact_source": "wiki",
 			"unlock": {
-				"scene": "r5_pre"
+				"scene": "r5_dicta"
 			}
 		},
 		{
@@ -122,9 +122,9 @@
 			"fun_fact": "She waits for the best moment instead of chasing early.",
 			"fact_source": "recap",
 			"unlock": {
-				"ending_seen_any": true
+				"scene": "r4_break"
 			},
-			"guessed": "No scene features her yet; the entry unlocks after any ending."
+			"guessed": "Scene lines and voice are guessed; the personality comes from the recaps (Tony waits for the right moment and mocks outside running, Michelle elbows rivals). Unlocks when the Japan Cup recap plays (the third-place path)."
 		},
 		{
 			"id": "michelle_my_baby",
@@ -134,9 +134,9 @@
 			"fun_fact": "Her elbows drain rivals' stamina.",
 			"fact_source": "recap",
 			"unlock": {
-				"ending_seen_any": true
+				"scene": "r4_break"
 			},
-			"guessed": "No scene features her yet; the entry unlocks after any ending."
+			"guessed": "Scene lines and voice are guessed; the personality comes from the recaps (Tony waits for the right moment and mocks outside running, Michelle elbows rivals). Unlocks when the Japan Cup recap plays (the third-place path)."
 		},
 		{
 			"id": "mom",

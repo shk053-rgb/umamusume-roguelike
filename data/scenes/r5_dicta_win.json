@@ -33,8 +33,43 @@
       "text": "That's enough. I saw what I needed. Don't tell anyone I got scared."
     },
     {
-      "say": "oguri",
-      "text": "...Thank you, Dicta."
+      "choice": "(What do I say?)",
+      "options": [
+        {
+          "text": "\"Thank you for the race.\"",
+          "effects": {
+            "resolve": 1
+          },
+          "then": [
+            {
+              "say": "dicta",
+              "text": "...Tch. Say that again when I've actually beaten you."
+            }
+          ]
+        },
+        {
+          "text": "\"Why did you stop?\"",
+          "effects": {
+            "mood": 1
+          },
+          "then": [
+            {
+              "say": "dicta",
+              "text": "Because I'd rather beat you at your best. And that wasn't it. Not yet."
+            },
+            {
+              "say": "dicta",
+              "text": "Ya looked happy out there. Do that again tomorrow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "narrate": "Dicta walks off into the dark, rubbing her wrist. Oguri stays a while on the empty track.",
+      "hide": [
+        "dicta"
+      ]
     }
   ]
 }
