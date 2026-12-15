@@ -355,12 +355,12 @@
 		{
 			"id": "norn_dance",
 			"title": "Norn's dance lesson",
-			"text": "Norn Ace turns up with a speaker and a dance routine she insists you learn.",
+			"text": "Norn Ace turns up with a speaker and a dance routine she insists you learn. She has not stopped talking since she arrived.",
 			"after_race": 2,
 			"options": [
 				{
 					"text": "Learn it.",
-					"result": "You step on her feet. It's still fun.",
+					"result": "You step on her feet. She laughs, shouts 'again!', and pretends she wasn't impressed.",
 					"effects": {
 						"mood": 2,
 						"trust_norn": 2
@@ -368,7 +368,7 @@
 				},
 				{
 					"text": "Watch only.",
-					"result": "Her dancing is better than you thought. She's smug.",
+					"result": "She is better than you expected, and she knows it. She narrates her own routine the whole time.",
 					"effects": {
 						"mood": 1,
 						"trust_norn": 1
@@ -376,7 +376,7 @@
 				},
 				{
 					"text": "Ask for a rice ball.",
-					"result": "'You're hopeless.' She hands one over.",
+					"result": "'You're hopeless, like, genuinely!' She hands one over anyway.",
 					"effects": {
 						"stamina": 2,
 						"trust_norn": 1

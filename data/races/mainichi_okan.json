@@ -170,7 +170,7 @@
 		],
 		[
 			"Norn Ace",
-			"Ehh, you're really here? Try not to trip, country girl."
+			"Ehh, you're really here?! Okay, okay, so, like, try not to trip, country girl, it would be so awkward for everyone!"
 		],
 		[
 			"Oguri Cap",
@@ -244,15 +244,15 @@
 		],
 		"cue1": [
 			"Norn Ace",
-			"...Okay, here I go."
+			"Okay, okay, okay, here I go!"
 		],
 		"cue2": [
 			"Norn Ace",
-			"(Trying hard is embarrassing, but...)"
+			"(Trying hard is so embarrassing, but... ugh, fine!)"
 		],
 		"notice": [
 			"Norn Ace",
-			"(She's getting away?! No way!)"
+			"(She's getting away?! No way, no way, no way!)"
 		],
 		"tired": [
 			"Oguri Cap",
@@ -260,7 +260,7 @@
 		],
 		"safe": [
 			"Norn Ace",
-			"Ehh?! No fair!"
+			"Ehh?! No fair! You can't just do that!"
 		],
 		"passed": [
 			"Oguri Cap",
@@ -271,12 +271,12 @@
 		"never": {
 			"label": "no burst",
 			"o": "(I kept waiting for the right moment... and it never came. I didn't even try.)",
-			"t": "You never used it? Ehh, weird."
+			"t": "You never used it? Ehh, that's so weird, like, why?"
 		},
 		"gassed": {
 			"label": "gassed",
 			"o": "(I went way too hard. By the last stretch I was so gassed I couldn't even kick.)",
-			"t": "You blew it at the start. Ha!",
+			"t": "You blew it at the start! Ha! That's so you.",
 			"win_o": "(I emptied everything... and somehow it was enough. I can barely stand.)"
 		},
 		"early": {
@@ -298,16 +298,16 @@
 		"rattled": {
 			"label": "caught in reach",
 			"o": "(I moved, but not far enough. She was right on my shoulder when the lightning hit.)",
-			"t": "Not far enough."
+			"t": "Not far enough. Try harder."
 		},
 		"good": {
 			"label": "well timed",
 			"o": "(I timed it right. She was just... faster at the very end. Next time.)",
-			"t": "...Okay, that was good. Don't tell anyone I said it.",
+			"t": "...Okay, that was actually good! Don't tell anyone I said it, okay?",
 			"win_o": "(I felt her coming. But this time, I was already gone.)"
 		}
 	},
-	"win_tamamo": "...Ehh. You're kinda cool. Whatever.",
+	"win_tamamo": "...Ehh. You're kinda cool, you know that? Whatever! Don't let it go to your head.",
 	"course": {
 		"real_distance_m": 1800,
 		"surface": "turf",

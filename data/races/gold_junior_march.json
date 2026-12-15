@@ -144,7 +144,7 @@
 		],
 		[
 			"Fujimasa March",
-			"Don't hold back on me, Oguri."
+			"Don't hold back on me, Oguri. I'll crush you either way."
 		],
 		[
 			"Oguri Cap",
@@ -222,11 +222,11 @@
 		],
 		"cue2": [
 			"Fujimasa March",
-			"(I'm not done yet...)"
+			"(I will not lose to a country girl.)"
 		],
 		"notice": [
 			"Fujimasa March",
-			"(She's pulling away. Not yet!)"
+			"(She's pulling away? ...Disgusting.)"
 		],
 		"tired": [
 			"Oguri Cap",
@@ -234,7 +234,7 @@
 		],
 		"safe": [
 			"Fujimasa March",
-			"Tch! She's gone!"
+			"Tch. Don't you dare."
 		],
 		"passed": [
 			"Oguri Cap",
@@ -245,18 +245,18 @@
 		"never": {
 			"label": "no burst",
 			"o": "(I kept waiting for the right moment... and it never came. I didn't even try.)",
-			"t": "You didn't even try?"
+			"t": "You didn't even try? How insulting."
 		},
 		"gassed": {
 			"label": "gassed",
 			"o": "(I went way too hard. By the last stretch I was so gassed I couldn't even kick.)",
-			"t": "You went too hard, too soon.",
+			"t": "You went too hard, too soon. Pathetic.",
 			"win_o": "(I emptied everything... and somehow it was enough. I can barely stand.)"
 		},
 		"early": {
 			"label": "too early",
 			"o": "(I opened the gap too early. When it mattered, there was nothing left in my legs.)",
-			"t": "Too early. You ran out of legs.",
+			"t": "Too early. You ran out of legs. Amateur.",
 			"win_o": "(I went early and just barely held on. My legs are still shaking.)"
 		},
 		"late": {
@@ -272,16 +272,16 @@
 		"rattled": {
 			"label": "caught in reach",
 			"o": "(I moved, but not far enough. She was right on my shoulder when the lightning hit.)",
-			"t": "Not far enough."
+			"t": "Not far enough. Try harder."
 		},
 		"good": {
 			"label": "well timed",
 			"o": "(I timed it right. She was just... faster at the very end. Next time.)",
-			"t": "...Good race. Better than most.",
+			"t": "...Good race. Not that I'll say it twice.",
 			"win_o": "(I felt her coming. But this time, I was already gone.)"
 		}
 	},
-	"win_tamamo": "...You beat me. I'm not done. I'll keep running.",
+	"win_tamamo": "...I'm so weak, ain't I... I'm not done. I'll keep running.",
 	"course": {
 		"real_distance_m": 1600,
 		"surface": "dirt",

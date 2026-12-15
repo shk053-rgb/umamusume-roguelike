@@ -74,12 +74,13 @@
 	},
 	"norn": {
 		"name": "Norn Ace",
-		"hair": "#e8b84a",
+		"hair": "#b8845a",
 		"eyes": "#b05a8a",
-		"outfit": "#e4e6ee",
+		"outfit": "#c9c2b4",
 		"ears": true,
 		"long_hair": true,
-		"note": "placeholder colours, not checked"
+		"note": "Norn Ace (from Sam's reference): wavy side ponytail with a black bow, bangs hiding one eye, oversized cardigan sliding off one shoulder over a white shirt, pleated skirt with black stripes, thigh-highs and loafers. Chatty and confident, open-mouth grin; insecure under the surface. Colours are placeholders (the art is black and white).",
+		"look": "wavy side ponytail, black bow, one eye hidden by bangs, oversized cardigan"
 	},
 	"shibasaki": {
 		"name": "Shibasaki",
@@ -89,5 +90,14 @@
 		"ears": false,
 		"long_hair": false,
 		"note": "March's trainer. Look is a placeholder."
+	},
+	"obey_your_master": {
+		"name": "Obey Your Master",
+		"hair": "#7a2a3a",
+		"eyes": "#3a2a40",
+		"outfit": "#6a2a6a",
+		"ears": true,
+		"long_hair": true,
+		"note": "Overseas runner. Plays psychological games before the race (fake friendliness, then a jab at Tamamo's mood) and surges into the lead with 200 m left. Colours and look are placeholders."
 	}
 }

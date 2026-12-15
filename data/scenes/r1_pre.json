@@ -215,7 +215,7 @@
 								}
 							],
 							"say": "norn",
-							"text": "Ehh, you're really gonna run it? Trying hard is so embarrassing, y'know?"
+							"text": "Ehh, you're really gonna run it? Like, actually? Trying hard is so embarrassing, y'know? ...Anyway, those shoes are super cute, where'd you get them?"
 						},
 						{
 							"say": "oguri",
@@ -223,7 +223,7 @@
 						},
 						{
 							"say": "norn",
-							"text": "...Gimme that. Don't tell anybody I took it.",
+							"text": "...Ooh, gimme that. Don't tell anybody I took it, okay? I have a reputation!",
 							"show": [
 								{
 									"id": "norn",
