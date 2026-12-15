@@ -29,6 +29,13 @@ static func panels(race_id: String, moment: String) -> Array:
 	return out
 
 
+## After-race talk from data/race_text/post_race.json (races 2-5): {o, rival: {speaker, line},
+## coach: {speaker, line}} for a kind, or {} if this race or kind has none. variant 0 or 1.
+static func post_race(race_id: String, kind: String, variant: int) -> Dictionary:
+	var options: Array = _json("res://data/race_text/post_race.json").get("races", {}).get(race_id, {}).get(kind, [])
+	return {} if options.is_empty() else options[mini(variant, options.size() - 1)]
+
+
 static func _json(path: String) -> Dictionary:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
 	return parsed if parsed is Dictionary else {}

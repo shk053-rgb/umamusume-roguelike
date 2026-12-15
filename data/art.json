@@ -1,14 +1,37 @@
 {
 	"_about": "Final art drop-in. Character art: assets/characters/<id>/<expr>.png. Backgrounds: assets/bg/<bg id>.png. Missing files fall back to the drawn placeholders. A scene expression with no file tries 'aliases' in order, then 'neutral', then the placeholder.",
-	"expressions": ["neutral", "smug", "shocked", "determined"],
+	"expressions": [
+		"neutral",
+		"smug",
+		"shocked",
+		"determined",
+		"crying"
+	],
 	"aliases": {
-		"surprised": ["shocked"],
-		"serious": ["determined"],
-		"smile": ["smug"],
-		"sad": [],
-		"smug": ["smile"],
-		"shocked": ["surprised"],
-		"determined": ["serious"]
+		"surprised": [
+			"shocked"
+		],
+		"serious": [
+			"determined"
+		],
+		"smile": [
+			"smug"
+		],
+		"sad": [
+			"crying"
+		],
+		"smug": [
+			"smile"
+		],
+		"shocked": [
+			"surprised"
+		],
+		"determined": [
+			"serious"
+		],
+		"crying": [
+			"sad"
+		]
 	},
 	"char_height": 0.92
 }

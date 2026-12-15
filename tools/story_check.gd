@@ -58,6 +58,23 @@ func _go() -> void:
 	var p := tut.update(sim)
 	_check(p.get("pause", false) and str(p.line).contains("SPACE"), "first tutorial prompt pauses for STRIDE")
 	_check(RaceTutorial.new("gold_junior_march", 1).update(sim).get("pause", true) == false, "veterans get recap lines, no pause")
+	var tenno: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/races/first_race_tamamo.json"))
+	var modded := RaceMods.apply(tenno, {"stamina": 6, "burst_secs": 0.6, "tamamo_reach": -5}, true)
+	var zs := RaceSim.new(modded, 3)
+	_check(zs.stamina == 106.0 and is_equal_approx(float(zs.cfg.max_hold), 7.6) and float(zs.cfg.tamamo.reach) == 40.0, "upgrades change stamina, spurt length and reach")
+	_check(float(tenno.tuning.max_hold) == 7.0, "upgrades don't stack on Race again")
+	zs.phase = 2
+	zs.stride.combo = 8
+	zs.step(1.0 / 60.0)
+	_check(zs.zone.active(zs) and zs.events.any(func(e: Dictionary) -> bool: return e.k == "zone"), "the Zone opens on an 8-stride combo in the final stretch")
+	var closed := RaceSim.new(RaceMods.apply(tenno, {}, false), 3)
+	closed.phase = 2
+	closed.stride.combo = 8
+	closed.step(1.0 / 60.0)
+	_check(not closed.zone.active(closed), "no Zone without the upgrade")
+	var ann := RaceAnnouncer.new(tenno, "first_race_tamamo")
+	_check(not ann.own.is_empty() and ann.line("start", zs) != "" and ann.line("photo", zs) != "", "announcer bank: race lines and shared lines")
+	_check(not RaceExtras.post_race("japan_cup", "missed_beats", 1).is_empty() and RaceExtras.post_race("gold_junior_march", "good", 0).is_empty(), "post-race bank for races 2-5")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SaveData.PATH))
 	if backup != "":
 		FileAccess.open(SaveData.PATH, FileAccess.WRITE).store_string(backup)

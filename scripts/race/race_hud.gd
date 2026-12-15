@@ -62,7 +62,9 @@ func refresh(beat_open: bool) -> void:
 	var combo := "   combo x%d" % sim.stride.combo if sim.stride.combo >= 2 else ""
 	_info.text = "Place %s    %dm to go    %s%s" % [_ordinal(sim.place_of_me()), to_go, _state(), combo]
 	spurt.disabled = sim.done or (sim.burst_used and not sim.holding and not beat_open)
-	if sim.tired:
+	if sim.zone.active(sim):
+		_set_note("THE ZONE: everything goes quiet...", Color("#9fd0ff"))
+	elif sim.tired:
 		_set_note("Out of stamina", BAD)
 	elif sim.stamina < float(sim.cfg.low_at):
 		_set_note("Danger: low stamina, slowing down", BAD)
@@ -92,9 +94,10 @@ func _draw_bars() -> void:
 	var w := _bars.size.x
 	var font := ThemeDB.fallback_font
 	# stamina, with the danger zone marked
-	var s := sim.stamina / 100.0
-	var d := minf(sim.debt, sim.stamina) / 100.0
-	var low := float(sim.cfg.low_at) / 100.0
+	var cap := float(sim.cfg.get("start_stamina", 100.0))
+	var s := sim.stamina / cap
+	var d := minf(sim.debt, sim.stamina) / cap
+	var low := float(sim.cfg.low_at) / cap
 	_bars.draw_rect(Rect2(0, 0, w, 16), Color(1, 1, 1, 0.12))
 	_bars.draw_rect(Rect2(0, 0, w * low, 16), Color(1, 0.3, 0.3, 0.18))
 	var col := BAD if sim.stamina < float(sim.cfg.low_at) else (GOLD if sim.holding else Color("#d6dde4"))

@@ -71,6 +71,11 @@
       ],
       "early_cost": 0.012,
       "noise": 0.2
+    },
+    "zone": {
+      "combo": 8,
+      "secs": 4.0,
+      "speed": 1.2
     }
   },
   "runners": [

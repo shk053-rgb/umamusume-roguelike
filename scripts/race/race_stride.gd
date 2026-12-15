@@ -6,7 +6,7 @@ extends RefCounted
 var mom: float = 0.3 ## 0..1
 var combo: int = 0
 var last_tap: float = -9.0
-var stats := {"perfect": 0, "good": 0, "miss": 0, "drafted": 0.0, "overtakes": 0}
+var stats := {"perfect": 0, "good": 0, "miss": 0, "drafted": 0.0, "blocked": 0.0, "overtakes": 0}
 
 
 ## Grade a tap at race time t. Returns "perfect", "good", "miss", or "" if ignored (mashing).

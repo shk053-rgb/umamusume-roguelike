@@ -7,6 +7,7 @@ extends RefCounted
 var cfg: Dictionary
 var stride := RaceStride.new()
 var lanes := RaceLanes.new()
+var zone := RaceZone.new()
 var rng := RandomNumberGenerator.new()
 var runners: Array[RaceRunner] = []
 var me: RaceRunner
@@ -33,6 +34,7 @@ func _init(data: Dictionary, seed_value: int) -> void:
 	cfg = data.tuning
 	rng.seed = seed_value
 	stride.mom = float(cfg.get("start_mom", 0.3))
+	stamina = float(cfg.get("start_stamina", 100.0))
 	for d: Dictionary in data.runners:
 		var r := RaceRunner.from_data(d)
 		r.wobble = rng.randf() * 6.0
@@ -79,7 +81,7 @@ func release_burst() -> void:
 
 ## Apply a story-beat choice (effects are listed under "choices" in the JSON).
 func choose(effects: Dictionary) -> void:
-	stamina = minf(100.0, stamina + float(effects.get("stamina", 0.0)))
+	stamina = minf(float(cfg.get("start_stamina", 100.0)), stamina + float(effects.get("stamina", 0.0)))
 	me.pos += float(effects.get("distance", 0.0))
 	if effects.has("momentum"):
 		stride.mom = float(effects.momentum)
@@ -93,6 +95,7 @@ func step(dt: float) -> void:
 	t += dt
 	stride.decay(cfg, dt)
 	lanes.update(self, dt)
+	zone.update(self)
 	_update_stamina(dt)
 	for u in runners:
 		u.v = speed_of(u) - float(uphill(u.pos).get("slow", 0.0))
@@ -133,6 +136,7 @@ func _my_speed() -> float:
 		v += float(cfg.burst_add) * (1.0 + power_bonus) * power
 	if lanes.drafting:
 		v += float(cfg.draft.speed)
+	v += zone.bonus(self)
 	if t < shaken_until:
 		v -= float(cfg.shake_slow)
 	return v - lanes.wide_cost(self)
@@ -151,7 +155,7 @@ func _update_stamina(dt: float) -> void:
 		var pay := minf(debt, float(cfg.pay_rate) * dt)
 		debt -= pay
 		loss += pay
-	if tired:
+	if tired or zone.active(self):
 		return
 	stamina -= loss
 	if stamina <= 0.0:
