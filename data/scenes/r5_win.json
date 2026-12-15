@@ -54,7 +54,7 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "...Good. That's how it should end."
+			"text": "...Good. That's how it should end. Ow. Uchi's legs are jelly."
 		},
 		{
 			"choice": "(What do I say to her?)",
@@ -78,7 +78,7 @@
 					"then": [
 						{
 							"say": "tamamo",
-							"text": "Yeah. I know ya will."
+							"text": "Yeah. Uchi knows ya will."
 						}
 					]
 				}

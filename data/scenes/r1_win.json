@@ -27,7 +27,7 @@
 				}
 			],
 			"say": "kitahara",
-			"text": "Everyone, thank you for coming. Oguri Cap will be moving up to the national level."
+			"text": "Everyone, um, thank you. Thank you for coming. Oguri Cap will be moving up to the national level. ...I'm going to cry, sorry."
 		},
 		{
 			"show": [
@@ -38,7 +38,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "You did it. I knew you would."
+			"text": "You did it. I told myself I wouldn't cry, but... you ran exactly the way I'd drawn it."
 		},
 		{
 			"say": "oguri",
@@ -74,7 +74,7 @@
 					"then": [
 						{
 							"say": "march",
-							"text": "...Don't thank me. Just don't stop."
+							"text": "...Don't thank me. Just don't stop running."
 						}
 					]
 				},
@@ -103,7 +103,7 @@
 								}
 							],
 							"say": "march",
-							"text": "...Unbelievable."
+							"text": "I just lost to you, and you want a snack. Unbelievable."
 						}
 					]
 				}
@@ -111,7 +111,23 @@
 		},
 		{
 			"say": "march",
-			"text": "I'm not done. I'll keep running, Oguri. Just watch me."
+			"text": "I'm not done. I'll keep running, Oguri. Watch me."
+		},
+		{
+			"show": [
+				{
+					"id": "norn",
+					"at": "left",
+					"expr": "smile"
+				}
+			],
+			"say": "norn",
+			"text": "Ehh, I guess you're kinda cool. Don't tell anyone I said it."
+		},
+		{
+			"hide": [
+				"norn"
+			]
 		},
 		{
 			"hide": [
@@ -144,7 +160,7 @@
 								}
 							],
 							"say": "kitahara",
-							"text": "Count on it. I'll be a trainer worthy of you."
+							"text": "Count on it. I'll study, I'll pass the exam, and I'll be a trainer worthy of you. ...Please remind me I said that."
 						}
 					]
 				},

@@ -30,7 +30,7 @@
 				}
 			],
 			"say": "kitahara",
-			"text": "The Gold Junior is in four days. Where do you want to put the work?"
+			"text": "So, uh. The Gold Junior is in four days. I know you're angry at me, and you should be, and I'm not great at this, but... where do you want to put the work?"
 		},
 		{
 			"choice": "(How do I spend the days?)",
@@ -70,7 +70,7 @@
 							"text": "Thank you for the meal."
 						},
 						{
-							"narrate": "Safe and steady, a little of everything. Not the highest ceiling, but nothing breaks."
+							"narrate": "Kitahara writes 'rest' in his notebook, then crosses it out, then writes it again. Oguri finishes a fourth tray. Nothing breaks, and nothing is left on the table."
 						}
 					]
 				}
@@ -88,7 +88,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "I watched March run. She goes out fast and tires in the last stretch. If you hold back early, you can catch her."
+			"text": "I watched March run. She goes out fast, then slows in the last stretch. If you hold back early, you can catch her."
 		},
 		{
 			"choice": "(What do I do with Belno's tip?)",
@@ -102,7 +102,7 @@
 					"then": [
 						{
 							"say": "belno",
-							"text": "Good. I'll watch the pace from the rail."
+							"text": "Good. I'll time her laps from the rail. And Oguri... your shoelaces. Check them this time."
 						}
 					]
 				},
@@ -121,7 +121,7 @@
 								}
 							],
 							"say": "belno",
-							"text": "...Okay. It'll be harder. But I get it."
+							"text": "...That makes it harder. But I think I understand. I'll note it down anyway."
 						}
 					]
 				}
@@ -144,7 +144,7 @@
 					},
 					"then": [
 						{
-							"narrate": "Boxes of food and hand-painted signs: win it for the folks back home. She says thank you for the meal four times."
+							"narrate": "Boxes of food and hand-painted signs: win it for the folks back home. She says thank you for the meal four times. One sign just says SNACKS. She takes it personally."
 						}
 					]
 				},
@@ -189,13 +189,53 @@
 								}
 							],
 							"say": "march",
-							"text": "Don't hold back on me, Oguri."
+							"text": "Don't hold back, Oguri. I'll know."
 						},
 						{
 							"hide": [
 								"march"
 							],
-							"narrate": "It isn't a taunt. It's a request."
+							"narrate": "It isn't a taunt. It's a dare."
+						}
+					]
+				},
+				{
+					"text": "Norn Ace strolls by and teases her.",
+					"effects": {
+						"trust_norn": 1,
+						"mood": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "norn",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "norn",
+							"text": "Ehh, you're really gonna run it? Trying hard is so embarrassing, y'know?"
+						},
+						{
+							"say": "oguri",
+							"text": "I'm going to run it. Would you like a rice ball?"
+						},
+						{
+							"say": "norn",
+							"text": "...Gimme that. Don't tell anybody I took it.",
+							"show": [
+								{
+									"id": "norn",
+									"at": "right",
+									"expr": "surprised"
+								}
+							]
+						},
+						{
+							"hide": [
+								"norn"
+							]
 						}
 					]
 				}

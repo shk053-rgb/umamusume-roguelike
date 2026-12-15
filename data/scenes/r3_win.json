@@ -53,7 +53,7 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "You... beat me?"
+			"text": "You... beat me? Uchi?"
 		},
 		{
 			"show": [
@@ -64,7 +64,7 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "Uchi's going to remember this."
+			"text": "Uchi's gonna remember this. Every step of it."
 		},
 		{
 			"choice": "(What do I say?)",
@@ -84,7 +84,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Tch. Stop being so nice about it."
+							"text": "Tch. Quit bein' so nice about it. It's annoyin'."
 						}
 					]
 				},
@@ -103,7 +103,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Ha! Don't get cocky!"
+							"text": "Ha! Don't get cocky, Anta!"
 						}
 					]
 				},

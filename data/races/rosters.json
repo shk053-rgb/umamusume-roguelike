@@ -1,5 +1,5 @@
 {
-	"_note": "Named runners per race with a one-line racing habit. Habits come from the concept doc's research notes (anime recaps and manga page descriptions). Entries with placeholder true are invented fillers. Race lineups are not verified; rosters are our design.",
+	"_note": "Named runners per race with a one-line racing habit, from the concept doc's research notes (anime recaps and manga page descriptions). Race lineups are not verified; rosters are our design.",
 	"runners": {
 		"oguri": {
 			"name": "Oguri Cap",
@@ -11,13 +11,7 @@
 		},
 		"norn_ace": {
 			"name": "Norn Ace",
-			"habit": "Breezy, skips practice, mid-pack. Softens after losing to Oguri.",
-			"placeholder": true
-		},
-		"musaka": {
-			"name": "Musaka",
-			"habit": "Used here as a Tracen runner for the roster; in the doc she is the trainer who sets the Okan condition. Check before using.",
-			"placeholder": true
+			"habit": "Gyaru, confident on the surface, insecure underneath. Thinks trying hard is embarrassing, so she skips practice and runs mid-pack on talent. Softens and becomes Oguri's friend after losing to her."
 		},
 		"tamamo": {
 			"name": "Tamamo Cross",
@@ -46,7 +40,6 @@
 			"norn_ace"
 		],
 		"mainichi_okan": [
-			"musaka",
 			"norn_ace"
 		],
 		"first_race_tamamo": [

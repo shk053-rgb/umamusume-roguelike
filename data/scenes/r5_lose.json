@@ -40,7 +40,7 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "You were so close. Keep running, Oguri."
+			"text": "Ya were so close. Keep runnin', Oguri."
 		},
 		{
 			"choice": "(What do I say to her?)",
@@ -64,7 +64,7 @@
 					"then": [
 						{
 							"say": "tamamo",
-							"text": "Yeah. I know ya will."
+							"text": "Yeah. Uchi knows ya will."
 						}
 					]
 				}

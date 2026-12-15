@@ -230,7 +230,7 @@
 						},
 						{
 							"say": "kitahara",
-							"text": "You don't have to chase the Zone. You just have to love running."
+							"text": "Look, I don't know anything about the Zone. I barely know about trains. But I know you looked happy out there. So... that?"
 						},
 						{
 							"say": "oguri",
@@ -248,7 +248,7 @@
 					},
 					"then": [
 						{
-							"narrate": "Belno joins her. They split a tray of takoyaki. Neither says anything about the race. It helps, a little."
+							"narrate": "Belno joins her. They split a tray of takoyaki. Neither says anything about the race. Oguri eats the last one by accident, apologizes six times, and for a moment forgets to be sad."
 						},
 						{
 							"goto": "scene:r5_pre"
