@@ -7,7 +7,7 @@ const UPGRADES := "res://data/progression/upgrades.json"
 const ENDINGS := "res://data/endings.json"
 ## Events show up before these scenes (slot 0 first, slot 1 only if the run rolled two).
 const EVENT_SLOTS := {"r2_pre": 0, "r4_pre": 1}
-const EVENT_FILES := ["stamina", "trust", "mood", "story"]
+const EVENT_FILES := ["stamina", "trust", "mood", "story", "returning"]
 ## Tamamo-side interludes, unlocked after a finished run. Each plays before the scene in its "next".
 const INTERLUDES := ["tam_1", "tam_2", "tam_3", "tam_4"]
 
@@ -76,6 +76,12 @@ func pick_events(count: int) -> Array:
 	var pool: Array = []
 	for f: String in EVENT_FILES:
 		pool.append_array(GameState.load_json("res://data/events/%s.json" % f).get("events", []))
+	pool = pool.filter(func(e: Dictionary) -> bool: return not e.has("unlock") or Gate.check(str(e["unlock"]), save))
+	var weighted: Array = [] ## "weight" N puts an event in N times, so unlocked repeat events come up more
+	for e: Dictionary in pool:
+		for i in int(e.get("weight", 1)):
+			weighted.append(e)
+	pool = weighted
 	pool.shuffle()
 	var picked: Array = []
 	for races_done: int in [1, 3].slice(0, count):

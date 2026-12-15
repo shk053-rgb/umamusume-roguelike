@@ -1,5 +1,5 @@
 {
-	"_about": "Event pool. effects: stamina (race start), mood, trust_tamamo. Run stats carry across the run.",
+	"_about": "Event pool. effects: stamina (adds to start stamina for the rest of the run), mood, resolve, trust_tamamo and other trust_<name>. Run stats carry across the run. Resolve and Tamamo's trust decide the endings; mood and trust also make Tamamo strike a little earlier.",
 	"events": [
 		{
 			"id": "stray_cat",
@@ -8,16 +8,18 @@
 			"options": [
 				{
 					"text": "Sit with it.",
-					"result": "Warm, quiet, purring.",
+					"result": "Warm, quiet, purring. Warm-up starts late.",
 					"effects": {
-						"mood": 2
+						"mood": 1,
+						"resolve": -1
 					}
 				},
 				{
 					"text": "Shoo it away.",
-					"result": "The bench is hers. The cat is not impressed.",
+					"result": "The bench is hers. She gets to work, a little guilty.",
 					"effects": {
-						"mood": -1
+						"mood": -1,
+						"resolve": 1
 					}
 				}
 			]
@@ -29,17 +31,17 @@
 			"options": [
 				{
 					"text": "Read it now.",
-					"result": "She smiles all through the morning.",
+					"result": "She smiles all morning, and misses home a little too much.",
 					"effects": {
-						"mood": 2,
-						"trust_tamamo": 0
+						"mood": 1,
+						"resolve": -1
 					}
 				},
 				{
 					"text": "Save it for after the race.",
 					"result": "A reason to finish well.",
 					"effects": {
-						"mood": 1,
+						"resolve": 1,
 						"stamina": 2
 					}
 				}
@@ -52,9 +54,11 @@
 			"options": [
 				{
 					"text": "Soak it in.",
-					"result": "It lifts her up.",
+					"result": "It lifts her up, and wears her out.",
 					"effects": {
-						"mood": 1
+						"mood": 1,
+						"resolve": 1,
+						"stamina": -2
 					}
 				},
 				{
@@ -74,18 +78,18 @@
 			"options": [
 				{
 					"text": "Borrow a pair.",
-					"result": "Slightly off, but fine.",
+					"result": "Slightly off, but fine. Not her shoes, not her race.",
 					"effects": {
-						"mood": -1,
+						"resolve": -1,
 						"stamina": 2
 					}
 				},
 				{
 					"text": "Find the old pair.",
-					"result": "It takes a while, but they fit.",
+					"result": "It takes a while, but they fit like they always did.",
 					"effects": {
 						"stamina": -2,
-						"mood": 1
+						"resolve": 1
 					}
 				}
 			]
