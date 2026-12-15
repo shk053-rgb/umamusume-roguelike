@@ -6,6 +6,8 @@ extends Node
 ## trust_<name> = how much a character trusts Oguri, mood = her spirits, resolve = her drive.
 var stats: Dictionary = {}
 var race_id: String = "first_race_tamamo" ## Which data/races/<id>.json the race screen loads.
+var test_mode: bool = false ## Tests set this so go_to() only records the target instead of changing scene.
+var last_target: String = ""
 var scene_id: String = "" ## Which data/scenes/<id>.json the VN screen plays.
 
 
@@ -26,6 +28,9 @@ func stat(key: String) -> int:
 
 ## Targets look like "scene:opening_kasamatsu" or "race:first_race_tamamo".
 func go_to(target: String) -> void:
+	if test_mode:
+		last_target = target
+		return
 	var parts := target.split(":")
 	if parts[0] == "scene" and Meta.take_event_for(parts[1]):
 		Meta.next_after_event = target

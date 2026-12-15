@@ -1,0 +1,30 @@
+# How to playtest
+
+## Open and play (about 5 minutes to set up)
+1. Install **Godot 4.5** (free, godotengine.org, "Download", the standard version, not .NET). It is one file, no installer: unzip and open it.
+2. In the Godot window, click **Import**, pick the `project.godot` file from this folder, then **Import & Edit**.
+3. Press **F5** (the play button, top right). The game starts at the opening scene.
+
+## How to play
+- **Space, Enter or a click** moves the story along. A first click finishes the line, a second moves on.
+- Pick choices with the mouse.
+- In a race: **hold** the burst button (see on-screen hint) and release it at the right time. Choices on the way change your stamina and timing.
+- After a race press **Continue the story**.
+- A full run is: opening, race 1 to race 5 with story scenes between them, then an ending, then an upgrade pick, then a new run.
+- Your upgrades are saved on your computer (`meta_save.json`). To start fresh, delete that file (in Godot: **Project > Open User Data Folder**).
+
+## What to look for (tell Oguri what you see)
+- Does the story feel too long or too short between races?
+- Do choices feel like they matter? Do you notice the events (small random scenes before races 2 and 4)?
+- Is the first race fair? Too easy, too hard, or "I can't tell what I did wrong"?
+- Which ending did you get, and did it feel earned? Try to get a different one next run.
+- Are the upgrades interesting? Do you want a different one from the three offered?
+- Anything confusing, a typo, text cut off, a button that does nothing, or the game freezing.
+- Note: races 1, 2, 4, 5 still use the Tamamo race as a stand-in. Art is placeholder.
+
+## If something breaks
+Look at the **Output** panel at the bottom of Godot and copy any red lines to Oguri.
+
+## Quick checks (optional, for helpers)
+- `godot --headless --path . --script tools/vn_check.gd` plays every story scene automatically.
+- `godot --headless --path . --script tools/meta_check.gd` checks endings and upgrades.
