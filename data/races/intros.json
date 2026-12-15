@@ -1,0 +1,70 @@
+{
+	"_note": "Pre-race intro cards. 'rivals' are race ids from rosters.json. Distances and tracks are real except Gold Junior (unverified). 'file' is the race file to load.",
+	"races": {
+		"gold_junior_march": {
+			"file": "gold_junior_march",
+			"name": "Gold Junior",
+			"distance_m": 1600,
+			"surface": "dirt",
+			"track": "Kasamatsu",
+			"verified": false,
+			"rivals": [
+				"march",
+				"norn_ace"
+			],
+			"stakes": "Win and Oguri moves to the national stage. Lose and she stays on the local road to the Tokai Derby."
+		},
+		"mainichi_okan": {
+			"file": "mainichi_okan",
+			"name": "Mainichi Okan",
+			"distance_m": 1800,
+			"surface": "turf",
+			"track": "Tokyo",
+			"verified": true,
+			"rivals": [
+				"norn_ace"
+			],
+			"stakes": "Win to earn a place in the Fall Tenno Sho against Tamamo Cross."
+		},
+		"fall_tenno_sho": {
+			"file": "first_race_tamamo",
+			"name": "Fall Tenno Sho",
+			"distance_m": 2000,
+			"surface": "turf",
+			"track": "Tokyo",
+			"verified": true,
+			"rivals": [
+				"tamamo"
+			],
+			"stakes": "Oguri's first race against Tamamo Cross. A win is nearly impossible, and opens the secret road."
+		},
+		"japan_cup": {
+			"file": "japan_cup",
+			"name": "Japan Cup",
+			"distance_m": 2400,
+			"surface": "turf",
+			"track": "Tokyo",
+			"verified": true,
+			"rivals": [
+				"tamamo",
+				"obey_your_master",
+				"tony_bianca",
+				"michelle_my_baby"
+			],
+			"stakes": "Overseas runners and Tamamo Cross. Oguri is expected to fall short and must find her way back."
+		},
+		"arima_kinen": {
+			"file": "arima_kinen",
+			"name": "Arima Kinen",
+			"distance_m": 2500,
+			"surface": "turf",
+			"track": "Nakayama",
+			"verified": true,
+			"rivals": [
+				"tamamo",
+				"dicta_striker"
+			],
+			"stakes": "Tamamo Cross's last race. A steep hill finishes it, and the ending depends on how it goes."
+		}
+	}
+}

@@ -1,5 +1,5 @@
 {
-	"_note": "Short announcer callouts for races, 3-5 per event. Hype style after the manga announcer pages. Short quotes from the manga: 'White Lightning!', 'It's Oguri Cap!!!'. The rest is our own wording. {rival} = rival name, {m} = metres left.",
+	"_note": "Short announcer callouts for races, 3-5 per event. Hype style after the manga announcer pages. Short quotes from the manga: 'White Lightning!', 'It's Oguri Cap!!!'. The rest is our own wording. {rival} = rival name, {m} = metres left. The 'races' block holds race-specific lines for races 2 to 5 (keys are the race ids; the Tenno Sho id is fall_tenno_sho, while the race file is first_race_tamamo). 'The Gray Phantom' is the name of Oguri's Zone in the anime; use it only if the Zone fires.",
 	"start": [
 		"And they're off!",
 		"The gates fly open!",
@@ -86,5 +86,130 @@
 		"Oguri Cap falls just short!",
 		"A hard-fought loss for Oguri Cap!",
 		"Not today for Oguri Cap, but what a race!"
-	]
+	],
+	"races": {
+		"mainichi_okan": {
+			"start": [
+				"And they're away at Tokyo! The Mainichi Okan is underway!",
+				"Eighteen hundred metres of Tokyo turf, and the gates fly open!",
+				"Oguri Cap breaks from the gate in her first national race!"
+			],
+			"midpoint": [
+				"Halfway home on the Tokyo turf. The field is bunched tight!",
+				"The pack settles into the long Tokyo backstretch. Oguri Cap is biding her time."
+			],
+			"rival_move": [
+				"Norn Ace is making her move, and she makes it look easy!",
+				"Norn Ace swings out wide. Can the Kasamatsu girl answer?"
+			],
+			"oguri_up": [
+				"Oguri Cap is moving up through the field!",
+				"Oguri Cap, running low and hard, passes one runner, then another!"
+			],
+			"final_stretch": [
+				"Into the Tokyo stretch! Whoever wins this earns a Fall Tenno Sho start!",
+				"The long Tokyo stretch! Oguri Cap is charging!"
+			],
+			"finish_win": [
+				"Oguri Cap wins the Mainichi Okan! She's earned her Tenno Sho!",
+				"Across the line first, Oguri Cap! Tracen has a new star!"
+			],
+			"finish_lose": [
+				"Not this time for Oguri Cap. The Mainichi Okan goes to another runner.",
+				"Oguri Cap falls short at Tokyo. The Tenno Sho will have to wait."
+			]
+		},
+		"fall_tenno_sho": {
+			"start": [
+				"The Fall Tenno Sho at Tokyo! Two thousand metres, and every eye is on Tamamo Cross!",
+				"And they're off! Oguri Cap goes to the front, with Tamamo Cross sitting back!"
+			],
+			"midpoint": [
+				"Halfway through the Tenno Sho. Tamamo Cross is still back there, breathing slow and easy.",
+				"The midpoint at Tokyo. Oguri Cap is in front. Does Tamamo have something up her sleeve?"
+			],
+			"rival_move": [
+				"Tamamo Cross is stirring! Something is about to happen!",
+				"She's coming! Tamamo Cross is coming!",
+				"Watch Tamamo Cross! White Lightning!"
+			],
+			"oguri_up": [
+				"Oguri Cap is holding the lead, low to the ground!",
+				"Oguri Cap opens a gap! Can she keep it?"
+			],
+			"final_stretch": [
+				"Into the stretch at Tokyo! Tamamo Cross is flying on the outside!",
+				"The final stretch! It's Oguri Cap and Tamamo Cross!"
+			],
+			"finish_win": [
+				"Oguri Cap beats Tamamo Cross! It's Oguri Cap in the Fall Tenno Sho!",
+				"Unbelievable! Oguri Cap defeats White Lightning!"
+			],
+			"finish_lose": [
+				"Tamamo Cross wins the Fall Tenno Sho! White Lightning!",
+				"Tamamo Cross takes it, with Oguri Cap close behind!"
+			]
+		},
+		"japan_cup": {
+			"start": [
+				"The Japan Cup at Tokyo! Twenty-four hundred metres, with runners from overseas!",
+				"They're away in the Japan Cup! Tamamo Cross is shoved back early!"
+			],
+			"midpoint": [
+				"Halfway in the Japan Cup. Tony Bianca is waiting for her moment!",
+				"The midpoint. Michelle My Baby is pressing from the inside, and Oguri Cap is boxed in!"
+			],
+			"rival_move": [
+				"Tamamo Cross regroups and goes to the outside!",
+				"Obey Your Master surges into the lead with two hundred to go!",
+				"That spot belongs to Tamamo Cross!"
+			],
+			"oguri_up": [
+				"Here comes Oguri Cap from the far outside!",
+				"It's Oguri Cap!!! She's refusing to give up!"
+			],
+			"final_stretch": [
+				"Two hundred metres left at Tokyo! Obey Your Master leads, with Tamamo Cross in pursuit!",
+				"The Japan Cup final stretch! Oguri Cap is charging from way back!"
+			],
+			"finish_win": [
+				"Oguri Cap wins the Japan Cup! She did the impossible!",
+				"Oguri Cap is first across the line in the Japan Cup!"
+			],
+			"finish_lose": [
+				"Oguri Cap finishes third in the Japan Cup. The leaders were somewhere she couldn't reach.",
+				"Not today for Oguri Cap. The Japan Cup ends in third."
+			]
+		},
+		"arima_kinen": {
+			"start": [
+				"The Arima Kinen at Nakayama! Twenty-five hundred metres, and Tamamo Cross's last race!",
+				"And they're off at Nakayama! The Arima Kinen is underway!"
+			],
+			"midpoint": [
+				"The midpoint at Nakayama. Tamamo Cross is tracking Oguri Cap. Dicta Striker is right in the mix!",
+				"Halfway through the Arima Kinen. The Nakayama hill is waiting!"
+			],
+			"rival_move": [
+				"Tamamo Cross goes early! This is not her usual plan!",
+				"Dicta Striker is surging! She won't give an inch!"
+			],
+			"oguri_up": [
+				"Oguri Cap is closing, running low and steady!",
+				"Oguri Cap stays close, saving everything for the hill!"
+			],
+			"final_stretch": [
+				"The Nakayama hill! The uphill finish is going to decide this!",
+				"Up the incline! Tamamo Cross and Oguri Cap, side by side!"
+			],
+			"finish_win": [
+				"Oguri Cap wins the Arima Kinen! Tamamo Cross's last race ends in an Oguri Cap victory!",
+				"The Gray Phantom! Oguri Cap wins the Arima Kinen!"
+			],
+			"finish_lose": [
+				"Tamamo Cross wins the Arima Kinen, with Oguri Cap just behind!",
+				"Tamamo Cross wins her last race! Oguri Cap is a half step short!"
+			]
+		}
+	}
 }
