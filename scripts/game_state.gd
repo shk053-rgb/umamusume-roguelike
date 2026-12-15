@@ -35,6 +35,12 @@ var reduce_motion: bool:
 var scene_id: String = "" ## Which data/scenes/<id>.json the VN screen plays.
 
 
+## Is a story route switched on? Draft routes (data/routes.json, "enabled": false) are never started by the game.
+func route_enabled(id: String) -> bool:
+	var routes: Dictionary = load_json("res://data/routes.json").get("routes", {})
+	return bool(routes.get(id, {}).get("enabled", false))
+
+
 func start_run() -> void:
 	stats = {"mood": 0, "resolve": 0}
 	Meta.begin_run()

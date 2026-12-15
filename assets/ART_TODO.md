@@ -73,3 +73,8 @@ CG files not used by a scene before (now wired in r1_win, r3_win, r3_lose, r4_af
 
 ## Not covered
 - `data/events/*.json` and `data/races/cutscenes.json` name no art ids. The cutscenes use plain labels (Kasamatsu track, Tokyo racecourse, ...) that match existing backgrounds `kas`, `tok`; they are not wired into the race screen yet, and they use no CG ids.
+
+## Inari route (draft, disabled)
+
+- `assets/characters/inari/` (`neutral`, `smug`, `determined`, `crying`, `shocked`): Inari One, small, tall ears, dark brown twin tails, teal eyes, purple kimono-style uniform, rope choker, wooden sandals, white kitsune mask on the right side of the head. Used in `inari_1` to `inari_4`.
+- `assets/bg/festival.webp`: summer festival street at night, paper lanterns, goldfish and shooting stalls (used in `inari_4`).
