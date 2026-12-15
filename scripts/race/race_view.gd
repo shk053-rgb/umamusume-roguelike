@@ -12,11 +12,13 @@ var frozen: bool = false ## True during the cutscene: only Tamamo moves.
 var overlay: String = "" ## Big text in the middle (countdown, phase names, WHITE LIGHTNING).
 var sub_lines: PackedStringArray = []
 var glance: bool = false ## Show "!" over Tamamo when she changes plan.
+var head_on_t: float = 0.0 ## Seconds left to show HEAD-ON! over Tamamo.
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if sim == null:
 		return
+	head_on_t = maxf(0.0, head_on_t - dt)
 	var target := sim.tam.pos + 8.0 if frozen else sim.me.pos
 	cam += (target - cam) * (0.18 if frozen else 0.25)
 	queue_redraw()
@@ -66,6 +68,10 @@ func _draw() -> void:
 		RunnerArt.draw(self, u, Vector2(x, y), s, ph, is_tam and sim.ai.state == "fired" and (frozen or sim.t - sim.ai.fired_t < 3.0))
 		var col := Color("#ffd23f") if is_me else (Color("#bfe2ff") if is_tam else Color(1, 1, 1, 0.85))
 		draw_string(font, Vector2(x - 70, y - 8.4 * s), u.short_name, HORIZONTAL_ALIGNMENT_CENTER, 140, 14, col)
+		if is_me and sim.lanes.boxed and sim.holding:
+			draw_string(font, Vector2(x - 70, y - 8.4 * s - 18), "BOXED IN", HORIZONTAL_ALIGNMENT_CENTER, 140, 15, Color("#ff8a80"))
+		if is_tam and head_on_t > 0.0:
+			draw_string(font, Vector2(x - 70, y - 8.4 * s - 18), "HEAD-ON!", HORIZONTAL_ALIGNMENT_CENTER, 140, 16, Color("#5fb4ff"))
 		if is_tam and glance:
 			draw_string(font, Vector2(x - 20, y - 11.0 * s), "!", HORIZONTAL_ALIGNMENT_CENTER, 40, 28, Color("#ffd23f"))
 	if frozen:

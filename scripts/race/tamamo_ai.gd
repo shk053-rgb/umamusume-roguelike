@@ -28,8 +28,8 @@ func _init(s: RaceSim) -> void:
 func speed(sim: RaceSim) -> float:
 	if state == "fired":
 		var v: float = float(c.after) + luck - float(c.early_cost) * early - float(c.fade) * (sim.t - fired_t)
-		return maxf(float(c.floor), v)
-	return float(c.early) + sin(sim.t * 0.7) * float(c.noise)
+		return maxf(float(c.floor), v) + sim.lanes.tamamo_bonus(sim, true)
+	return float(c.early) + sin(sim.t * 0.7) * float(c.noise) + sim.lanes.tamamo_bonus(sim, false)
 
 
 func update(sim: RaceSim) -> void:
