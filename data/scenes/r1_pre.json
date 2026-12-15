@@ -88,7 +88,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "I watched March run. She goes out fast, then slows in the last stretch. If you hold back early, you can catch her."
+			"text": "I watched March run! She goes out fast, then slows in the last stretch. If you hold back early, you can catch her!"
 		},
 		{
 			"choice": "(What do I do with Belno's tip?)",
@@ -189,13 +189,13 @@
 								}
 							],
 							"say": "march",
-							"text": "Don't hold back, Oguri. I'll know."
+							"text": "Don't hold back, Oguri. I don't lose to people who go easy on me."
 						},
 						{
 							"hide": [
 								"march"
 							],
-							"narrate": "It isn't a taunt. It's a dare."
+							"narrate": "It isn't a request. It's a warning."
 						}
 					]
 				},

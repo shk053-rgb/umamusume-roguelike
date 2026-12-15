@@ -322,12 +322,12 @@
 		{
 			"id": "march_phone_call",
 			"title": "A call from March",
-			"text": "March calls to ask how you're doing. It is the shortest call of your life.",
+			"text": "March calls to ask how you're doing. It is the shortest, coldest call of your life.",
 			"after_race": 2,
 			"options": [
 				{
 					"text": "Tell her you're training hard.",
-					"result": "'Good.' She hangs up. She sounds happy.",
+					"result": "'Good.' A pause. 'Don't get comfortable.' She hangs up.",
 					"effects": {
 						"trust_march": 2,
 						"resolve": 1
@@ -335,7 +335,7 @@
 				},
 				{
 					"text": "Ask how she's running.",
-					"result": "She talks for ten minutes about stride length.",
+					"result": "She talks for ten minutes about stride length, like a lecture.",
 					"effects": {
 						"trust_march": 1,
 						"mood": 1
@@ -343,7 +343,7 @@
 				},
 				{
 					"text": "Admit you're nervous.",
-					"result": "'Don't be. You beat me.' She hangs up fast.",
+					"result": "'Good. Be nervous. It'll make you sharper.' She hangs up.",
 					"effects": {
 						"mood": 1,
 						"trust_march": 1

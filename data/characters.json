@@ -9,12 +9,13 @@
 	},
 	"belno": {
 		"name": "Belno Light",
-		"hair": "#c58a4a",
+		"hair": "#7a4a2a",
 		"eyes": "#6a4a2a",
 		"outfit": "#e4e6ee",
 		"ears": true,
 		"long_hair": true,
-		"note": "colours are placeholders, not checked against the source"
+		"note": "Brown hair with a white streak, 'B' hair clips, cheerful. Colours are placeholders; confirmed from Sam's manga references.",
+		"streak": "#ffffff"
 	},
 	"march": {
 		"name": "Fujimasa March",
@@ -23,15 +24,18 @@
 		"outfit": "#e4e6ee",
 		"ears": true,
 		"long_hair": true,
-		"note": "colours are placeholders, not checked against the source"
+		"note": "Fujimasa March, Kasamatsu rival. Cold, with a cruel streak; cries in defeat ('I'm so weak, ain't I...'). Trainer: Shibasaki. Colours are placeholders until checked against the manga.",
+		"trainer": "shibasaki"
 	},
 	"kitahara": {
 		"name": "Kitahara",
 		"hair": "#2b2522",
 		"eyes": "#3a2a20",
-		"outfit": "#5b5e66",
+		"outfit": "#33405a",
 		"ears": false,
-		"long_hair": false
+		"long_hair": false,
+		"cap": true,
+		"note": "Wears a cap and a blazer."
 	},
 	"announcer": {
 		"name": "Announcer"
@@ -76,5 +80,14 @@
 		"ears": true,
 		"long_hair": true,
 		"note": "placeholder colours, not checked"
+	},
+	"shibasaki": {
+		"name": "Shibasaki",
+		"hair": "#3a3a40",
+		"eyes": "#2a2a30",
+		"outfit": "#4a4e58",
+		"ears": false,
+		"long_hair": false,
+		"note": "March's trainer. Look is a placeholder."
 	}
 }

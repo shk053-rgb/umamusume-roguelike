@@ -6,7 +6,7 @@ extends SceneTree
 ## Also follows the story from opening_kasamatsu and reports scenes nobody reaches.
 ## Exits with code 1 if any error is found. Missing race files are only warnings (not built yet).
 
-const EXPRS := ["neutral", "smile", "surprised", "sad", "serious"]
+const EXPRS := ["neutral", "smile", "surprised", "sad", "serious", "smug", "shocked", "determined", "crying"]
 const LOOKS := ["color", "bw"]
 
 var errors: Array = []

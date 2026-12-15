@@ -33,6 +33,19 @@
 					"speaker": "Oguri Cap",
 					"line": "Thank you for the meal... I mean, for the race!",
 					"source": "guess"
+				},
+				{
+					"look": "color",
+					"bg": "Kasamatsu track",
+					"speaker": "Fujimasa March",
+					"line": "I'm so weak, ain't I...",
+					"source": "manga",
+					"show": [
+						{
+							"id": "march",
+							"expr": "crying"
+						}
+					]
 				}
 			],
 			"finish_lose": [
@@ -48,7 +61,7 @@
 					"look": "color",
 					"bg": "Kasamatsu track",
 					"speaker": "Fujimasa March",
-					"line": "...Next time.",
+					"line": "That's it? ...Next time.",
 					"source": "guess"
 				}
 			]
