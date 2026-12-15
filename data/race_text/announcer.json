@@ -147,7 +147,8 @@
 			],
 			"finish_lose": [
 				"Tamamo Cross wins the Fall Tenno Sho! White Lightning!",
-				"Tamamo Cross takes it, with Oguri Cap close behind!"
+				"Tamamo Cross takes it, with Oguri Cap close behind!",
+				"Two tenths of a second! Tamamo Cross holds her off at Tokyo!"
 			]
 		},
 		"japan_cup": {
@@ -178,7 +179,8 @@
 			],
 			"finish_lose": [
 				"Oguri Cap finishes third in the Japan Cup. The leaders were somewhere she couldn't reach.",
-				"Not today for Oguri Cap. The Japan Cup ends in third."
+				"Not today for Oguri Cap. The Japan Cup ends in third.",
+				"A neck! The Japan Cup slips away by the width of a nose!"
 			]
 		},
 		"arima_kinen": {
@@ -204,7 +206,8 @@
 			],
 			"finish_win": [
 				"Oguri Cap wins the Arima Kinen! Tamamo Cross's last race ends in an Oguri Cap victory!",
-				"The Gray Phantom! Oguri Cap wins the Arima Kinen!"
+				"The Gray Phantom! Oguri Cap wins the Arima Kinen!",
+				"By a tenth of a second! Oguri Cap, the Gray-Haired Monster, takes the Arima Kinen!"
 			],
 			"finish_lose": [
 				"Tamamo Cross wins the Arima Kinen, with Oguri Cap just behind!",
