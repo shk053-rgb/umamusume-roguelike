@@ -202,6 +202,23 @@ func resume() -> void:
 	GameState.go_to(c["target"])
 
 
+## Lines the player has read before (for Skip). Keyed by scene id and a hash of the text.
+func is_seen(scene_id: String, text: String) -> bool:
+	return (save.get("seen", {}).get(scene_id, []) as Array).has(text.hash())
+
+
+func mark_seen(scene_id: String, text: String) -> void:
+	if is_seen(scene_id, text):
+		return
+	if not save.has("seen"):
+		save["seen"] = {}
+	if not save["seen"].has(scene_id):
+		save["seen"][scene_id] = []
+	save["seen"][scene_id].append(text.hash())
+	if not GameState.test_mode: ## tests must not touch the real save file
+		SaveData.write(save)
+
+
 func last_memory() -> String:
 	var m: Array = save.get("memory", [])
 	return "" if m.is_empty() else str(m[-1].get("line", ""))

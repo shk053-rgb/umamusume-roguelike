@@ -225,11 +225,11 @@ func _handle_events() -> void:
 			"cue":
 				_say(lines.cue1, 1.1)
 				view.announce(RaceAnnouncer.fill(calls.fade if sim.ai.style == "front_fade" else calls.cue, sim))
-				get_tree().create_timer(1.1).timeout.connect(func() -> void:
+				get_tree().create_timer(1.1, false).timeout.connect(func() -> void:
 					if mode == "race": _say(lines.cue2, 1.6))
 			"notice":
 				view.glance = true
-				get_tree().create_timer(1.5).timeout.connect(func() -> void: view.glance = false)
+				get_tree().create_timer(1.5, false).timeout.connect(func() -> void: view.glance = false)
 				_say(lines.notice, 1.6)
 				view.announce(RaceAnnouncer.fill(calls.notice, sim))
 			"kick":

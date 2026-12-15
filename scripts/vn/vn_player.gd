@@ -14,6 +14,13 @@ var bw := ColorRect.new()
 var dialogue := DialogueBox.new()
 var stats_label := Label.new()
 var backlog := BacklogPanel.new()
+var skip_on: bool = false ## fast-forward lines read in earlier runs
+var auto_on: bool = false ## advance by itself after a delay based on line length
+var auto_scale: float = 1.0 ## tests shrink this
+var skip_button := Button.new()
+var auto_button := Button.new()
+var _line_text: String = "" ## text of the line on screen, "" while a choice is up
+var _wait: float = 0.0
 var log_lines: Array = [] ## [speaker name, text] for each line shown so far
 
 
@@ -55,7 +62,39 @@ func _build() -> void:
 	log_button.position = Vector2(1170, 8)
 	log_button.pressed.connect(toggle_backlog)
 	add_child(log_button)
+	for pair: Array in [[skip_button, "Skip", 1030.0, "skip_on"], [auto_button, "Auto", 1100.0, "auto_on"]]:
+		var b: Button = pair[0]
+		b.text = pair[1]
+		b.toggle_mode = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.position = Vector2(pair[2], 8)
+		b.toggled.connect(func(on: bool) -> void: set(pair[3], on); _wait = 0.0)
+		add_child(b)
 	add_child(backlog)
+
+
+func _process(dt: float) -> void:
+	if backlog.visible or not (skip_on or auto_on):
+		return
+	if not dialogue.waiting: ## a choice is up (or nothing yet): fast-forward stops here
+		if _line_text == "" and skip_on:
+			skip_button.button_pressed = false
+		return
+	if skip_on:
+		if not Meta.is_seen(GameState.scene_id, _line_text):
+			skip_button.button_pressed = false ## unseen line: stop and let the player read it
+			return
+		_wait += dt
+		if _wait >= 0.05:
+			_wait = 0.0
+			dialogue.tap()
+			dialogue.tap()
+		return
+	if dialogue._text.visible_ratio >= 1.0: ## Auto: wait longer for longer lines
+		_wait += dt
+		if _wait >= (1.0 + 0.045 * _line_text.length()) * auto_scale:
+			_wait = 0.0
+			dialogue.tap()
 
 
 func toggle_backlog() -> void:
@@ -85,6 +124,9 @@ func _unhandled_input(e: InputEvent) -> void:
 
 ## Runs steps until one needs the player (a line or a choice).
 func _run() -> void:
+	if _line_text != "": ## the player is moving past this line: remember they have read it
+		Meta.mark_seen(GameState.scene_id, _line_text)
+		_line_text = ""
 	while not _queue.is_empty():
 		var step: Dictionary = _queue.pop_front()
 		if step.has("if"): ## gated lines: only when the story memory condition is true
@@ -99,10 +141,13 @@ func _run() -> void:
 			var display: String = characters.get(who, {}).get("name", who.capitalize()) if who != "" else ""
 			var line: String = step.get("text", step.get("narrate", ""))
 			log_lines.append([display, line])
+			_line_text = line
+			_wait = 0.0
 			dialogue.say([display, line], true)
 			return
 		if step.has("choice"):
 			_options = step.options
+			_line_text = ""
 			var opts: Array = []
 			for i in _options.size():
 				opts.append([str(i), _options[i].text, ""])
