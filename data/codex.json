@@ -1,5 +1,5 @@
 {
-	"_about": "Codex for the title screen. 'unlock' is one of: {always:true}, {scene:<id>} (played that scene once, any run), {ending_seen:<id>} or {ending_seen_any:true}. {tam_unlocked:true} means the Tamamo interludes are unlocked. 'fact_source' is wiki, recap, manga page or guess. Anything in 'guessed' is invented or unverified.",
+	"_about": "Codex for the title screen. 'unlock' is one of: {always:true}, {scene:<id>} (played that scene once, any run), {ending_seen:<id>} or {ending_seen_any:true}. {tam_unlocked:true} means the Tamamo interludes are unlocked. 'fact_source' is wiki, recap, manga page or guess. Anything in 'guessed' is invented or unverified. Race entries have 'bg': the assets/bg id used for the card picture.",
 	"characters": [
 		{
 			"id": "oguri",
@@ -149,20 +149,20 @@
 				"ending_seen_any": true,
 				"tam_unlocked": true
 			},
-			"guessed": "Appears in a Tamamo interlude, so it unlocks with them."
+			"guessed": "Not in the wiki. Her look and lines are guessed; only the knee massages and the uniform cost come from Sam's manga pages. She unlocks with the Tamamo interludes."
 		},
 		{
 			"id": "oldman",
-			"name": "Old Trainer",
+			"name": "Masami Komiyama",
 			"role": "Tamamo's trainer.",
 			"bio": "A coughing old man who used to be Tamamo's landlord and now trains her. He is gruffer than he looks.",
-			"fun_fact": "Recaps imply he is ill, which may be why Tamamo retires.",
-			"fact_source": "recap",
+			"fun_fact": "He is the sick old man who trains Tamamo; her retirement is tied to his illness in the recaps.",
+			"fact_source": "wiki",
 			"unlock": {
 				"ending_seen_any": true,
 				"tam_unlocked": true
 			},
-			"guessed": "His name and personality are guessed; the illness is implied in the recaps, not stated."
+			"guessed": "His name and the illness are from the wiki; his personality and look are guessed."
 		}
 	],
 	"races": [
@@ -176,7 +176,8 @@
 			"unlock": {
 				"scene": "r1_pre"
 			},
-			"guessed": "Distance and surface are placeholders."
+			"guessed": "Distance and surface are placeholders.",
+			"bg": "kas"
 		},
 		{
 			"id": "mainichi_okan",
@@ -187,7 +188,8 @@
 			"real_world_note": "A real graded race run at Tokyo over 1800 metres on turf.",
 			"unlock": {
 				"scene": "r2_pre"
-			}
+			},
+			"bg": "trk"
 		},
 		{
 			"id": "first_race_tamamo",
@@ -198,7 +200,8 @@
 			"real_world_note": "The autumn Tenno Sho is run at Tokyo over 2000 metres on turf. In the story it is the first race against Tamamo and shows her White Lightning.",
 			"unlock": {
 				"scene": "r3_pre"
-			}
+			},
+			"bg": "tok"
 		},
 		{
 			"id": "japan_cup",
@@ -209,7 +212,8 @@
 			"real_world_note": "Japan's international race, 2400 metres of turf at Tokyo.",
 			"unlock": {
 				"scene": "r4_pre"
-			}
+			},
+			"bg": "tok"
 		},
 		{
 			"id": "arima_kinen",
@@ -220,7 +224,8 @@
 			"real_world_note": "A fan-voted year-end grand prix at Nakayama with a short, steep uphill finish.",
 			"unlock": {
 				"scene": "r5_pre"
-			}
+			},
+			"bg": "night"
 		}
 	]
 }

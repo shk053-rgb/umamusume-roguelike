@@ -10,6 +10,7 @@ Each `.json` here is one visual-novel scene. `GameState.go_to("scene:<file name>
   - `"show": [{"id": "oguri", "at": "left|center|right", "expr": "neutral|smile|surprised|sad|serious"}]` shows or updates characters.
   - `"hide": ["belno"]` removes characters.
   - `"cg": "<id>"` shows a full-screen picture from `assets/cg/<id>.webp` over everything; `"cg": ""` or a new `"bg"` removes it.
+  - `"fx"` adds a manga-style effect to the step: `"fx": "shake"`, `"fx": ["flash", "speed_lines"]`, or with options `"fx": [{"name": "zoom", "who": "oguri", "amount": 1.3}]`. Names: `shake` (screen jolt, `amount` px, default 14), `flash` (white flash), `speed_lines` (radial ink lines, `dur` seconds, default 1.4), `zoom` (a shown portrait punches in then settles; needs `who`), `slide` (the new bg/cg panel slides in from the right; put it on the step that changes the bg or cg). Effects end by themselves; tapping to advance or Skip mode snaps them to the end, so they never block. Use sparingly, for peaks (White Lightning, the Zone, a vow, a breakdown, ending reveals). `scene_check` rejects unknown names. Code: `scripts/vn/vn_fx.gd`.
   - Then one of:
     - `"say": "<character id>", "text": "..."` for a spoken line.
     - `"narrate": "..."` for a narrator line.

@@ -45,6 +45,13 @@
 			"text": "Thank you, everyone. I am so, so fortunate to be surrounded by such wonderful people."
 		},
 		{
+			"cg": "march_crying_after_race1",
+			"narrate": "March drops to her knees on the dirt, shoulders shaking. She doesn't hide her face.",
+			"fx": [
+				"shake"
+			]
+		},
+		{
 			"show": [
 				{
 					"id": "march",
@@ -61,11 +68,19 @@
 				"kitahara",
 				"belno"
 			],
-			"narrate": "March stands apart from the crowd, jaw tight. Her trainer, Shibasaki, waits a few steps behind her."
+			"narrate": "March stands apart from the crowd, jaw tight. Her trainer, Shibasaki, waits a few steps behind her.",
+			"bg": "kas"
 		},
 		{
 			"say": "march",
-			"text": "I'm so weak, ain't I..."
+			"text": "I'm so weak, ain't I...",
+			"fx": [
+				{
+					"name": "zoom",
+					"who": "march",
+					"amount": 1.25
+				}
+			]
 		},
 		{
 			"choice": "(What do I say to March?)",

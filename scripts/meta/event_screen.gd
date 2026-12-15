@@ -5,7 +5,7 @@ var _box: VBoxContainer
 
 
 func _ready() -> void:
-	var bg := ColorRect.new()
+	var bg := HalftoneBg.new()
 	bg.color = Color("#1b1d27")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)

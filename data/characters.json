@@ -5,7 +5,8 @@
 		"eyes": "#3d7fe0",
 		"outfit": "#e4e6ee",
 		"ears": true,
-		"long_hair": true
+		"long_hair": true,
+		"accent": "#9fc0ee"
 	},
 	"belno": {
 		"name": "Belno Light",
@@ -15,7 +16,8 @@
 		"ears": true,
 		"long_hair": true,
 		"note": "Brown hair with a white streak, 'B' hair clips, cheerful. Colours are placeholders; confirmed from Sam's manga references.",
-		"streak": "#ffffff"
+		"streak": "#ffffff",
+		"accent": "#f4a6c8"
 	},
 	"march": {
 		"name": "Fujimasa March",
@@ -25,7 +27,8 @@
 		"ears": true,
 		"long_hair": true,
 		"note": "Fujimasa March, Kasamatsu rival. Cold, with a cruel streak; cries in defeat ('I'm so weak, ain't I...'). Trainer: Shibasaki. Colours are placeholders until checked against the manga.",
-		"trainer": "shibasaki"
+		"trainer": "shibasaki",
+		"accent": "#e8605a"
 	},
 	"kitahara": {
 		"name": "Kitahara",
@@ -35,10 +38,12 @@
 		"ears": false,
 		"long_hair": false,
 		"cap": true,
-		"note": "Wears a cap and a blazer."
+		"note": "Wears a cap and a blazer.",
+		"accent": "#86c97e"
 	},
 	"announcer": {
-		"name": "Announcer"
+		"name": "Announcer",
+		"accent": "#ffd23f"
 	},
 	"classmate": {
 		"name": "Classmate"
@@ -49,7 +54,8 @@
 		"eyes": "#2f6fd6",
 		"outfit": "#1f6fe0",
 		"ears": true,
-		"long_hair": true
+		"long_hair": true,
+		"accent": "#4aa3ff"
 	},
 	"musaka": {
 		"name": "Musaka",
@@ -59,7 +65,8 @@
 		"ears": false,
 		"long_hair": false,
 		"note": "Genjiro Musaka: an old man, Kitahara's uncle, who becomes Oguri's trainer when she moves to the Central (Kitahara can't follow yet; Musaka looks after her 'until you come to the Central'). Straw hat, round sunglasses, loud aloha shirt, cane. Gruff but kind. He is a trainer, never a runner. Colours are placeholders.",
-		"role": "trainer"
+		"role": "trainer",
+		"accent": "#ecc050"
 	},
 	"dicta": {
 		"name": "Dicta Striker",
@@ -68,10 +75,12 @@
 		"outfit": "#e4e6ee",
 		"ears": true,
 		"long_hair": false,
-		"note": "placeholder colours, not checked"
+		"note": "placeholder colours, not checked",
+		"accent": "#ff9c4a"
 	},
 	"teacher": {
-		"name": "Teacher"
+		"name": "Teacher",
+		"accent": "#9ad0c8"
 	},
 	"norn": {
 		"name": "Norn Ace",
@@ -81,7 +90,8 @@
 		"ears": true,
 		"long_hair": true,
 		"note": "Norn Ace (from Sam's reference): wavy side ponytail with a black bow, bangs hiding one eye, oversized cardigan sliding off one shoulder over a white shirt, pleated skirt with black stripes, thigh-highs and loafers. Chatty and confident, open-mouth grin; insecure under the surface. Colours are placeholders (the art is black and white).",
-		"look": "wavy side ponytail, black bow, one eye hidden by bangs, oversized cardigan"
+		"look": "wavy side ponytail, black bow, one eye hidden by bangs, oversized cardigan",
+		"accent": "#c9a0e6"
 	},
 	"shibasaki": {
 		"name": "Shibasaki",
@@ -90,7 +100,8 @@
 		"outfit": "#4a4e58",
 		"ears": false,
 		"long_hair": false,
-		"note": "March's trainer. Look is a placeholder."
+		"note": "March's trainer. Look is a placeholder.",
+		"accent": "#b0b8c4"
 	},
 	"obey_your_master": {
 		"name": "Obey Your Master",
@@ -99,7 +110,8 @@
 		"outfit": "#6a2a6a",
 		"ears": true,
 		"long_hair": true,
-		"note": "Overseas runner. Plays psychological games before the race (fake friendliness, then a jab at Tamamo's mood) and surges into the lead with 200 m left. Colours and look are placeholders."
+		"note": "Overseas runner. Plays psychological games before the race (fake friendliness, then a jab at Tamamo's mood) and surges into the lead with 200 m left. Colours and look are placeholders.",
+		"accent": "#b0407a"
 	},
 	"mom": {
 		"name": "Mom",
@@ -108,15 +120,37 @@
 		"outfit": "#c9b090",
 		"ears": false,
 		"long_hair": true,
-		"note": "Tamamo's mother (manga: massaged her legs daily; bad knee). Look is a placeholder."
+		"note": "Tamamo's mother (manga: massaged her legs daily; bad knee). Look is a placeholder.",
+		"accent": "#f2b8a0"
 	},
 	"oldman": {
-		"name": "Old Trainer",
+		"name": "Masami Komiyama",
 		"hair": "#c8c8c8",
 		"eyes": "#3a3a40",
 		"outfit": "#5a5e68",
 		"ears": false,
 		"long_hair": false,
-		"note": "Tamamo's trainer and former landlord (recaps imply he is ill). Name and look are placeholders."
+		"note": "Masami Komiyama: Tamamo's trainer, a sick old man and her former landlord (wiki). Look is a placeholder. Folder/id stays 'oldman'.",
+		"accent": "#b8a888"
+	},
+	"tony_bianca": {
+		"name": "Tony Bianca",
+		"hair": "#c9a46a",
+		"eyes": "#4a7a5a",
+		"outfit": "#2d3a5a",
+		"ears": true,
+		"long_hair": true,
+		"note": "Overseas favorite in the Japan Cup. Confident and patient; waits for the right moment. Colours are placeholders; real art is assets/characters/tony_bianca/.",
+		"accent": "#e0b878"
+	},
+	"michelle_my_baby": {
+		"name": "Michelle My Baby",
+		"hair": "#8a3a2a",
+		"eyes": "#d09030",
+		"outfit": "#6a2a2a",
+		"ears": true,
+		"long_hair": false,
+		"note": "Aggressive overseas runner who elbows rivals out of position. Colours are placeholders; real art is assets/characters/michelle_my_baby/.",
+		"accent": "#d86a4a"
 	}
 }

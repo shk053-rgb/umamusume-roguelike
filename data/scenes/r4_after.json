@@ -87,6 +87,17 @@
 			"narrate": "Lightning on the outside. Oguri is somewhere deep in the pack, boxed in, with nowhere to go."
 		},
 		{
+			"cg": "oguri_zone_flicker",
+			"narrate": "For half a second the roar drops away and the track opens up like a tunnel. Then it slams shut again.",
+			"fx": [
+				"flash",
+				{
+					"name": "speed_lines",
+					"dur": 2.0
+				}
+			]
+		},
+		{
 			"bg": "blk",
 			"show": [
 				{

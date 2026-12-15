@@ -31,10 +31,22 @@
 		{
 			"say": "oguri",
 			"text": "I run because I love it.",
-			"look": "color"
+			"look": "color",
+			"fx": [
+				{
+					"name": "zoom",
+					"who": "oguri",
+					"amount": 1.3
+				},
+				"speed_lines"
+			]
 		},
 		{
-			"narrate": "The world turns gray. Then the gray shape slips past everyone. A phantom."
+			"narrate": "The world turns gray. Then the gray shape slips past everyone. A phantom.",
+			"cg": "oguri_gray_phantom",
+			"fx": [
+				"flash"
+			]
 		},
 		{
 			"say": "announcer",
@@ -54,7 +66,8 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "...Good. That's how it should end. Ow. Uchi's legs are jelly."
+			"text": "...Good. That's how it should end. Ow. Uchi's legs are jelly.",
+			"bg": "tok"
 		},
 		{
 			"choice": "(What do I say to her?)",

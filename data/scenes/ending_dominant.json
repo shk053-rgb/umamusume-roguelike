@@ -27,7 +27,12 @@
 				}
 			],
 			"narrate": "The podium. Confetti, and a roar from the crowd that never seems to stop.",
-			"cg": "ending_dominant"
+			"cg": "ending_dominant",
+			"fx": [
+				"slide",
+				"flash",
+				"speed_lines"
+			]
 		},
 		{
 			"say": "tamamo",

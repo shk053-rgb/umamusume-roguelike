@@ -28,7 +28,10 @@
 				}
 			],
 			"narrate": "The finish line. A long season of losses. One more in front.",
-			"cg": "ending_win_few"
+			"cg": "ending_win_few",
+			"fx": [
+				"slide"
+			]
 		},
 		{
 			"look": "color",

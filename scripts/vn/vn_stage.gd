@@ -11,6 +11,8 @@ var bg_id: String = ""
 var shown: Dictionary = {} ## character id -> {"at": slot, "expr": expression}
 var speaker: String = ""
 var cg_id: String = "" ## full-screen story picture; empty = none
+var zoom_id: String = "" ## portrait the "zoom" effect punches in on
+var zoom_k: float = 1.0
 
 
 func show_char(id: String, slot: String, expr: String) -> void:
@@ -52,12 +54,13 @@ func _draw() -> void:
 		var at := Vector2(size.x * float(SLOTS.get(s.at, 0.5)), size.y - 40.0)
 		var dim := speaker != "" and speaker != id
 		var tex := ArtLib.character(id, s.expr)
+		var k := zoom_k if id == zoom_id else 1.0
 		if tex != null:
-			var th := size.y * float(ArtLib.config().get("char_height", 0.92))
+			var th := size.y * float(ArtLib.config().get("char_height", 0.92)) * k
 			var tw := th * tex.get_width() / tex.get_height()
 			draw_texture_rect(tex, Rect2(at.x - tw / 2.0, size.y - th, tw, th), false, Color(0.55, 0.55, 0.6) if dim else Color.WHITE)
 		else:
-			PortraitArt.draw(self, c, at, h, s.expr, dim)
+			PortraitArt.draw(self, c, at, h * k, s.expr, dim)
 
 
 ## Scale the picture to fill the screen, cropping the overflow (no stretching).
