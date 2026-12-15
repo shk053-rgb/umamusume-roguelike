@@ -95,6 +95,7 @@ func start() -> void:
 	sim = RaceSim.new(RaceDifficulty.apply(RaceMods.apply(data, Meta.mods(), number > 0 and Meta.zone_open(number))), randi())
 	coach.clear()
 	_dialogue_at_top(false)
+	_warm_bw_shader()
 	caller = RaceAnnouncer.new(data, race_id)
 	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
 	_fires_shown = false
@@ -182,6 +183,18 @@ func _resume() -> void:
 	sim.stride.clear_until(sim.t + float(sim.cfg.beat))
 	if not sim.zone.active(sim):
 		Audio.sync_music("race", sim.t + float(sim.cfg.get("music_offset", 0.0)))
+
+
+## Draw the black-and-white panel shader once, invisibly, so it compiles now and not with a
+## stutter when White Lightning's panels open.
+func _warm_bw_shader() -> void:
+	bw.modulate.a = 0.01
+	bw.show()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if mode != "panel":
+		bw.hide()
+	bw.modulate.a = 1.0
 
 
 ## The player did what the paused tutorial prompt asked: carry on racing.

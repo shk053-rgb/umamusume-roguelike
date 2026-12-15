@@ -2,7 +2,7 @@ shader_type canvas_item;
 // Black-and-white manga look for big story moments: turns what is behind this
 // rect grey with a little screentone, but keeps one accent colour (e.g. Oguri's blue eyes).
 
-uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 uniform vec4 accent : source_color = vec4(0.24, 0.5, 0.95, 1.0);
 uniform float tolerance = 0.35;
 

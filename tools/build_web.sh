@@ -12,9 +12,18 @@ if [ -n "${SLIM_TEMPLATE:-}" ]; then
 	trap 'cp /tmp/export_presets.bak export_presets.cfg' EXIT
 	sed -i "s|^custom_template/release=.*|custom_template/release=\"$SLIM_TEMPLATE\"|" export_presets.cfg
 fi
+# The loading screen lives in web/loading_head.html; copy it into the export preset's head_include.
+python3 - <<'PY'
+import re
+p = "export_presets.cfg"; s = open(p).read()
+h = open("web/loading_head.html").read().replace("\\", "\\\\").replace('"', '\\"')
+s = re.sub(r'html/head_include=".*?(?<!\\)"', lambda m: 'html/head_include="' + h + '"', s, count=1, flags=re.S)
+open(p, "w").write(s)
+PY
 rm -rf build/web && mkdir -p build/web
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 "$GODOT" --headless --path . --export-release "Web" build/web/index.html
+cp assets/cg/oguri_gray_phantom.webp build/web/loading.webp ## picture on the loading screen (web/loading_head.html)
 ls -la build/web
 du -sh build/web
 echo "Try it:  cd build/web && python3 -m http.server 8060   then open http://localhost:8060"
