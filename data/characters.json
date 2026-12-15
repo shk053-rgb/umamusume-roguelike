@@ -118,5 +118,23 @@
 		"ears": false,
 		"long_hair": false,
 		"note": "Tamamo's trainer and former landlord (recaps imply he is ill). Name and look are placeholders."
+	},
+	"tony_bianca": {
+		"name": "Tony Bianca",
+		"hair": "#c9a46a",
+		"eyes": "#4a7a5a",
+		"outfit": "#2d3a5a",
+		"ears": true,
+		"long_hair": true,
+		"note": "Overseas favorite in the Japan Cup. Confident and patient; waits for the right moment. Colours are placeholders; real art is assets/characters/tony_bianca/."
+	},
+	"michelle_my_baby": {
+		"name": "Michelle My Baby",
+		"hair": "#8a3a2a",
+		"eyes": "#d09030",
+		"outfit": "#6a2a2a",
+		"ears": true,
+		"long_hair": false,
+		"note": "Aggressive overseas runner who elbows rivals out of position. Colours are placeholders; real art is assets/characters/michelle_my_baby/."
 	}
 }

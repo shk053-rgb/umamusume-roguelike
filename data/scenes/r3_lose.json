@@ -35,7 +35,8 @@
 			"text": "...my feet feel so light."
 		},
 		{
-			"narrate": "The world stops. White lightning splits the field."
+			"narrate": "The world stops. White lightning splits the field.",
+			"cg": "tamamo_white_lightning"
 		},
 		{
 			"say": "tamamo",

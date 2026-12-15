@@ -34,7 +34,8 @@
 			"look": "color"
 		},
 		{
-			"narrate": "The world turns gray. Then the gray shape slips past everyone. A phantom."
+			"narrate": "The world turns gray. Then the gray shape slips past everyone. A phantom.",
+			"cg": "oguri_gray_phantom"
 		},
 		{
 			"say": "announcer",
@@ -54,7 +55,8 @@
 				}
 			],
 			"say": "tamamo",
-			"text": "...Good. That's how it should end. Ow. Uchi's legs are jelly."
+			"text": "...Good. That's how it should end. Ow. Uchi's legs are jelly.",
+			"bg": "tok"
 		},
 		{
 			"choice": "(What do I say to her?)",

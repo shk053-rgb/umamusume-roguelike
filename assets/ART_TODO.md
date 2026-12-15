@@ -63,11 +63,11 @@ Format: `assets/characters/<id>/<expression>.webp` (id folder per `data/art.json
 - `ending_win_few` x1: have
 - `ending_win_most` x1: have
 
-CG files that exist but no scene uses yet (maybe for cutscenes/codex): `march_crying_after_race1`, `oguri_gray_phantom`, `oguri_zone_flicker`, `tamamo_white_lightning`, `tenno_sho_head_on`.
+CG files not used by a scene before (now wired in r1_win, r3_win, r3_lose, r4_after, r4_after_win, r5_win) (maybe for cutscenes/codex): `march_crying_after_race1`, `oguri_gray_phantom`, `oguri_zone_flicker`, `tamamo_white_lightning`, `tenno_sho_head_on`.
 
 ## Codex
 
-- Codex cards use `neutral` (or `default`) portraits. Only `shibasaki`, `mom` and `oldman` have neither (listed above). `tony_bianca` and `michelle_my_baby` have art but no entry in `data/characters.json`.
+- Codex cards use `neutral` (or `default`) portraits. Only `shibasaki`, `mom` and `oldman` have neither (listed above). `tony_bianca` and `michelle_my_baby` now have `characters.json` entries.
 - Race card backgrounds missing: none.
 
 ## Not covered

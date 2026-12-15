@@ -27,6 +27,10 @@
 			"narrate": "Two hundred to go. Obey Your Master surges, Tamamo flashes on the outside, and Oguri comes from far out wide, refusing to give up."
 		},
 		{
+			"cg": "oguri_zone_flicker",
+			"narrate": "The noise drops away. For one breath the track is a tunnel, and Oguri is already inside it."
+		},
+		{
 			"look": "bw",
 			"accent": "#3d7fe0",
 			"show": [
@@ -37,7 +41,8 @@
 				}
 			],
 			"say": "oguri",
-			"text": "Not over yet...!!"
+			"text": "Not over yet...!!",
+			"bg": "tok"
 		},
 		{
 			"say": "announcer",

@@ -19,7 +19,12 @@
 		{
 			"bg": "tok",
 			"look": "color",
-			"narrate": "Final stretch. Tamamo's white lightning splits the field, passing runner after runner."
+			"narrate": "Final stretch. Tamamo's white lightning splits the field, passing runner after runner.",
+			"cg": "tamamo_white_lightning"
+		},
+		{
+			"cg": "tenno_sho_head_on",
+			"narrate": "Head-on. Oguri's shoulder against Tamamo's. Neither of them gives an inch."
 		},
 		{
 			"look": "bw",
@@ -31,7 +36,8 @@
 					"expr": "serious"
 				}
 			],
-			"narrate": "But Oguri has opened a gap she can hold. Whatever Tamamo's got, it isn't quite enough."
+			"narrate": "But Oguri has opened a gap she can hold. Whatever Tamamo's got, it isn't quite enough.",
+			"bg": "tok"
 		},
 		{
 			"say": "announcer",
