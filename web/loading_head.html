@@ -1,0 +1,30 @@
+<style>
+#status{background:#0d1712;background-image:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.3px);background-size:9px 9px;}
+#status-splash{display:none!important;}
+#gc-load{display:flex;flex-direction:column;align-items:center;gap:18px;transform:translateY(-4%);font-family:Impact,'Arial Black',sans-serif;}
+#gc-load .slab{background:#fbfaf5;color:#0b0b0f;border:5px solid #0b0b0f;padding:6px 34px;font-size:min(9vw,64px);font-style:italic;letter-spacing:1px;transform:rotate(-2deg);box-shadow:8px 8px 0 rgba(0,0,0,.5);}
+#gc-load .art{width:min(70vw,520px);aspect-ratio:16/9;border:5px solid #0b0b0f;outline:6px solid #fbfaf5;background:#222 center/cover no-repeat;transform:rotate(1.5deg);box-shadow:10px 10px 0 rgba(0,0,0,.45);}
+#gc-load .tip{color:#c9d3cc;font-family:'Trebuchet MS',Arial,sans-serif;font-size:16px;min-height:1.3em;text-align:center;padding:0 16px;}
+#gc-load .pct{color:#ffd23f;font-size:26px;letter-spacing:2px;}
+#status-progress{appearance:none;-webkit-appearance:none;height:14px;border:3px solid #0b0b0f;border-radius:8px;background:#13231a;overflow:hidden;bottom:9%!important;}
+#status-progress::-webkit-progress-bar{background:#13231a;}
+#status-progress::-webkit-progress-value{background:#ffd23f;}
+#status-progress::-moz-progress-bar{background:#ffd23f;}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+	var s = document.getElementById('status');
+	if (!s) return;
+	var d = document.createElement('div');
+	d.id = 'gc-load';
+	d.innerHTML = '<div class="slab">GRAY CINDERELLA</div><div class="art" style="background-image:url(loading.webp)"></div><div class="pct">LOADING</div><div class="tip"></div>';
+	s.insertBefore(d, s.firstChild);
+	var tips = ['Tap STRIDE when a note lands in the ring.', 'Hold SPURT, then let go in the gold window.', 'Tamamo strikes late. Be clear of her reach.', 'Wins and bonds decide the ending.', 'Settings has Easy mode and timing calibration.'];
+	var i = 0, tip = d.querySelector('.tip'), pct = d.querySelector('.pct'), bar = document.getElementById('status-progress');
+	tip.textContent = tips[0];
+	setInterval(function () { i = (i + 1) % tips.length; tip.textContent = tips[i]; }, 3200);
+	setInterval(function () {
+		if (bar && bar.max > 1) pct.textContent = 'LOADING ' + Math.min(100, Math.round(100 * bar.value / bar.max)) + '%';
+	}, 150);
+});
+</script>

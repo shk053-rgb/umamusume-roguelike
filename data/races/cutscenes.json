@@ -1,0 +1,365 @@
+{
+	"_about": "Freeze-frame cutscenes for big race moments. Keyed by race id, then trigger: fires (the rival's big move), zone, finish_win, finish_lose. Each is 2 to 4 panels: look (color or bw with an accent), bg (id from the scene backgrounds or a plain label), speaker ('' = narration), line, and source: 'manga' (short quote or beat from Sam's pages), 'recap' (anime recap or wiki), or 'guess' (ours). Not wired into the race screen yet.",
+	"races": {
+		"gold_junior_march": {
+			"fires": [
+				{
+					"look": "color",
+					"bg": "Kasamatsu track",
+					"speaker": "",
+					"line": "March goes out hard. The Kasamatsu crowd roars.",
+					"source": "guess"
+				},
+				{
+					"look": "bw",
+					"bg": "Kasamatsu track",
+					"speaker": "Fujimasa March",
+					"line": "Don't hold back, Oguri.",
+					"source": "guess",
+					"accent": "#ffffff"
+				}
+			],
+			"finish_win": [
+				{
+					"look": "color",
+					"bg": "Kasamatsu track",
+					"speaker": "Kitahara",
+					"line": "(crying, waving a tissue) She did it! She actually did it!",
+					"source": "guess"
+				},
+				{
+					"look": "color",
+					"bg": "Kasamatsu track",
+					"speaker": "Oguri Cap",
+					"line": "Thank you for the meal... I mean, for the race!",
+					"source": "guess"
+				},
+				{
+					"look": "color",
+					"bg": "Kasamatsu track",
+					"speaker": "Fujimasa March",
+					"line": "I'm so weak, ain't I...",
+					"source": "manga",
+					"show": [
+						{
+							"id": "march",
+							"expr": "crying"
+						}
+					]
+				}
+			],
+			"finish_lose": [
+				{
+					"look": "bw",
+					"bg": "Kasamatsu track",
+					"speaker": "Kitahara",
+					"line": "(quietly) That was a good race. A really good race.",
+					"source": "guess",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "color",
+					"bg": "Kasamatsu track",
+					"speaker": "Fujimasa March",
+					"line": "That's it? ...Next time.",
+					"source": "guess"
+				}
+			]
+		},
+		"mainichi_okan": {
+			"fires": [
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Norn Ace",
+					"line": "Ehh, you think I'll let you pass? Like, honestly? Cute!",
+					"source": "guess"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "",
+					"line": "Norn Ace swings wide and surges. She is trying, and hates that she is.",
+					"source": "recap",
+					"accent": "#3d7fe0"
+				}
+			],
+			"finish_win": [
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Musaka",
+					"line": "Good. That earns ya the Tenno Sho, kid.",
+					"source": "guess"
+				},
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Norn Ace",
+					"line": "...Okay, okay, that was pretty cool! Don't tell anyone I said so!",
+					"source": "recap"
+				}
+			],
+			"finish_lose": [
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Musaka",
+					"line": "Ya didn't earn it, kid. Not this time.",
+					"source": "guess",
+					"accent": "#3d7fe0"
+				}
+			]
+		},
+		"first_race_tamamo": {
+			"fires": [
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "...my feet feel so light.",
+					"source": "guess",
+					"accent": "#ffffff"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "Watch this, world!",
+					"source": "manga",
+					"accent": "#ffffff"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Announcer",
+					"line": "White Lightning!",
+					"source": "manga",
+					"accent": "#ffffff"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "Sorry. White Lightning.",
+					"source": "manga",
+					"accent": "#ffffff"
+				}
+			],
+			"zone": [
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "Oguri Cap",
+					"line": "My body feels... heavy.",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "",
+					"line": "Tamamo's trance. Gray smoke in her eyes. The Zone has a name now.",
+					"source": "recap",
+					"accent": "#ffffff"
+				}
+			],
+			"finish_win": [
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "You... beat me? Uchi's gonna remember this.",
+					"source": "guess"
+				}
+			],
+			"finish_lose": [
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Oguri Cap",
+					"line": "It hurts. ...But I want to run again.",
+					"source": "recap",
+					"accent": "#3d7fe0"
+				}
+			]
+		},
+		"japan_cup": {
+			"fires": [
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "I'll regroup and try from the outside!",
+					"source": "manga"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "That spot belongs to me!!",
+					"source": "manga",
+					"accent": "#ffffff"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Obey Your Master",
+					"line": "I came... to win this race.",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				}
+			],
+			"zone": [
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "Oguri Cap",
+					"line": "It's here... this feeling.",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "Oguri Cap",
+					"line": "What is this presence...",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "",
+					"line": "A star flickers in her eye. Glass cracks across the frame. It closes.",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Oguri Cap",
+					"line": "I will win the Japan Cup. I promised.",
+					"source": "recap"
+				}
+			],
+			"finish_lose": [
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Tamamo Cross",
+					"line": "I thought you were done for!",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "bw",
+					"bg": "Tokyo racecourse",
+					"speaker": "Oguri Cap",
+					"line": "Not over yet...!!",
+					"source": "manga",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "color",
+					"bg": "Tokyo racecourse",
+					"speaker": "Kitahara",
+					"line": "(in the stands, mouth open) Oguri...",
+					"source": "guess"
+				}
+			]
+		},
+		"arima_kinen": {
+			"fires": [
+				{
+					"look": "color",
+					"bg": "Nakayama",
+					"speaker": "Tamamo Cross",
+					"line": "This is my last race. Come get me.",
+					"source": "guess"
+				},
+				{
+					"look": "bw",
+					"bg": "Nakayama",
+					"speaker": "Tamamo Cross",
+					"line": "That spot belongs to me!!",
+					"source": "manga",
+					"accent": "#ffffff"
+				}
+			],
+			"zone": [
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "",
+					"line": "A little girl with weak legs. Her mother's arms.",
+					"source": "recap",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "Oguri Cap",
+					"line": "I run because I love it.",
+					"source": "recap",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "bw",
+					"bg": "Dark",
+					"speaker": "",
+					"line": "Star eyes. The world turns gray, and a phantom slips past everyone.",
+					"source": "recap",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "color",
+					"bg": "Nakayama",
+					"speaker": "Announcer",
+					"line": "The Gray Phantom!",
+					"source": "recap"
+				}
+			],
+			"finish_win": [
+				{
+					"look": "color",
+					"bg": "Nakayama",
+					"speaker": "Announcer",
+					"line": "Oguri Cap wins the Arima Kinen!",
+					"source": "guess"
+				},
+				{
+					"look": "color",
+					"bg": "Nakayama",
+					"speaker": "Kitahara",
+					"line": "(crying openly in the stands) That's my runner!",
+					"source": "guess"
+				},
+				{
+					"look": "color",
+					"bg": "Nakayama",
+					"speaker": "Tamamo Cross",
+					"line": "...Good. Ya did it right.",
+					"source": "guess"
+				}
+			],
+			"finish_lose": [
+				{
+					"look": "bw",
+					"bg": "Nakayama",
+					"speaker": "Announcer",
+					"line": "Tamamo Cross wins her last race!",
+					"source": "guess",
+					"accent": "#3d7fe0"
+				},
+				{
+					"look": "color",
+					"bg": "Nakayama",
+					"speaker": "Tamamo Cross",
+					"line": "Ya were so close. Keep runnin', Oguri.",
+					"source": "guess"
+				}
+			]
+		}
+	}
+}

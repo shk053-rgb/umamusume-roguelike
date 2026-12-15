@@ -1,0 +1,107 @@
+{
+	"_about": "Event pool. effects: stamina (adds to start stamina for the rest of the run), mood, resolve, trust_tamamo and other trust_<name>. Run stats carry across the run. Resolve and Tamamo's trust decide the endings; mood and trust also make Tamamo strike a little earlier.",
+	"events": [
+		{
+			"id": "late_night_snack",
+			"title": "Late-night snack",
+			"text": "Oguri finds a whole plate of rice balls in the dorm kitchen. Nobody is looking.",
+			"options": [
+				{
+					"text": "Eat them all.",
+					"result": "She is full and happy, and a little ashamed in the morning.",
+					"effects": {
+						"stamina": 4,
+						"mood": 1,
+						"resolve": -1
+					}
+				},
+				{
+					"text": "Save half for tomorrow.",
+					"result": "Sensible. The energy lasts.",
+					"effects": {
+						"stamina": 2,
+						"resolve": 1
+					}
+				},
+				{
+					"text": "Leave them.",
+					"result": "Her stomach disagrees. Her will does not.",
+					"effects": {
+						"mood": -1,
+						"resolve": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "hill_sprints",
+			"title": "Hill sprints",
+			"text": "The trainer points at the steep slope behind the track.",
+			"options": [
+				{
+					"text": "Run it five times.",
+					"result": "Her legs burn but hold. She wants to do it again.",
+					"effects": {
+						"stamina": 4,
+						"resolve": 1,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Walk it with the trainer.",
+					"result": "A calm walk and a long talk with Kitahara.",
+					"effects": {
+						"mood": 1,
+						"trust_kitahara": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "cold_morning",
+			"title": "Cold morning",
+			"text": "Frost on the track. The warm-up is miserable.",
+			"options": [
+				{
+					"text": "Warm up twice as long.",
+					"result": "She starts the day loose, if bored.",
+					"effects": {
+						"stamina": 2,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Skip it and run hard.",
+					"result": "She runs hot, strains a bit, and proves something to herself.",
+					"effects": {
+						"stamina": -3,
+						"resolve": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "bad_sleep",
+			"title": "Restless night",
+			"text": "Oguri tosses and turns before the big day.",
+			"options": [
+				{
+					"text": "Take the morning off.",
+					"result": "Rest helps, but the doubt stays.",
+					"effects": {
+						"stamina": 4,
+						"resolve": -1
+					}
+				},
+				{
+					"text": "Train anyway.",
+					"result": "Tired legs, determined face.",
+					"effects": {
+						"stamina": -4,
+						"resolve": 2
+					}
+				}
+			]
+		}
+	]
+}

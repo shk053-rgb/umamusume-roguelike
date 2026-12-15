@@ -1,0 +1,141 @@
+{
+	"id": "tam_1",
+	"title": "Tamamo: A small house",
+	"unlock": "runs_completed >= 1",
+	"after": "r1_win / r1_lose",
+	"next": "scene:r2_pre",
+	"source_note": "Tamamo-side interlude, unlocked after a finished run. Each line has a 'src' tag: manga, recap, wiki or guess. Her mother's massages and the school-uniform cost are from Sam's manga pages; siblings and takoyaki from the wiki. The phone wallpaper of her siblings at a kotatsu is from the wiki; her mother is not in the wiki, so her look and lines are guesses.",
+	"backgrounds": {
+		"home": {
+			"top": "#e8d3b0",
+			"bottom": "#9a7a58",
+			"label": "Tamamo's small home"
+		},
+		"dusk": {
+			"top": "#d89a6a",
+			"bottom": "#4a3a55",
+			"label": "Naniwa shopping street at dusk"
+		}
+	},
+	"steps": [
+		{
+			"bg": "home",
+			"look": "color",
+			"narrate": "Naniwa. A small house, a smaller kitchen. Tamamo Cross is stretching on the floor with her leg over her head.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "mom",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "Hup... hup... Look, Mom! Uchi can touch her toes with her nose!",
+			"src": "guess"
+		},
+		{
+			"say": "mom",
+			"text": "Careful with that knee, Tamamo.",
+			"src": "guess"
+		},
+		{
+			"say": "tamamo",
+			"text": "It's Mom's knee that needs care! Uchi's got knees like springs, thanks to you!",
+			"src": "guess"
+		},
+		{
+			"narrate": "Her mother used to have a bad knee. She massaged Tamamo's legs every day anyway.",
+			"src": "manga"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "Because ya massaged me every day, Mom.",
+			"src": "manga"
+		},
+		{
+			"show": [
+				{
+					"id": "mom",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"say": "mom",
+			"text": "And look how you've grown. A school uniform, even. ...I only worry about the cost.",
+			"src": "manga"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "Don't worry about it! Kono Tamamo Cross-sama is gonna race her butt off and pay it all back!",
+			"src": "guess (paraphrases her wiki intro line)"
+		},
+		{
+			"narrate": "Before heading out she checks her phone. The wallpaper is her little brother and sister squeezed under the kotatsu, cheeks stuffed with mandarins.",
+			"src": "wiki"
+		},
+		{
+			"bg": "dusk",
+			"hide": [
+				"mom"
+			],
+			"narrate": "Later, outside the shop, Tamamo watches a small boy and girl kick a can down the street. Her siblings.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "Hey, no cheatin' at can-kick! ...Okay, one more round, then takoyaki!",
+			"src": "guess"
+		},
+		{
+			"narrate": "She stops. On the shop's TV, a Kasamatsu runner just won the Gold Junior.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "Hm. Not bad, country girl.",
+			"src": "guess"
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"narrate": "Some of the things she doesn't say out loud: a runner like that is going to need to be stopped.",
+			"src": "guess"
+		}
+	]
+}

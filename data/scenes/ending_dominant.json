@@ -1,0 +1,70 @@
+{
+	"id": "ending_dominant",
+	"title": "Ending: Dominant winner (secret)",
+	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
+	"next": "end:summary",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "The podium. Confetti, and a roar from the crowd that never seems to stop.",
+			"cg": "ending_dominant",
+			"fx": [
+				"slide",
+				"flash",
+				"speed_lines"
+			]
+		},
+		{
+			"say": "tamamo",
+			"text": "Ya know what? Yer the real rival. First one Uchi ever had.",
+			"cg": ""
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you. I'm lucky I met you."
+		},
+		{
+			"say": "tamamo",
+			"text": "Wanna get somethin' to eat? ...Takoyaki. Obviously. And ya pay."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you for the meal."
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"narrate": "Tamamo grins, and for a second the lightning crackles around her. A rematch, then."
+		},
+		{
+			"narrate": "THE END. Dominant ending unlocked."
+		}
+	]
+}

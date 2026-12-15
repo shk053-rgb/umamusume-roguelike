@@ -1,0 +1,369 @@
+{
+  "title": "Gold Junior",
+  "tuning": {
+    "length": 800,
+    "lanes": 8,
+    "base": 15.4,
+    "mom_max": 1.3,
+    "start_mom": 0.3,
+    "beat": 0.5,
+    "perfect": 0.075,
+    "good": 0.22,
+    "gain_perfect": 0.13,
+    "gain_good": 0.06,
+    "miss_loss": 0.04,
+    "mom_decay": 0.09,
+    "drain": 0.55,
+    "mom_drain": 0.6,
+    "draft": {
+      "min": 1.2,
+      "max": 7,
+      "save": 0.55,
+      "speed": 0.25
+    },
+    "block": 1.3,
+    "lane_time": 0.3,
+    "wide_cost": 0.07,
+    "overtake_window": 1.5,
+    "overtake_gain": 0.25,
+    "burst_add": 4.5,
+    "debt_rate": 4.5,
+    "pay_rate": 18,
+    "max_hold": 7,
+    "sweet_kick": {"add": 2.0, "secs": 2.5},
+    "tired_v": 12.5,
+    "low_at": 18,
+    "rattled_power": 0.5,
+    "shake_secs": 2,
+    "shake_slow": 1.0,
+    "head_on": {
+      "gap": 3,
+      "lanes": 1.2,
+      "secs": 1.0,
+      "boost": 1.0,
+      "boost_secs": 3,
+      "resolve": 0.4,
+      "max_stacks": 2,
+      "cooldown": 4
+    },
+    "phases": [
+      280,
+      384
+    ],
+    "mood": 0,
+    "react": 0.25,
+    "tamamo": {
+      "early": 17.28,
+      "fire_at": 580,
+      "jitter": 25,
+      "cue_secs": 2.4,
+      "reach": 45,
+      "after": 20.8,
+      "fade": 0.12,
+      "floor": 16.3,
+      "luck": 0.3,
+      "mood_shift": 25,
+      "react_margin": 20,
+      "react_cue": 1.4,
+      "react_reach": 12,
+      "react_delay": [
+        0.6,
+        1.0
+      ],
+      "early_cost": 0.012,
+      "noise": 0.2,
+      "style": "front_fade"
+    },
+    "zone": {
+      "combo": 8,
+      "secs": 4.0,
+      "speed": 1.2
+    },
+    "mom_floor": 0.4,
+    "auto_miss_loss": 0.02,
+    "gauge": {
+      "perfect": 5,
+      "good": 3,
+      "miss": 1,
+      "start": 40,
+      "min_power": 0.7
+    },
+    "mom_curve": 0.5
+  },
+  "runners": [
+    {
+      "id": "oguri",
+      "name": "Oguri Cap",
+      "short": "Oguri",
+      "hair": "#c3c8cf",
+      "fit": "#2d4e9c",
+      "trim": "#ffffff",
+      "num": 6,
+      "lane": 3,
+      "player": true
+    },
+    {
+      "id": "march",
+      "name": "Fujimasa March",
+      "short": "March",
+      "hair": "#3b3448",
+      "fit": "#8a2a3a",
+      "trim": "#f2efe6",
+      "num": 3,
+      "lane": 4,
+      "rival": true
+    },
+    {
+      "id": "f0",
+      "name": "Kasamatsu Dawn",
+      "short": "Kasamatsu Dawn",
+      "hair": "#5a3a22",
+      "fit": "#e0a43a",
+      "trim": "#f2efe6",
+      "num": 1,
+      "lane": 0,
+      "v0": 15.5,
+      "v1": 15.2,
+      "at": 0.55
+    },
+    {
+      "id": "f1",
+      "name": "Rice Field",
+      "short": "Rice Field",
+      "hair": "#d8b25a",
+      "fit": "#7fae5a",
+      "trim": "#f2efe6",
+      "num": 2,
+      "lane": 1,
+      "v0": 15.4,
+      "v1": 15.4,
+      "at": 0.5
+    },
+    {
+      "id": "f2",
+      "name": "Harbor Light",
+      "short": "Harbor Light",
+      "hair": "#2a2226",
+      "fit": "#5a8ad9",
+      "trim": "#f2efe6",
+      "num": 4,
+      "lane": 2,
+      "v0": 15.3,
+      "v1": 15.5,
+      "at": 0.6
+    },
+    {
+      "id": "f3",
+      "name": "Blue Lantern",
+      "short": "Blue Lantern",
+      "hair": "#3b2f4f",
+      "fit": "#c27bd6",
+      "trim": "#f2efe6",
+      "num": 5,
+      "lane": 5,
+      "v0": 15.2,
+      "v1": 15.6,
+      "at": 0.7
+    }
+  ],
+  "choices": {
+    "pack": {
+      "stamina": 6
+    },
+    "move": {
+      "distance": 8,
+      "stamina": -2
+    },
+    "watch": {
+      "cue_bonus": 1.2
+    },
+    "rhythm": {
+      "power_bonus": 0.08
+    }
+  },
+  "intro": [
+    [
+      "",
+      "Kasamatsu. The Gold Junior. Win, and Oguri leaves for the national stage."
+    ],
+    [
+      "Kitahara",
+      "Easy, easy. Settle in behind March. Don't, uh, waste it early."
+    ],
+    [
+      "Fujimasa March",
+      "Don't hold back on me, Oguri. I'll crush you either way."
+    ],
+    [
+      "Oguri Cap",
+      "I won't."
+    ]
+  ],
+  "beats": [
+    {
+      "name": "MIDDLE",
+      "lines": [
+        [
+          "",
+          "March is out front, running hard. The pack settles."
+        ],
+        [
+          "Belno Light",
+          "(from the rail) She's burning her stamina. Wait for her to slow!"
+        ]
+      ],
+      "question": [
+        "Oguri Cap",
+        "(Where do I run the middle?)"
+      ],
+      "options": [
+        [
+          "pack",
+          "Tuck into the pack",
+          "Get some stamina back"
+        ],
+        [
+          "move",
+          "Move up toward the front",
+          "Momentum to full right now"
+        ]
+      ]
+    },
+    {
+      "name": "FINAL STRETCH",
+      "lines": [
+        [
+          "",
+          "The final stretch. March's pace is dropping."
+        ],
+        [
+          "Kitahara",
+          "Now's a good time. Go if you want!"
+        ]
+      ],
+      "question": [
+        "Oguri Cap",
+        "(What do I focus on?)"
+      ],
+      "options": [
+        [
+          "watch",
+          "Watch March",
+          "Hear her tell a little sooner"
+        ],
+        [
+          "rhythm",
+          "Find my own rhythm",
+          "A stronger spurt"
+        ]
+      ]
+    }
+  ],
+  "race_lines": {
+    "burst": [
+      "Oguri Cap",
+      "Now!"
+    ],
+    "cue1": [
+      "Fujimasa March",
+      "hff... hff..."
+    ],
+    "cue2": [
+      "Fujimasa March",
+      "(I will not lose to a country girl.)"
+    ],
+    "notice": [
+      "Fujimasa March",
+      "(She's pulling away? ...Disgusting.)"
+    ],
+    "tired": [
+      "Oguri Cap",
+      "(My legs... they won't answer.)"
+    ],
+    "safe": [
+      "Fujimasa March",
+      "Tch. Don't you dare."
+    ],
+    "passed": [
+      "Oguri Cap",
+      "(Keep going!)"
+    ]
+  },
+  "after": {
+    "never": {
+      "label": "no burst",
+      "o": "(I kept waiting for the right moment... and it never came. I didn't even try.)",
+      "t": "You didn't even try? How insulting."
+    },
+    "gassed": {
+      "label": "gassed",
+      "o": "(I went way too hard. By the last stretch I was so gassed I couldn't even kick.)",
+      "t": "You went too hard, too soon. Pathetic.",
+      "win_o": "(I emptied everything... and somehow it was enough. I can barely stand.)"
+    },
+    "early": {
+      "label": "too early",
+      "o": "(I opened the gap too early. When it mattered, there was nothing left in my legs.)",
+      "t": "Too early. You ran out of legs. Amateur.",
+      "win_o": "(I went early and just barely held on. My legs are still shaking.)"
+    },
+    "late": {
+      "label": "too late",
+      "o": "(She was already gone when I moved. I waited too long.)",
+      "t": "Too slow. I was already gone."
+    },
+    "short": {
+      "label": "let go too soon",
+      "o": "(I let go too soon. One more breath and I'd have been out of her reach.)",
+      "t": "Close. But close doesn't count."
+    },
+    "rattled": {
+      "label": "caught in reach",
+      "o": "(I moved, but not far enough. She was right on my shoulder when the lightning hit.)",
+      "t": "Not far enough. Try harder."
+    },
+    "good": {
+      "label": "well timed",
+      "o": "(I timed it right. She was just... faster at the very end. Next time.)",
+      "t": "...Good race. Not that I'll say it twice.",
+      "win_o": "(I felt her coming. But this time, I was already gone.)"
+    }
+  },
+  "win_tamamo": "...I'm so weak, ain't I... I'm not done. I'll keep running.",
+  "course": {
+    "real_distance_m": 1600,
+    "surface": "dirt",
+    "track": "Kasamatsu (local circuit)",
+    "sim_scale": 0.5,
+    "verified": false,
+    "note": "Gold Junior distance and surface are not confirmed from the source; 1600 m dirt is a placeholder guess for a local-circuit junior race."
+  },
+  "rival_style": {
+    "kind": "fast_start_then_fade",
+    "note": "Done: tuning.tamamo.style = front_fade. March runs at 'early' speed, then from fire_at loses 'fade' m/s each second down to 'floor'. No White Lightning."
+  },
+  "announcer": {
+    "start": "And they're off!",
+    "burst": "Oguri Cap kicks! She is going for it!",
+    "cue": "{rival} is stirring at the back...",
+    "notice": "{rival} has seen it! She is moving early!",
+    "fire": "HERE COMES TAMAMO CROSS! WHITE LIGHTNING!",
+    "up": "Oguri Cap moves up to {place} {where}!",
+    "down": "Oguri Cap is slipping back to {place}.",
+    "f400": "400 to go! {leader} leads!",
+    "f200_ahead": "200 to go! Oguri Cap holds on, but Tamamo's closing!",
+    "f200_behind": "200 to go! {rival} in front!",
+    "status": "{leader} leads. Oguri Cap {place}, {rival} waiting in {tam_place}.",
+    "win": "OGURI CAP! OGURI CAP BEATS TAMAMO CROSS!",
+    "lose": "{rival} wins it! Oguri Cap {place}.",
+    "kick": "Here comes {rival}! She's kicking from the pack!",
+    "fade": "{rival} is tiring out front!"
+  },
+  "tips": {
+    "few_taps": "You barely used STRIDE. Tapping on the beat is where your speed comes from.",
+    "misses": "Lots of missed strides. Try tapping with the click instead of mashing.",
+    "rattled": "She caught you inside her reach. Build a bigger lead before she strikes.",
+    "tired": "You ran out of stamina. Draft behind runners in the middle of the race to save some.",
+    "close": "So close. A few more perfect strides or a little more drafting and she's yours."
+  }
+}

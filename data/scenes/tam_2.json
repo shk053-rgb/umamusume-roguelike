@@ -1,0 +1,140 @@
+{
+	"id": "tam_2",
+	"title": "Tamamo: The old man's gym",
+	"unlock": "runs_completed >= 1",
+	"after": "r2_win / r2_lose",
+	"next": "scene:r3_pre",
+	"source_note": "Tamamo-side interlude, unlocked after a finished run. Each line has a 'src' tag: manga, recap, wiki or guess. The old man trainer, his illness and her caring for him are implied by anime recaps (medium confidence).",
+	"backgrounds": {
+		"gym": {
+			"top": "#c8b08c",
+			"bottom": "#6a5a48",
+			"label": "Old training hall"
+		},
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		}
+	},
+	"steps": [
+		{
+			"bg": "gym",
+			"look": "color",
+			"narrate": "A creaky hall above a noodle shop. Tamamo's trainer is Masami Komiyama, an old man who used to be her landlord.",
+			"src": "recap"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "oldman",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "tamamo",
+			"text": "Old man! Uchi did a hundred reps! Now where's my takoyaki?",
+			"src": "guess"
+		},
+		{
+			"say": "oldman",
+			"text": "(coughing) You ran like a drunk cat.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "Eh?! That's a lie! ...Ya sound bad. Ya been eatin' right?",
+			"src": "guess"
+		},
+		{
+			"narrate": "He waves her off. She doesn't believe him, and she isn't going to push it. Not yet.",
+			"src": "recap"
+		},
+		{
+			"bg": "trk",
+			"hide": [
+				"oldman"
+			],
+			"narrate": "Tracen's track. Tamamo is stretching alone when Oguri Cap jogs by.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "oguri",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "tamamo",
+			"text": "(Huh. That's the Okan girl. Runs low, like a monster.)",
+			"src": "recap"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "oguri",
+			"text": "Hello! I'm Oguri Cap. Do you know where the cafeteria is?",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "...Ya serious? That's the first thing ya say to me?",
+			"src": "guess"
+		},
+		{
+			"narrate": "Tamamo points the way, shakes her head, and watches her go.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "She's gonna be a problem.",
+			"src": "guess"
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"hide": [
+				"oguri"
+			],
+			"narrate": "Tamamo never loses a head-on fight. She isn't sure why it makes her nervous that this one doesn't seem to know that.",
+			"src": "manga"
+		}
+	]
+}

@@ -1,0 +1,240 @@
+{
+	"id": "r3_pre",
+	"title": "Race 3 prep: Fall Tenno Sho",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Uses the existing Tamamo race prototype data (race:first_race_tamamo). Manga line used: none; the breathing cue is our own invention (the concept doc flags it as such).",
+	"next": "race:first_race_tamamo",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "The paddock at Tokyo racecourse. Fall Tenno Sho day. The crowd's noise comes in waves."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "musaka",
+			"text": "Don't stare, kid. Warm up."
+		},
+		{
+			"say": "oguri",
+			"text": "I'm not staring. ...I'm studying."
+		},
+		{
+			"narrate": "Across the paddock, Tamamo is stretching with one leg over her shoulder. She is smaller than Oguri expected."
+		},
+		{
+			"say": "oguri",
+			"text": "(Her knees move like springs.)"
+		},
+		{
+			"say": "musaka",
+			"text": "Tamamo never loses a head-on fight. Remember that."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you. I'll remember."
+		},
+		{
+			"narrate": "Tamamo catches her looking. She grins, hands behind her head, and starts to walk over."
+		},
+		{
+			"if": "runs_completed >= 1 and not beat_tamamo_before",
+			"then": [
+				{
+					"show": [
+						{
+							"id": "tamamo",
+							"at": "right",
+							"expr": "neutral"
+						}
+					],
+					"say": "tamamo",
+					"text": "...Huh. Have we done this before?"
+				},
+				{
+					"say": "oguri",
+					"text": "...I was just about to ask you that."
+				}
+			]
+		},
+		{
+			"if": "beat_tamamo_before",
+			"then": [
+				{
+					"show": [
+						{
+							"id": "tamamo",
+							"at": "right",
+							"expr": "serious"
+						}
+					],
+					"say": "tamamo",
+					"text": "Ya look at me like ya already know how this goes. Annoyin'."
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "Oh, so yer the Kasamatsu girl. Uchi's been watchin' ya, ya know. Kono Tamamo Cross-sama doesn't waste time on nobodies."
+		},
+		{
+			"say": "tamamo",
+			"text": "Don't go embarrassin' yerself out there, Anta. Uchi won't go easy."
+		},
+		{
+			"choice": "(What do I say to her?)",
+			"options": [
+				{
+					"text": "\"Thank you. I'll do my best.\"",
+					"effects": {
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "tamamo",
+							"text": "...Ha! Ya talk like a greetin' card! Well, do yer best, then."
+						}
+					]
+				},
+				{
+					"text": "\"I'm not here to be easy to beat.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "There it is! Now we're talkin'."
+						}
+					]
+				},
+				{
+					"text": "\"Do you know where I can get something to eat?\"",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "tamamo",
+							"text": "Wha...? Uchi's tryin' ta be scary here, Anta! ...There's a takoyaki stand by gate two. Don't tell anyone Uchi told ya."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"tamamo"
+			],
+			"narrate": "The prep window closes. Last choice before the gate."
+		},
+		{
+			"choice": "(Final preparation)",
+			"options": [
+				{
+					"text": "Warm up hard.",
+					"effects": {
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"narrate": "Short fast runs along the rail until her legs buzz."
+						}
+					]
+				},
+				{
+					"text": "Stretch and breathe.",
+					"effects": {
+						"prep_stamina": 1,
+						"mood": 1
+					},
+					"then": [
+						{
+							"narrate": "Slow breaths. In. Out. Across the field, someone else is doing the same."
+						}
+					]
+				},
+				{
+					"text": "Eat a big breakfast.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"say": "oguri",
+							"text": "Thank you for the meal. I can already feel it in my legs."
+						},
+						{
+							"narrate": "Four rice balls later, she feels ready."
+						}
+					]
+				}
+			]
+		},
+		{
+			"bg": "tok",
+			"narrate": "Hint: before the start, Tamamo breathes in and out, slow and even, far too relaxed for a race."
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "Watch the breathing."
+		}
+	]
+}

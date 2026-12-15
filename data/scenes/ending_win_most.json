@@ -1,0 +1,71 @@
+{
+	"id": "ending_win_most",
+	"title": "Ending: Win most",
+	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
+	"next": "end:summary",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "A cold evening at Tokyo racecourse. The crowds are heading home.",
+			"cg": "ending_win_most",
+			"fx": [
+				"slide"
+			]
+		},
+		{
+			"if": "runs_completed >= 3",
+			"then": [
+				{
+					"say": "tamamo",
+					"text": "...Yer gonna keep comin' back, huh? Somehow I knew."
+				}
+			],
+			"cg": ""
+		},
+		{
+			"say": "tamamo",
+			"text": "This is it. Uchi's last day. Don't get all mushy on me."
+		},
+		{
+			"say": "oguri",
+			"text": "I'll watch for you. Wherever you go."
+		},
+		{
+			"say": "tamamo",
+			"text": "Ya better. And keep runnin', ya hear?"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"narrate": "They shake hands. Tamamo turns and walks away, and does not look back. It doesn't hurt like losing. It hurts like a good thing ending."
+		},
+		{
+			"narrate": "THE END. Win most."
+		}
+	]
+}

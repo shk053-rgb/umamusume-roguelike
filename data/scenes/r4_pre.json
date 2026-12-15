@@ -1,0 +1,265 @@
+{
+	"id": "r4_pre",
+	"title": "Race 4 prep: Japan Cup",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Race id japan_cup is not built yet. Manga context only (no quotes).",
+	"next": "race:japan_cup",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		},
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"if": "last_ending == win_few",
+			"then": [
+				{
+					"narrate": "A calm settles over her. Underdogs only know one way: keep going."
+				}
+			]
+		},
+		{
+			"bg": "trk",
+			"look": "color",
+			"narrate": "Tracen, a week before the Japan Cup. Foreign runners are in town. Belno is wearing a ridiculous disguise."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "belno",
+			"text": "(whispering) I got a good look at the visitors. One of them runs Tamamo-style, but meaner. Wide stride, and she's always watching the outside rail."
+		},
+		{
+			"say": "oguri",
+			"text": "Belno... are you wearing a fake mustache?"
+		},
+		{
+			"say": "belno",
+			"text": "...Maybe. It's for the mission. Please don't look at it."
+		},
+		{
+			"choice": "(Prep choice)",
+			"options": [
+				{
+					"text": "Endurance work.",
+					"effects": {
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "Miles of it."
+						}
+					]
+				},
+				{
+					"text": "Sprint practice.",
+					"effects": {
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"narrate": "Faster, shorter, harder."
+						}
+					]
+				},
+				{
+					"text": "Rest and eat.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1,
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"say": "oguri",
+							"text": "Thank you for the meal. I feel braver."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "An event this week."
+		},
+		{
+			"choice": "(What happens?)",
+			"options": [
+				{
+					"text": "A care package arrives from Kasamatsu.",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"narrate": "Rice balls from the cafeteria, a note from Norn Ace that says 'dont lose, ok?? i have a reputation to keep!!', and March's old training log."
+						}
+					]
+				},
+				{
+					"text": "Musaka offers training advice.",
+					"effects": {
+						"prep_stamina": 1,
+						"trust_musaka": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "musaka",
+									"at": "right",
+									"expr": "serious"
+								}
+							],
+							"say": "musaka",
+							"text": "The foreigners will push, kid. Stay patient. And eat something."
+						},
+						{
+							"hide": [
+								"musaka"
+							]
+						}
+					]
+				},
+				{
+					"text": "A sleepless night.",
+					"effects": {
+						"mood": -1
+					},
+					"then": [
+						{
+							"narrate": "She can still hear that whisper behind her from the Tenno Sho: 'my feet feel so light.'"
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "The night before, the two of them end up in the same waiting room. Neither of them says anything for a long time."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			]
+		},
+		{
+			"say": "tamamo",
+			"text": "...Ya nervous?"
+		},
+		{
+			"say": "oguri",
+			"text": "A little."
+		},
+		{
+			"say": "tamamo",
+			"text": "Good. Uchi's nervous too. Don't tell anyone."
+		},
+		{
+			"say": "oguri",
+			"text": "I won't. ...I'll win this time.",
+			"fx": [
+				{
+					"name": "zoom",
+					"who": "oguri",
+					"amount": 1.25
+				}
+			]
+		},
+		{
+			"say": "tamamo",
+			"text": "Not if Uchi wins first. Promise me ya won't lose to anyone else, though."
+		},
+		{
+			"say": "oguri",
+			"text": "I promise. And you?"
+		},
+		{
+			"say": "tamamo",
+			"text": "Hmph. Uchi promised first."
+		},
+		{
+			"bg": "tok",
+			"hide": [
+				"belno"
+			],
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "The pre-race meeting. Tamamo is already there. The promise from the waiting room hangs between them: neither will lose to the other."
+		},
+		{
+			"choice": "(What do I say to Tamamo?)",
+			"options": [
+				{
+					"text": "\"This time I'll win.\"",
+					"effects": {
+						"resolve": 1,
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "Big words, Anta. Back 'em up."
+						}
+					]
+				},
+				{
+					"text": "\"I've been thinking about our last race.\"",
+					"effects": {
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Yeah? Same here. Couldn't sleep either, huh?"
+						}
+					]
+				},
+				{
+					"text": "Quietly bow.",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "Tamamo blinks, then awkwardly bows back. Then she looks around to check nobody saw."
+						}
+					]
+				}
+			]
+		}
+	]
+}

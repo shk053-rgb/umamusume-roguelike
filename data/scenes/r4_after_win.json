@@ -1,0 +1,151 @@
+{
+	"id": "r4_after_win",
+	"title": "Race 4 after (win): Japan Cup",
+	"next": "scene:r5_pre",
+	"source_note": "Plot beats from the concept doc; the win is a rare game-only outcome (the source has Oguri losing the Japan Cup). Manga lines: 'I thought you were done for!', 'Not over yet...!!'.",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "Two hundred to go. Obey Your Master surges, Tamamo flashes on the outside, and Oguri comes from far out wide, refusing to give up."
+		},
+		{
+			"cg": "oguri_zone_flicker",
+			"narrate": "The noise drops away. For one breath the track is a tunnel, and Oguri is already inside it.",
+			"fx": [
+				"flash",
+				{
+					"name": "speed_lines",
+					"dur": 2.0
+				}
+			]
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "oguri",
+			"text": "Not over yet...!!",
+			"bg": "tok"
+		},
+		{
+			"say": "announcer",
+			"text": "It's Oguri Cap!!! Oguri Cap wins the Japan Cup!"
+		},
+		{
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "surprised"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "I thought ya were done for!"
+		},
+		{
+			"say": "tamamo",
+			"text": "...Ya know what? Uchi's so mad, and so proud."
+		},
+		{
+			"narrate": "For one moment the whole of Tokyo is on its feet."
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"I'm going to win the Arima, too.\"",
+					"effects": {
+						"resolve": 2,
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Hah! Ya better. Uchi won't hold back."
+						}
+					]
+				},
+				{
+					"text": "\"That was so much fun!\"",
+					"effects": {
+						"mood": 2,
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "...Fun? Ya freak. ...Yeah. It was."
+						}
+					]
+				},
+				{
+					"text": "\"Can we get takoyaki?\"",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "tamamo",
+							"text": "Ya... that's my line!"
+						}
+					]
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "musaka",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "musaka",
+			"text": "Pah. Not bad, kid. Don't let it go to yer head."
+		},
+		{
+			"hide": [
+				"musaka",
+				"tamamo"
+			],
+			"narrate": "She wins the Japan Cup. The slump never comes. But the Arima Kinen is next, and Tamamo has not yet shown her last card."
+		}
+	]
+}

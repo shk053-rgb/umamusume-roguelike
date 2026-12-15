@@ -1,0 +1,184 @@
+{
+	"id": "r1_lose",
+	"title": "Race 1 after (lose): Gold Junior",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Includes the game-only Tamamo scouting scene (not confirmed in the source; the concept doc suggests swapping it to Oguri watching Tamamo before Race 3).",
+	"next": "scene:r2_pre",
+	"backgrounds": {
+		"kas": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu track, late afternoon"
+		}
+	},
+	"steps": [
+		{
+			"bg": "kas",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"say": "oguri",
+			"text": "...I couldn't win. I'm sorry, everyone."
+		},
+		{
+			"say": "kitahara",
+			"text": "That was the wager. We aim for the Tokai Derby instead, like I said. You stay with us. ...I'm sorry. I mean, I'm also glad. Sorry."
+		},
+		{
+			"show": [
+				{
+					"id": "march",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "march",
+			"text": "That's all? Everyone said you were special. Come back when you're ready to run."
+		},
+		{
+			"choice": "(How do I take the loss?)",
+			"options": [
+				{
+					"text": "\"Next time, I'll run it differently.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"say": "kitahara",
+							"text": "That's the spirit. Okay. Okay!"
+						}
+					]
+				},
+				{
+					"text": "\"It hurts. I'd rather not talk about it yet.\"",
+					"effects": {
+						"mood": -1,
+						"trust_kitahara": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "sad"
+								}
+							],
+							"say": "kitahara",
+							"text": "Then I won't make you. I'll just... be here. Quietly. I'm good at quiet."
+						}
+					]
+				},
+				{
+					"text": "\"At least I get to keep racing at home.\"",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "A small comfort. She means it, mostly. Her stomach growls, loudly, and even Kitahara laughs."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"kitahara",
+				"march"
+			],
+			"narrate": "Oguri stays on the local circuit and trains toward the Tokai Derby. It is the harder road: the national stage will have to wait, and she'll arrive later and with less behind her. But the season isn't over."
+		},
+		{
+			"narrate": "(Harder path: Race 2 begins with a lower starting Mood.)",
+			"bg": "kas"
+		},
+		{
+			"bg": "kas",
+			"look": "color",
+			"hide": [
+				"kitahara",
+				"march",
+				"belno"
+			],
+			"narrate": "Up on the grandstand rail, a small figure is half hidden in the crowd, watching Oguri."
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "So that's the Kasamatsu girl everyone's yappin' about."
+		},
+		{
+			"say": "tamamo",
+			"text": "Hmph. Not bad. For a country racer."
+		},
+		{
+			"narrate": "She notices Oguri looking back. She grins, and she is gone."
+		},
+		{
+			"choice": "(Who was that?)",
+			"options": [
+				{
+					"text": "Wave at her.",
+					"effects": {
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"narrate": "The small figure freezes, startled. Then she hurries away with her ears flat."
+						}
+					]
+				},
+				{
+					"text": "Frown and watch her go.",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"narrate": "Oguri's eyes narrow. Whoever that is, she has just become someone to beat."
+						}
+					]
+				},
+				{
+					"text": "Ask Belno, \"Who was that?\"",
+					"effects": {},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "belno",
+									"at": "left",
+									"expr": "neutral"
+								}
+							],
+							"say": "belno",
+							"text": "Tamamo Cross. She's the one everyone says to beat."
+						}
+					]
+				}
+			]
+		}
+	]
+}

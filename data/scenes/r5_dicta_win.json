@@ -1,0 +1,75 @@
+{
+  "id": "r5_dicta_win",
+  "title": "Night race: Dicta stops it",
+  "source_note": "After the optional dicta_night mini-race when Oguri pulled ahead (the source beat: Dicta stops the race just as Oguri pulls ahead).",
+  "next": "scene:r5_prep",
+  "backgrounds": {
+    "night": {
+      "top": "#1c2340",
+      "bottom": "#3a4666",
+      "label": "Night track"
+    }
+  },
+  "steps": [
+    {
+      "bg": "night",
+      "look": "color",
+      "show": [
+        {
+          "id": "oguri",
+          "at": "left",
+          "expr": "neutral"
+        },
+        {
+          "id": "dicta",
+          "at": "right",
+          "expr": "serious"
+        }
+      ],
+      "narrate": "Oguri pulls ahead, lower to the ground than before. Dicta pulls up a second later."
+    },
+    {
+      "say": "dicta",
+      "text": "That's enough. I saw what I needed. Don't tell anyone I got scared."
+    },
+    {
+      "choice": "(What do I say?)",
+      "options": [
+        {
+          "text": "\"Thank you for the race.\"",
+          "effects": {
+            "resolve": 1
+          },
+          "then": [
+            {
+              "say": "dicta",
+              "text": "...Tch. Say that again when I've actually beaten you."
+            }
+          ]
+        },
+        {
+          "text": "\"Why did you stop?\"",
+          "effects": {
+            "mood": 1
+          },
+          "then": [
+            {
+              "say": "dicta",
+              "text": "Because I'd rather beat you at your best. And that wasn't it. Not yet."
+            },
+            {
+              "say": "dicta",
+              "text": "You looked happy out there. Do that again tomorrow."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "narrate": "Dicta walks off into the dark, rubbing her wrist. Oguri stays a while on the empty track.",
+      "hide": [
+        "dicta"
+      ]
+    }
+  ]
+}

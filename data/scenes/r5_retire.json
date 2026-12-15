@@ -1,0 +1,119 @@
+{
+	"id": "r5_retire",
+	"title": "Race 5: Tamamo's last race",
+	"source_note": "Beat from the wiki and recaps: Tamamo tells Oguri the Arima Kinen is her last race and gives her the same ultimatum Oguri once gave March (manga: she says 'beat me'). Plays every run. The missed call from Komiyama is a quiet nod to her trainer's illness (wiki: the sick old man); the exact wording and her reasons are ours (guess). Her reason for retiring is never stated in the source.",
+	"next": "scene:r5_dicta",
+	"backgrounds": {
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Tracen, evening. Tamamo Cross is waiting outside the dorm, sitting on the railing with her feet swinging.",
+			"bg": "dorm",
+			"look": "color"
+		},
+		{
+			"if": "ending_seen dominant",
+			"then": [
+				{
+					"narrate": "A strange feeling, like the evening is a little bit too familiar."
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "tamamo",
+			"text": "Hey, Anta."
+		},
+		{
+			"if": "race4_place >= 3",
+			"then": [
+				{
+					"say": "tamamo",
+					"text": "Heard ya skipped dinner. Don't do that again. Uchi can't race a ghost."
+				}
+			]
+		},
+		{
+			"narrate": "Her phone buzzes in her pocket. She looks at the screen: a missed call, and the name on it is Komiyama. She turns it face-down on the rail."
+		},
+		{
+			"say": "tamamo",
+			"text": "...The old man. He keeps calling to ask if Uchi's eaten."
+		},
+		{
+			"say": "tamamo",
+			"text": "The Arima Kinen is my last race. Uchi decided."
+		},
+		{
+			"narrate": "Hers is not the voice of someone joking."
+		},
+		{
+			"say": "tamamo",
+			"text": "So beat me, okay? Uchi won't get another shot, so ya better not waste it."
+		},
+		{
+			"choice": "(How do I react?)",
+			"options": [
+				{
+					"text": "\"Don't go. Please.\"",
+					"effects": {
+						"trust_tamamo": 2,
+						"mood": -1
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "...Can't promise that, Anta. Don't make that face!"
+						}
+					]
+				},
+				{
+					"text": "\"Then I'll beat you. For real.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "There it is! That's the face Uchi wanted."
+						}
+					]
+				},
+				{
+					"text": "\"...Why?\"",
+					"effects": {
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Doesn't matter. Just run, Anta."
+						},
+						{
+							"narrate": "Whatever the reason is, she isn't saying."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "Tamamo hops off the railing, stretches one leg over her shoulder out of habit, and walks away without looking back."
+		}
+	]
+}

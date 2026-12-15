@@ -1,0 +1,97 @@
+{
+	"id": "tam_4",
+	"title": "Tamamo: The last race",
+	"unlock": "runs_completed >= 1",
+	"after": "r4_after",
+	"next": "scene:r5_pre",
+	"source_note": "Tamamo-side interlude, unlocked after a finished run. Each line has a 'src' tag: manga, recap, wiki or guess. Her reason for retiring is never stated in the source; the old man's illness is the recaps' implied reason (medium confidence).",
+	"backgrounds": {
+		"hosp": {
+			"top": "#e8eef2",
+			"bottom": "#b8c4cc",
+			"label": "Hospital room"
+		},
+		"gym": {
+			"top": "#c8b08c",
+			"bottom": "#6a5a48",
+			"label": "Old training hall"
+		}
+	},
+	"steps": [
+		{
+			"bg": "hosp",
+			"look": "color",
+			"narrate": "A hospital room. The old man is propped up in bed, pretending to be fine.",
+			"src": "recap"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "oldman",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"say": "tamamo",
+			"text": "Ya said it was a cold!",
+			"src": "guess"
+		},
+		{
+			"say": "oldman",
+			"text": "It was. A bad one.",
+			"src": "guess"
+		},
+		{
+			"say": "tamamo",
+			"text": "Liar.",
+			"src": "guess"
+		},
+		{
+			"narrate": "She never says what she's decided. But she checks the Arima Kinen date twice.",
+			"src": "recap"
+		},
+		{
+			"bg": "gym",
+			"hide": [
+				"oldman"
+			],
+			"narrate": "At the track, an hour later, Tamamo watches the Japan Cup replay. Oguri comes out of the far outside, refusing to quit.",
+			"src": "manga"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "neutral"
+				}
+			],
+			"say": "tamamo",
+			"text": "I thought ya were done for. I really did.",
+			"src": "manga"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "...Glad ya weren't.",
+			"src": "guess"
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"narrate": "The waiting-room promise: neither of them will lose to the other. Tamamo knows exactly what she's going to ask of Oguri next. She hates that she's nervous about it.",
+			"src": "recap"
+		}
+	]
+}

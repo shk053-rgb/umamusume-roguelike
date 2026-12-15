@@ -1,0 +1,353 @@
+{
+	"id": "r2_pre",
+	"title": "Race 2 prep: Mainichi Okan",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Race id mainichi_okan is not built yet. 'Teacher' and Musaka wording is placeholder.",
+	"next": "race:mainichi_okan",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		}
+	},
+	"steps": [
+		{
+			"bg": "trk",
+			"look": "color",
+			"narrate": "Tracen Academy. A new school, a new field, and nobody here has heard of Kasamatsu."
+		},
+		{
+			"if": "last_ending == cooked or last_ending == lose_most",
+			"then": [
+				{
+					"narrate": "Oguri straightens her shoulders. Whatever happened before, this time she wants to do it right."
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "belno",
+			"text": "This is it! Tracen! Look at the track! Look at the cafeteria!"
+		},
+		{
+			"say": "oguri",
+			"text": "...It's very big."
+		},
+		{
+			"say": "belno",
+			"text": "You say that about everything."
+		},
+		{
+			"say": "oguri",
+			"text": "Everything here is bigger than home."
+		},
+		{
+			"narrate": "Rows of tall uniforms pass them in the courtyard. Nobody turns to look at the girl from Kasamatsu."
+		},
+		{
+			"say": "belno",
+			"text": "Don't worry. They will. I'm going to make sure of it!"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "An old man in a straw hat and round sunglasses leans on a cane at the gate. His aloha shirt is very loud."
+		},
+		{
+			"say": "musaka",
+			"text": "So ya're the Kasamatsu girl. Name's Musaka. Kitahara's my nephew."
+		},
+		{
+			"say": "oguri",
+			"text": "Nice to meet you. Thank you for having me."
+		},
+		{
+			"say": "musaka",
+			"text": "Boy can't follow ya to the Central yet. License. I'll look after ya till he gets there himself."
+		},
+		{
+			"say": "oguri",
+			"text": "...Thank you for everything, trainer!!"
+		},
+		{
+			"show": [
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "musaka",
+			"text": "Pah! Stop cryin', ya haven't done anything yet."
+		},
+		{
+			"hide": [
+				"belno"
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "teacher",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "teacher",
+			"text": "The registration deadline has passed. Oguri Cap, you can't enter this year's Derby."
+		},
+		{
+			"say": "oguri",
+			"text": "...I see. Thank you for telling me."
+		},
+		{
+			"narrate": "She keeps her voice even. Her hands don't."
+		},
+		{
+			"choice": "(How do I take the news?)",
+			"options": [
+				{
+					"text": "Accept it quietly.",
+					"effects": {
+						"mood": 0,
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"narrate": "Belno finds her afterward on the bench. She hands over a melon bun and says nothing. It is exactly the right thing to say."
+						}
+					]
+				},
+				{
+					"text": "\"I'll find another race, then.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "teacher",
+							"text": "Then you'll want to talk to Musaka."
+						}
+					]
+				},
+				{
+					"text": "\"...Can I have lunch first?\"",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "The teacher stares. Then, slowly, nods. The cafeteria closes in twenty minutes, after all."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"teacher"
+			],
+			"show": [
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "musaka",
+			"text": "Hmph. Win the Mainichi Okan, kid, and ya get Tamamo Cross in the Fall Tenno Sho. Only road I've got for ya."
+		},
+		{
+			"say": "oguri",
+			"text": "Tamamo Cross..."
+		},
+		{
+			"narrate": "The name hits her a little harder than she expected."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "That evening, Oguri's phone buzzes. It's Kitahara, with his license textbook open behind him."
+		},
+		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "Okay! Training plan. Via phone. Is this allowed?"
+		},
+		{
+			"say": "oguri",
+			"text": "I think so."
+		},
+		{
+			"say": "kitahara",
+			"text": "Great. Run. Eat. Run again. ...I'm still working on the plan."
+		},
+		{
+			"say": "oguri",
+			"text": "That's a good plan."
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"narrate": "Across the track the next morning, a small figure with red ear covers is warming up alone. She runs low and fast, and she is very, very small."
+		},
+		{
+			"say": "oguri",
+			"text": "...That girl is quick."
+		},
+		{
+			"narrate": "She doesn't know it yet, but that's Tamamo Cross."
+		},
+		{
+			"narrate": "Oguri watches for a long time, and then her stomach growls and she has to leave."
+		},
+		{
+			"hide": [
+				"musaka"
+			],
+			"narrate": "Prep time. The field here is tougher than Kasamatsu's: a mistimed burst will cost more."
+		},
+		{
+			"choice": "(How do I spend the week?)",
+			"options": [
+				{
+					"text": "Endurance work.",
+					"effects": {
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "Long runs on the Tracen track at dawn."
+						}
+					]
+				},
+				{
+					"text": "Sprint practice.",
+					"effects": {
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"narrate": "Starts and finishes until her thighs burn."
+						}
+					]
+				},
+				{
+					"text": "Rest and eat.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1,
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"say": "oguri",
+							"text": "Thank you for the meal. ...And for the second meal."
+						},
+						{
+							"narrate": "The Tracen cafeteria is enormous. Oguri considers it a personal challenge."
+						}
+					]
+				}
+			]
+		},
+		{
+			"bg": "dorm",
+			"narrate": "One small thing happens this week."
+		},
+		{
+			"choice": "(What happened?)",
+			"options": [
+				{
+					"text": "A classmate challenges her to a friendly run.",
+					"effects": {
+						"resolve": 1,
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"narrate": "They race to the vending machine and back. Oguri wins. The classmate buys her a drink and a bun, then, after a pause, another bun."
+						}
+					]
+				},
+				{
+					"text": "A homesick call from Kasamatsu.",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "kitahara",
+							"text": "We saw the schedule! We're all rooting for you. I mean, I'm rooting. Belno's mom is rooting. Even March is... rooting? Don't tell her I said that."
+						},
+						{
+							"hide": [
+								"kitahara"
+							],
+							"narrate": "She hangs up smiling and a little teary."
+						}
+					]
+				},
+				{
+					"text": "The cafeteria runs a feast night.",
+					"effects": {
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "She goes back for thirds. Then fourths. Her stamina is as good as it will ever be."
+						}
+					]
+				}
+			]
+		}
+	]
+}

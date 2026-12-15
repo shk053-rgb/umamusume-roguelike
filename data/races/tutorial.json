@@ -1,0 +1,182 @@
+{
+	"_about": "Tutorial prompts per race, one mechanic family per race (race 1: rhythm + spurt, race 2: lanes). Triggers: {at: metres} or {event: name} (race_start, combo_3, first_miss, march_leads, draft_on, blocked, gap_flash, stamina_low, spurt_ready, in_window, spurt_ended). pause + wait_for (stride | spurt | lane) freezes the race until the player does it. focus (ring, spurt, lanes, stride, stamina, gauge, place) highlights that part of the screen; caption is the text by the highlight; demo 'tap' shows a ghost note landing in the ring. Non-pause prompts show as a small bubble with 'hint' (or the line). urgent ignores the quiet time between prompts. recap = one line for later runs ('' = skip). {stride} {spurt} {lanes} become the button names for keyboard, gamepad or touch.",
+	"first_run_only": true,
+	"quiet_secs": 4.0,
+	"races": {
+		"gold_junior_march": [
+			{
+				"id": "stride",
+				"trigger": {
+					"event": "race_start"
+				},
+				"speaker": "Kitahara",
+				"line": "See the ring at the bottom? Tap {stride} the moment a note lands in it. Try it now.",
+				"hint": "",
+				"pause": true,
+				"wait_for": "stride",
+				"focus": "ring",
+				"demo": "tap",
+				"caption": "TAP {stride} WHEN A NOTE HITS THE RING",
+				"recap": "Tap {stride} on the beat."
+			},
+			{
+				"id": "combo",
+				"trigger": {
+					"event": "combo_3"
+				},
+				"speaker": "Belno",
+				"line": "Three in a row! Keep going.",
+				"hint": "On-beat taps = more speed",
+				"focus": "stamina",
+				"recap": ""
+			},
+			{
+				"id": "march",
+				"trigger": {
+					"event": "march_leads"
+				},
+				"speaker": "Belno",
+				"line": "March went out hard. Let her. She'll tire.",
+				"hint": "March is fast early",
+				"recap": "March goes out fast."
+			},
+			{
+				"id": "miss",
+				"trigger": {
+					"event": "first_miss"
+				},
+				"speaker": "Kitahara",
+				"line": "Missed one? It's fine. Just catch the next note.",
+				"hint": "A miss costs a little speed",
+				"recap": ""
+			},
+			{
+				"id": "stamina",
+				"trigger": {
+					"event": "stamina_low"
+				},
+				"speaker": "Kitahara",
+				"line": "Your stamina's low. Hang in there.",
+				"hint": "Stamina low",
+				"focus": "stamina",
+				"recap": "Watch your stamina."
+			},
+			{
+				"id": "spurt_ready",
+				"trigger": {
+					"event": "spurt_ready"
+				},
+				"speaker": "Kitahara",
+				"line": "Now! Press and HOLD {spurt} to spurt. Keep tapping while you hold.",
+				"hint": "",
+				"pause": true,
+				"wait_for": "spurt",
+				"focus": "spurt",
+				"caption": "HOLD {spurt}",
+				"recap": "Hold {spurt} to spurt."
+			},
+			{
+				"id": "let_go",
+				"trigger": {
+					"event": "in_window"
+				},
+				"speaker": "Belno",
+				"line": "LET GO NOW!",
+				"hint": "Release in the gold",
+				"focus": "gauge",
+				"urgent": true,
+				"recap": ""
+			},
+			{
+				"id": "spurt_cost",
+				"trigger": {
+					"event": "spurt_ended"
+				},
+				"speaker": "Belno",
+				"line": "One spurt per race. You'll be a bit tired now.",
+				"hint": "One spurt per race",
+				"recap": ""
+			},
+			{
+				"id": "final",
+				"trigger": {
+					"at": 700
+				},
+				"speaker": "Kitahara",
+				"line": "This is it! Run, Oguri!",
+				"hint": "",
+				"recap": ""
+			}
+		],
+		"mainichi_okan": [
+			{
+				"id": "lanes",
+				"trigger": {
+					"at": 40
+				},
+				"speaker": "Kitahara",
+				"line": "New trick today. {lanes} moves you up or down a lane. Try it.",
+				"hint": "",
+				"pause": true,
+				"wait_for": "lane",
+				"focus": "lanes",
+				"caption": "PRESS {lanes}",
+				"recap": "{lanes} change lane."
+			},
+			{
+				"id": "gap",
+				"trigger": {
+					"event": "gap_flash"
+				},
+				"speaker": "Belno",
+				"line": "A GAP! Go through it for a boost!",
+				"hint": "Take the flashing GAP",
+				"focus": "lanes",
+				"urgent": true,
+				"recap": "Take flashing GAPs."
+			},
+			{
+				"id": "draft",
+				"trigger": {
+					"event": "draft_on"
+				},
+				"speaker": "Belno",
+				"line": "Right behind a runner: you're drafting. Less wind, less stamina.",
+				"hint": "Drafting saves stamina",
+				"recap": ""
+			},
+			{
+				"id": "blocked",
+				"trigger": {
+					"event": "blocked"
+				},
+				"speaker": "Kitahara",
+				"line": "Boxed in! Move out a lane.",
+				"hint": "BLOCKED: change lane",
+				"focus": "lanes",
+				"recap": "Don't sit on a runner's heels."
+			},
+			{
+				"id": "meter",
+				"trigger": {
+					"at": 500
+				},
+				"speaker": "Belno",
+				"line": "This card shows the gap to your rival. The red part is where she can catch you.",
+				"hint": "Gap to your rival",
+				"focus": "place",
+				"recap": ""
+			}
+		]
+	},
+	"end": {
+		"win": {
+			"speaker": "Kitahara",
+			"line": "That's it. That's how you read a rival."
+		},
+		"lose": {
+			"speaker": "Belno",
+			"line": "She went out fast. Next time, wait for her to tire."
+		}
+	}
+}

@@ -1,0 +1,106 @@
+{
+	"id": "inari_3",
+	"title": "Inari route 3: A nose apart",
+	"route": "inari",
+	"source_note": "DRAFT, Inari One route (disabled, see data/routes.json). Outline from the concept doc: Inari is a chic Edo classmate with a white kitsune mask on the right side of her head, dislikes waiting in lines and flattery, wants to beat Oguri. Everything here is [guess] wording and beats except the facts just listed. Beat 2: after the Mainichi Okan nose photo finish (the real 1989 race: Oguri by a nose), Inari asks for a rematch. Gated on race2_won so it reads either way.",
+	"next": "scene:inari_4",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "The Mainichi Okan. Two runners hit the line together. The crowd goes silent while the board waits.",
+			"bg": "tok",
+			"look": "color"
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"narrate": "A nose. Less than a nose."
+		},
+		{
+			"if": "race2_won",
+			"then": [
+				{
+					"say": "announcer",
+					"text": "Oguri Cap! By a nose! A photograph decides it!"
+				}
+			]
+		},
+		{
+			"if": "not race2_won",
+			"then": [
+				{
+					"say": "announcer",
+					"text": "Inari One! By a nose! A photograph decides it!"
+				}
+			]
+		},
+		{
+			"look": "color",
+			"bg": "trk",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "inari",
+					"at": "right",
+					"expr": "serious"
+				}
+			]
+		},
+		{
+			"if": "race2_won",
+			"then": [
+				{
+					"say": "inari",
+					"text": "A nose. A nose! You beat me by a nose, in front of everyone, and you didn't even gloat."
+				}
+			]
+		},
+		{
+			"if": "not race2_won",
+			"then": [
+				{
+					"say": "inari",
+					"text": "A nose. I won by a nose, and you're apologizing. Stop apologizing, it ruins my moment."
+				}
+			]
+		},
+		{
+			"say": "oguri",
+			"text": "It was a good race."
+		},
+		{
+			"say": "inari",
+			"text": "Don't. Flattery makes my skin crawl. ...Say it was a lucky one, so I can be angry."
+		},
+		{
+			"say": "oguri",
+			"text": "It was a lucky one. For both of us."
+		},
+		{
+			"narrate": "Inari stares at her. Then the mask slips down over half her face, and her shoulders shake."
+		},
+		{
+			"say": "inari",
+			"text": "You really are hopeless. ...Rematch. Soon. Tell your trainer."
+		},
+		{
+			"say": "inari",
+			"text": "And before that, I'm taking you somewhere. It's a festival. There'll be a line, but it's a good line."
+		}
+	]
+}

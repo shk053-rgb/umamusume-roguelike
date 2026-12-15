@@ -1,0 +1,215 @@
+{
+	"id": "r4_surge",
+	"title": "Race 4: the late surge (third)",
+	"source_note": "Manga beats from Sam's pages: Obey Your Master surges into the lead with 200 m left, Tamamo goes on the outside ('That spot belongs to me!!'), a rival defends third, Oguri rushes in from the far outside, chapter ends on her refusing to give up ('Not over yet...!!', 'I thought you were done for!'). Result is third by design. Michelle's third-place lines and the dinner scene are ours (guess).",
+	"next": "scene:r4_nakayama",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Two hundred meters left. Obey Your Master surges into the lead, wild and fierce, the carefree smile gone.",
+			"bg": "tok",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "obey_your_master",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "obey_your_master",
+			"text": "I came... to win this race."
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "left",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "That spot belongs to me!!"
+		},
+		{
+			"hide": [
+				"obey_your_master",
+				"tamamo"
+			],
+			"narrate": "Lightning on the outside. And Oguri is still deep in the pack, hemmed in on both sides, a wall of backs ahead of her.",
+			"fx": [
+				"shake"
+			]
+		},
+		{
+			"say": "oguri",
+			"text": "(No gap. No gap. ...Then I'll make one. Out. All the way out.)"
+		},
+		{
+			"narrate": "She does what she has never done in a race. She swings away from the rail, wider than anyone, almost into the crowd's noise."
+		},
+		{
+			"say": "announcer",
+			"text": "And here comes Oguri Cap from the far outside!",
+			"fx": [
+				{
+					"name": "speed_lines",
+					"dur": 1.0
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "michelle_my_baby",
+					"at": "right",
+					"expr": "serious"
+				},
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "serious"
+				}
+			],
+			"say": "michelle_my_baby",
+			"text": "Third's mine. Go home, country girl!"
+		},
+		{
+			"say": "oguri",
+			"text": "Sorry. I'm not stopping."
+		},
+		{
+			"narrate": "Michelle My Baby fights for every inch and Oguri comes level with her anyway, step for step, shoulder to elbow."
+		},
+		{
+			"cg": "oguri_zone_flicker",
+			"fx": [
+				"flash",
+				{
+					"name": "speed_lines",
+					"dur": 2.0
+				}
+			],
+			"narrate": "For half a second the roar drops away and the track opens up like a tunnel. Then it slams shut again."
+		},
+		{
+			"bg": "blk",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "surprised"
+				}
+			],
+			"say": "oguri",
+			"text": "It's here... this feeling."
+		},
+		{
+			"say": "oguri",
+			"text": "What is this...?"
+		},
+		{
+			"narrate": "A star flickers in her eye. The glass cracks. And then it's gone, and she is just a runner again."
+		},
+		{
+			"bg": "tok",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "serious"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "I thought ya were done for!"
+		},
+		{
+			"say": "oguri",
+			"text": "Not over yet...!!"
+		},
+		{
+			"narrate": "It isn't enough. She finishes third by half a length, as the crowd roars for runners far ahead of her."
+		},
+		{
+			"bg": "dorm",
+			"hide": [
+				"tamamo"
+			],
+			"narrate": "Tracen, that night. Oguri sits on the dorm steps with her shoes still on."
+		},
+		{
+			"say": "oguri",
+			"text": "They're running somewhere I can't reach."
+		},
+		{
+			"say": "oguri",
+			"text": "I don't think I can win."
+		},
+		{
+			"if": "last_ending == cooked",
+			"then": [
+				{
+					"say": "oguri",
+					"text": "I know this feeling. I've been here before. ...I'm not staying here this time."
+				}
+			]
+		},
+		{
+			"narrate": "Dinner arrives. Oguri looks at it for a long time."
+		},
+		{
+			"show": [
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"say": "belno",
+			"text": "Oguri? ...You haven't touched your tray."
+		},
+		{
+			"say": "oguri",
+			"text": "I'm not hungry."
+		},
+		{
+			"narrate": "Belno goes quiet. Oguri has never said that before."
+		},
+		{
+			"say": "belno",
+			"text": "(whispering) That's the scariest thing I've ever heard."
+		},
+		{
+			"narrate": "Musaka taps his cane once, then twice, outside the door. He doesn't come in."
+		},
+		{
+			"say": "musaka",
+			"text": "Kid. When ya're ready to eat, the kitchen's open."
+		},
+		{
+			"narrate": "A long, quiet night. A cold tray. A window facing the track."
+		}
+	]
+}

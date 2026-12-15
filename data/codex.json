@@ -1,0 +1,231 @@
+{
+	"_about": "Codex for the title screen. 'unlock' is one of: {always:true}, {scene:<id>} (played that scene once, any run), {ending_seen:<id>} or {ending_seen_any:true}. {tam_unlocked:true} means the Tamamo interludes are unlocked. 'fact_source' is wiki, recap, manga page or guess. Anything in 'guessed' is invented or unverified. Race entries have 'bg': the assets/bg id used for the card picture.",
+	"characters": [
+		{
+			"id": "oguri",
+			"name": "Oguri Cap",
+			"role": "The player. A country runner with a big appetite.",
+			"bio": "A calm dreamer from the countryside who thanks every meal, even alone. She runs low to the ground and fiercely, and she runs for the folks back home.",
+			"fun_fact": "She always says 'thank you for the meal', even when no one is listening.",
+			"fact_source": "wiki",
+			"unlock": {
+				"always": true
+			}
+		},
+		{
+			"id": "tamamo",
+			"name": "Tamamo Cross",
+			"role": "The rival. The White Lightning of Naniwa.",
+			"bio": "Small, loud and proud, with a snaggletooth and a strong Kansai accent. She says she'll race her butt off, and then she does.",
+			"fun_fact": "Her flexible knees come from her mother's daily leg massages.",
+			"fact_source": "manga page",
+			"unlock": {
+				"scene": "r3_pre"
+			}
+		},
+		{
+			"id": "kitahara",
+			"name": "Kitahara",
+			"role": "Oguri's first trainer.",
+			"bio": "A nervous, kind trainer in a cap and blazer who rambles until he suddenly means every word. He keeps getting nosebleeds at the worst moments.",
+			"fun_fact": "He studies for his national trainer license so he can follow Oguri to the Central.",
+			"fact_source": "wiki",
+			"unlock": {
+				"scene": "opening_kasamatsu"
+			},
+			"guessed": "Nosebleed gag is from the wiki; the cap-and-blazer look is from Sam's references."
+		},
+		{
+			"id": "belno",
+			"name": "Belno Light",
+			"role": "Oguri's best friend and strategist.",
+			"bio": "Cheerful, sharp and always holding a notebook. If there is a rival to scout, she is already under a very bad disguise.",
+			"fun_fact": "Her family runs a sports goods chain.",
+			"fact_source": "wiki",
+			"unlock": {
+				"scene": "opening_kasamatsu"
+			}
+		},
+		{
+			"id": "march",
+			"name": "Fujimasa March",
+			"role": "Kasamatsu's rival and first challenge.",
+			"bio": "Cold and proud, with a cruel streak and a very hard stare. She doesn't cry often, but when she loses she does.",
+			"fun_fact": "She slapped Oguri when Oguri broke their promise.",
+			"fact_source": "recap",
+			"unlock": {
+				"scene": "r1_pre"
+			},
+			"guessed": "Her cold, cruel voice comes from Sam's manga references."
+		},
+		{
+			"id": "shibasaki",
+			"name": "Shibasaki",
+			"role": "March's trainer.",
+			"bio": "A quiet trainer who steps in when March has had enough. He doesn't say much.",
+			"fun_fact": "Sam's manga pages name him as March's trainer.",
+			"fact_source": "manga page",
+			"unlock": {
+				"scene": "r1_win"
+			},
+			"guessed": "His personality is a guess."
+		},
+		{
+			"id": "norn",
+			"name": "Norn Ace",
+			"role": "Kasamatsu classmate and early rival.",
+			"bio": "Chatty, confident and always smiling, with a side ponytail and an oversized cardigan. She thinks trying hard is embarrassing, so she hides how hard she tries.",
+			"fun_fact": "She taught Oguri to dance after losing to her.",
+			"fact_source": "recap",
+			"unlock": {
+				"scene": "r1_pre"
+			}
+		},
+		{
+			"id": "musaka",
+			"name": "Genjiro Musaka",
+			"role": "Oguri's trainer at the Central.",
+			"bio": "A gruff old man in an aloha shirt and round sunglasses who leans on a cane. He grumbles a lot and looks after her very well.",
+			"fun_fact": "He is Kitahara's uncle, and Oguri thanks him tearfully for everything.",
+			"fact_source": "manga page",
+			"unlock": {
+				"scene": "r2_pre"
+			}
+		},
+		{
+			"id": "dicta",
+			"name": "Dicta Striker",
+			"role": "A one-time prodigy who rebounded.",
+			"bio": "A fighter who keeps going when she hurts. She challenged Oguri to a night race before the Arima Kinen.",
+			"fun_fact": "In the Arima Kinen she hit her head on the gate and kept running.",
+			"fact_source": "wiki",
+			"unlock": {
+				"scene": "r5_dicta"
+			}
+		},
+		{
+			"id": "obey_your_master",
+			"name": "Obey Your Master",
+			"role": "Overseas rival in the Japan Cup.",
+			"bio": "Friendly until she isn't. She plays mind games before the race and then surges late.",
+			"fun_fact": "She goes into the lead with 200 metres left.",
+			"fact_source": "manga page",
+			"unlock": {
+				"scene": "r4_after"
+			}
+		},
+		{
+			"id": "tony_bianca",
+			"name": "Tony Bianca",
+			"role": "Overseas favorite in the Japan Cup.",
+			"bio": "Confident and patient. She waits for the right moment and mocks Tamamo's outside running.",
+			"fun_fact": "She waits for the best moment instead of chasing early.",
+			"fact_source": "recap",
+			"unlock": {
+				"scene": "r4_break"
+			},
+			"guessed": "Scene lines and voice are guessed; the personality comes from the recaps (Tony waits for the right moment and mocks outside running, Michelle elbows rivals). Unlocks when the Japan Cup recap plays (the third-place path)."
+		},
+		{
+			"id": "michelle_my_baby",
+			"name": "Michelle My Baby",
+			"role": "Aggressive overseas runner.",
+			"bio": "Blunt and physical. She elbows runners out of position and doesn't apologize.",
+			"fun_fact": "Her elbows drain rivals' stamina.",
+			"fact_source": "recap",
+			"unlock": {
+				"scene": "r4_break"
+			},
+			"guessed": "Scene lines and voice are guessed; the personality comes from the recaps (Tony waits for the right moment and mocks outside running, Michelle elbows rivals). Unlocks when the Japan Cup recap plays (the third-place path)."
+		},
+		{
+			"id": "mom",
+			"name": "Tamamo's Mom",
+			"role": "Tamamo's mother.",
+			"bio": "A warm woman who worries about school costs and massages her daughter's legs every day, even with a bad knee of her own.",
+			"fun_fact": "She massaged Tamamo every day, and Tamamo credits that for her flexibility.",
+			"fact_source": "manga page",
+			"unlock": {
+				"ending_seen_any": true,
+				"tam_unlocked": true
+			},
+			"guessed": "Not in the wiki. Her look and lines are guessed; only the knee massages and the uniform cost come from Sam's manga pages. She unlocks with the Tamamo interludes."
+		},
+		{
+			"id": "oldman",
+			"name": "Masami Komiyama",
+			"role": "Tamamo's trainer.",
+			"bio": "A coughing old man who used to be Tamamo's landlord and now trains her. He is gruffer than he looks.",
+			"fun_fact": "He is the sick old man who trains Tamamo; her retirement is tied to his illness in the recaps.",
+			"fact_source": "wiki",
+			"unlock": {
+				"ending_seen_any": true,
+				"tam_unlocked": true
+			},
+			"guessed": "His name and the illness are from the wiki; his personality and look are guessed."
+		}
+	],
+	"races": [
+		{
+			"id": "gold_junior_march",
+			"name": "Gold Junior",
+			"track": "Kasamatsu",
+			"distance_m": 1600,
+			"surface": "dirt",
+			"real_world_note": "A local-circuit junior race; the real distance is not confirmed in the source.",
+			"unlock": {
+				"scene": "r1_pre"
+			},
+			"guessed": "Distance and surface are placeholders.",
+			"bg": "kas"
+		},
+		{
+			"id": "mainichi_okan",
+			"name": "Mainichi Okan",
+			"track": "Tokyo",
+			"distance_m": 1800,
+			"surface": "turf",
+			"real_world_note": "A real graded race run at Tokyo over 1800 metres on turf.",
+			"unlock": {
+				"scene": "r2_pre"
+			},
+			"bg": "trk"
+		},
+		{
+			"id": "first_race_tamamo",
+			"name": "Fall Tenno Sho",
+			"track": "Tokyo",
+			"distance_m": 2000,
+			"surface": "turf",
+			"real_world_note": "The autumn Tenno Sho is run at Tokyo over 2000 metres on turf. In the story it is the first race against Tamamo and shows her White Lightning. In real life Tamamo Cross won the 1988 autumn Tenno Sho by just 0.2 seconds over Oguri Cap.",
+			"unlock": {
+				"scene": "r3_pre"
+			},
+			"bg": "tok"
+		},
+		{
+			"id": "japan_cup",
+			"name": "Japan Cup",
+			"track": "Tokyo",
+			"distance_m": 2400,
+			"surface": "turf",
+			"real_world_note": "Japan's international race, 2400 metres of turf at Tokyo. The 1988 race was won by American outsider Pay the Butler over both gray stars. In 1989 Oguri Cap lost by a neck to Horlicks, whose 2:22.2 set a 2400 m world record.",
+			"unlock": {
+				"scene": "r4_pre"
+			},
+			"bg": "tok"
+		},
+		{
+			"id": "arima_kinen",
+			"name": "Arima Kinen",
+			"track": "Nakayama",
+			"distance_m": 2500,
+			"surface": "turf",
+			"real_world_note": "A fan-voted year-end grand prix at Nakayama with a short, steep uphill finish. In real life Oguri Cap won the 1988 Arima Kinen by a half length, 0.1 seconds ahead of Tamamo Cross, whose last race it was. He won again in 1990.",
+			"unlock": {
+				"scene": "r5_pre"
+			},
+			"bg": "night"
+		}
+	]
+}

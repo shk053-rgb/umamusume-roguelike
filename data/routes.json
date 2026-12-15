@@ -1,0 +1,24 @@
+{
+	"_about": "Story routes. A route with enabled=false is draft content: its scenes are checked by scene_check and vn_check but nothing in the game starts them. When Sam picks a route, set enabled to true and point the title/new-run flow at 'start'.",
+	"routes": {
+		"inari": {
+			"title": "Inari One route",
+			"enabled": false,
+			"start": "scene:inari_1",
+			"status": "4 draft scenes (inari_1 to inari_4); races, bluff cue and endings not built",
+			"recommended": true
+		},
+		"super_creek": {
+			"title": "Super Creek route",
+			"enabled": false,
+			"start": "",
+			"status": "outline only"
+		},
+		"yaeno": {
+			"title": "Yaeno Muteki route",
+			"enabled": false,
+			"start": "",
+			"status": "outline only"
+		}
+	}
+}

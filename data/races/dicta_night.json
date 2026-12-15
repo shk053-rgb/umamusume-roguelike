@@ -1,0 +1,234 @@
+{
+  "title": "Night race vs Dicta",
+  "tuning": {
+    "length": 450,
+    "lanes": 8,
+    "base": 15.4,
+    "mom_max": 1.3,
+    "start_mom": 0.3,
+    "beat": 0.5,
+    "perfect": 0.075,
+    "good": 0.15,
+    "miss_loss": 0.05,
+    "gain_perfect": 0.13,
+    "gain_good": 0.06,
+    "mom_decay": 0.09,
+    "drain": 0.55,
+    "mom_drain": 0.6,
+    "draft": {
+      "min": 1.2,
+      "max": 7,
+      "save": 0.55,
+      "speed": 0.25
+    },
+    "block": 1.3,
+    "lane_time": 0.3,
+    "wide_cost": 0.07,
+    "overtake_window": 1.5,
+    "overtake_gain": 0.25,
+    "burst_add": 4.5,
+    "debt_rate": 4.5,
+    "pay_rate": 18,
+    "max_hold": 7,
+    "sweet_kick": {"add": 3.0, "secs": 3.0},
+    "tired_v": 12.5,
+    "low_at": 18,
+    "rattled_power": 0.5,
+    "shake_secs": 2,
+    "shake_slow": 1.0,
+    "head_on": {
+      "gap": 3,
+      "lanes": 1.2,
+      "secs": 1.0,
+      "boost": 1.0,
+      "boost_secs": 3,
+      "resolve": 0.4,
+      "max_stacks": 2,
+      "cooldown": 4
+    },
+    "phases": [],
+    "mood": 0,
+    "react": 0.25,
+    "tamamo": {
+      "early": 17.9,
+      "fire_at": 320,
+      "jitter": 25,
+      "cue_secs": 2.4,
+      "reach": 45,
+      "after": 20.8,
+      "fade": 0.3,
+      "floor": 16.0,
+      "luck": 0.4,
+      "mood_shift": 25,
+      "react_margin": 20,
+      "react_cue": 1.4,
+      "react_reach": 12,
+      "react_delay": [
+        0.6,
+        1.0
+      ],
+      "early_cost": 0.012,
+      "noise": 0.2,
+      "style": "front_fade"
+    },
+    "zone": {
+      "combo": 8,
+      "secs": 4.0,
+      "speed": 1.2
+    },
+    "stop_when_ahead": {
+      "from": 250,
+      "gap": 1.0,
+      "_note": "Dicta stops the race once Oguri is this many metres ahead past 'from'."
+    }
+  },
+  "runners": [
+    {
+      "id": "oguri",
+      "name": "Oguri Cap",
+      "short": "Oguri",
+      "hair": "#c3c8cf",
+      "fit": "#2d4e9c",
+      "trim": "#ffffff",
+      "num": 6,
+      "lane": 3,
+      "player": true
+    },
+    {
+      "id": "dicta",
+      "name": "Dicta Striker",
+      "short": "Dicta",
+      "hair": "#2b2b3a",
+      "fit": "#3a3a6a",
+      "trim": "#f2efe6",
+      "num": 2,
+      "lane": 4,
+      "rival": true
+    }
+  ],
+  "choices": {
+    "pack": {
+      "stamina": 6
+    },
+    "move": {
+      "distance": 8,
+      "stamina": -2
+    },
+    "watch": {
+      "cue_bonus": 1.2
+    },
+    "rhythm": {
+      "power_bonus": 0.08
+    }
+  },
+  "intro": [
+    [
+      "",
+      "Night. The Tracen practice track. Just the two of them under the lights."
+    ],
+    [
+      "Dicta Striker",
+      "No crowd, no prize. Run like it's the Arima."
+    ],
+    [
+      "Oguri Cap",
+      "...Okay."
+    ]
+  ],
+  "beats": [],
+  "race_lines": {
+    "burst": [
+      "Oguri Cap",
+      "Now!"
+    ],
+    "cue1": [
+      "Dicta Striker",
+      "hff... hff..."
+    ],
+    "cue2": [
+      "Dicta Striker",
+      "(Come on. Show me.)"
+    ],
+    "notice": [
+      "Dicta Striker",
+      "(There it is.)"
+    ],
+    "tired": [
+      "Oguri Cap",
+      "(My legs... not tonight.)"
+    ],
+    "safe": [
+      "Dicta Striker",
+      "Tch."
+    ],
+    "passed": [
+      "Oguri Cap",
+      "(Keep going!)"
+    ]
+  },
+  "after": {
+    "never": {
+      "label": "no burst",
+      "o": "(I kept waiting for the right moment... and it never came. I didn't even try.)",
+      "t": "You didn't even try? How insulting."
+    },
+    "gassed": {
+      "label": "gassed",
+      "o": "(I went way too hard. By the last stretch I was so gassed I couldn't even kick.)",
+      "t": "You went too hard, too soon. Pathetic.",
+      "win_o": "(I emptied everything... and somehow it was enough. I can barely stand.)"
+    },
+    "early": {
+      "label": "too early",
+      "o": "(I opened the gap too early. When it mattered, there was nothing left in my legs.)",
+      "t": "Too early. You ran out of legs. Amateur.",
+      "win_o": "(I went early and just barely held on. My legs are still shaking.)"
+    },
+    "late": {
+      "label": "too late",
+      "o": "(She was already gone when I moved. I waited too long.)",
+      "t": "Too slow. I was already gone."
+    },
+    "short": {
+      "label": "let go too soon",
+      "o": "(I let go too soon. One more breath and I'd have been out of her reach.)",
+      "t": "Close. But close doesn't count."
+    },
+    "rattled": {
+      "label": "caught in reach",
+      "o": "(I moved, but not far enough. She was right on my shoulder when the lightning hit.)",
+      "t": "Not far enough. Try harder."
+    },
+    "good": {
+      "label": "well timed",
+      "o": "(I timed it right. She was just... faster at the very end. Next time.)",
+      "t": "...Good race. Not that I'll say it twice.",
+      "win_o": "(I felt her coming. But this time, I was already gone.)"
+    }
+  },
+  "win_tamamo": "That's enough. I saw what I needed.",
+  "course": {
+    "real_distance_m": 0,
+    "surface": "turf",
+    "track": "Tracen practice track, night",
+    "sim_scale": 1,
+    "verified": false,
+    "note": "Optional mini-race before the Arima Kinen (provisional, coordinator's call). Dicta stops it once Oguri pulls ahead."
+  },
+  "rival_style": {
+    "kind": "front_pressure",
+    "note": "front_fade style: Dicta pushes the pace, then tires slightly."
+  },
+  "tips": {
+    "few_taps": "You barely used STRIDE. Tapping on the beat is where your speed comes from.",
+    "misses": "Lots of missed strides. Try tapping with the click instead of mashing.",
+    "rattled": "She caught you inside her reach. Build a bigger lead before she strikes.",
+    "tired": "You ran out of stamina. Draft behind runners in the middle of the race to save some.",
+    "close": "So close. A few more perfect strides or a little more drafting and she's yours."
+  },
+  "announcer": {
+    "start": "Two runners, one light, no crowd. Dicta goes straight to the front!",
+    "win": "Dicta pulls up. She has seen enough.",
+    "lose": "Dicta Striker holds her off to the line."
+  }
+}

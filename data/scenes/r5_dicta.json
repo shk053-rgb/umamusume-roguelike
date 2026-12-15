@@ -1,0 +1,88 @@
+{
+	"id": "r5_dicta",
+	"title": "Race 5: Dicta's night challenge",
+	"source_note": "Wiki/recap beats: Dicta Striker (the Chestnut-Haired Bullet, sprint 'Bullet Shot', wants the strongest opponents, helps Oguri train before racing her) challenges Oguri to a night race and stops it before Oguri can pull ahead. The exact wording and the post-race choice are ours (guess); the manga lines are marked in r5_pre's old text: 'I don't want anyone saying you weren't at your best when I beat you.' Optional mini-race: 'Race her.' plays race:dicta_night (data/races/dicta_night.json), then r5_dicta_win or r5_dicta_lose.",
+	"next": "scene:r5_prep",
+	"backgrounds": {
+		"night": {
+			"top": "#1c2340",
+			"bottom": "#3a4666",
+			"label": "Night track"
+		},
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Night track. Oguri walks out alone to think. Under the floodlights, someone is already stretching.",
+			"bg": "night",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "dicta",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "dicta",
+			"text": "You heard about Tamamo's last race."
+		},
+		{
+			"say": "oguri",
+			"text": "Yes. She told me tonight."
+		},
+		{
+			"say": "dicta",
+			"text": "Then you know what you're up against. I want the strongest opponents, and you're the strongest one left. So."
+		},
+		{
+			"say": "dicta",
+			"text": "Race me. I don't want anyone saying you weren't at your best when I beat you."
+		},
+		{
+			"say": "oguri",
+			"text": "...Thank you. I'd like that."
+		},
+		{
+			"choice": "(Race her tonight?)",
+			"options": [
+				{
+					"text": "Race her.",
+					"then": [
+						{
+							"goto": "race:dicta_night"
+						}
+					]
+				},
+				{
+					"text": "Not tonight. I need my legs for the Arima.",
+					"then": [
+						{
+							"say": "dicta",
+							"text": "Hmph. Fine. Then I'll see your best on the day."
+						},
+						{
+							"hide": [
+								"dicta"
+							],
+							"narrate": "Dicta walks off into the dark. Oguri stays a while on the empty track."
+						},
+						{
+							"goto": "scene:r5_prep"
+						}
+					]
+				}
+			]
+		}
+	]
+}

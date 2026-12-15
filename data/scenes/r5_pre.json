@@ -1,0 +1,18 @@
+{
+	"id": "r5_pre",
+	"title": "Race 5 prep: Arima Kinen",
+	"source_note": "Entry point for race 5. Plays the story in order: r5_retire (Tamamo's last race), r5_dicta (night challenge), r5_prep (Belno, final prep, Musaka), then the Arima Kinen. Kept as a redirect so the story gates, codex and tam_4 interlude keep working.",
+	"next": "scene:r5_retire",
+	"backgrounds": {
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		}
+	},
+	"steps": [
+		{
+			"goto": "scene:r5_retire"
+		}
+	]
+}

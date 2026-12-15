@@ -1,0 +1,140 @@
+{
+	"id": "r2_lose",
+	"title": "Race 2 after (lose): Mainichi Okan",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder.",
+	"next": "scene:r3_pre",
+	"backgrounds": {
+		"trk": {
+			"top": "#c9d8ea",
+			"bottom": "#58704a",
+			"label": "Tracen Academy track"
+		}
+	},
+	"steps": [
+		{
+			"bg": "trk",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "musaka",
+			"text": "Ya didn't earn it this time, kid. The Tenno Sho goes on without ya, unless we find another way in."
+		},
+		{
+			"say": "oguri",
+			"text": "Another way..."
+		},
+		{
+			"narrate": "(Harder path: Race 3 as a late wildcard entry, underdog, with a lower starting Mood.)"
+		},
+		{
+			"choice": "(How does the loss land?)",
+			"options": [
+				{
+					"text": "It stings.",
+					"effects": {
+						"mood": -1
+					},
+					"then": [
+						{
+							"narrate": "She doesn't show it at dinner. She finishes only two trays. Belno notices, and goes pale."
+						}
+					]
+				},
+				{
+					"text": "She shakes it off.",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "There will be another race."
+						}
+					]
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "(phone, loud) I heard! I heard! ...What did I hear? Did you win?"
+		},
+		{
+			"say": "oguri",
+			"text": "I'll tell you in person."
+		},
+		{
+			"say": "kitahara",
+			"text": "Okay! Okay. I'll... study. Loudly."
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"narrate": "The dorm is quiet. Oguri lies awake, thinking about the small girl on the track."
+		},
+		{
+			"say": "oguri",
+			"text": "(Tamamo Cross. What does it feel like to run like that?)"
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"Thank you. I'll be ready.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "musaka",
+							"text": "See that ya are."
+						}
+					]
+				},
+				{
+					"text": "\"I want to race her. Really race her.\"",
+					"effects": {
+						"resolve": 2,
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "musaka",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "musaka",
+							"text": "...Good. Then say it to her face, not to an old man."
+						}
+					]
+				},
+				{
+					"text": "Say nothing, and go train.",
+					"effects": {},
+					"then": [
+						{
+							"narrate": "The track lights are still on long after everyone else has gone."
+						}
+					]
+				}
+			]
+		}
+	]
+}

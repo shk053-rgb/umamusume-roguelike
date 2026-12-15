@@ -1,0 +1,253 @@
+{
+	"id": "r1_pre",
+	"title": "Race 1 prep: Gold Junior",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. The Gold Junior tutorial race (vs March) is not built yet; race id gold_junior_march is reserved. prep_* and tip_* effect keys are for the race code to read.",
+	"next": "race:gold_junior_march",
+	"backgrounds": {
+		"kas": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu track, late afternoon"
+		}
+	},
+	"steps": [
+		{
+			"bg": "kas",
+			"look": "color",
+			"narrate": "Kasamatsu, four days before the Gold Junior. Oguri is still angry about Kitahara's wager: win, and she transfers away from everyone here."
+		},
+		{
+			"if": "runs_completed >= 2",
+			"then": [
+				{
+					"narrate": "She has the strangest feeling that she's stood on this track before, hearing this exact voice."
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "serious"
+				},
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"say": "kitahara",
+			"text": "So, uh. The Gold Junior is in four days. I know you're angry at me, and you should be, and I'm not great at this, but... where do you want to put the work?"
+		},
+		{
+			"choice": "(How do I spend the days?)",
+			"options": [
+				{
+					"text": "Endurance laps, long and slow.",
+					"effects": {
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "Lap after lap around the old track. Her legs ache, but her breathing stays steady."
+						}
+					]
+				},
+				{
+					"text": "Sprint starts, short and sharp.",
+					"effects": {
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"narrate": "Standing starts until the dust won't settle. Her burst feels longer. Her stamina feels thinner."
+						}
+					]
+				},
+				{
+					"text": "Rest and eat.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1,
+						"prep_burst": 1
+					},
+					"then": [
+						{
+							"say": "oguri",
+							"text": "Thank you for the meal."
+						},
+						{
+							"narrate": "Kitahara writes 'rest' in his notebook, then crosses it out, then writes it again. Oguri finishes a fourth tray. Nothing breaks, and nothing is left on the table."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"show": [
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "belno",
+			"text": "I watched March run! She goes out fast, then slows in the last stretch. If you hold back early, you can catch her!"
+		},
+		{
+			"choice": "(What do I do with Belno's tip?)",
+			"options": [
+				{
+					"text": "\"Thank you, Belno. I'll save my burst for the end.\"",
+					"effects": {
+						"trust_belno": 2,
+						"tip_belno": 1
+					},
+					"then": [
+						{
+							"say": "belno",
+							"text": "Good. I'll time her laps from the rail. And Oguri... your shoelaces. Check them this time."
+						}
+					]
+				},
+				{
+					"text": "\"I want to race her head on, not around her.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "belno",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "belno",
+							"text": "...That makes it harder. But I think I understand. I'll note it down anyway."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"belno"
+			],
+			"narrate": "One small thing happens before the race."
+		},
+		{
+			"choice": "(What happened this week?)",
+			"options": [
+				{
+					"text": "Townspeople bring food and cheer for her.",
+					"effects": {
+						"mood": 1,
+						"prep_stamina": 1
+					},
+					"then": [
+						{
+							"narrate": "Boxes of food and hand-painted signs: win it for the folks back home. She says thank you for the meal four times. One sign just says SNACKS. She takes it personally."
+						}
+					]
+				},
+				{
+					"text": "A bad night. The wager keeps her awake.",
+					"effects": {
+						"mood": -1,
+						"trust_kitahara": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "sad"
+								}
+							],
+							"narrate": "She stares at the ceiling until dawn. Kitahara finds her at the track at sunrise and doesn't say a word. He just stays."
+						},
+						{
+							"hide": [
+								"kitahara"
+							],
+							"narrate": "It helps more than talking would have."
+						}
+					]
+				},
+				{
+					"text": "March turns up to train alone.",
+					"effects": {
+						"resolve": 1,
+						"trust_march": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "march",
+									"at": "right",
+									"expr": "serious"
+								}
+							],
+							"say": "march",
+							"text": "Don't hold back, Oguri. I don't lose to people who go easy on me."
+						},
+						{
+							"hide": [
+								"march"
+							],
+							"narrate": "It isn't a request. It's a warning."
+						}
+					]
+				},
+				{
+					"text": "Norn Ace strolls by and teases her.",
+					"effects": {
+						"trust_norn": 1,
+						"mood": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "norn",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "norn",
+							"text": "Ehh, you're really gonna run it? Like, actually? Trying hard is so embarrassing, y'know? ...Anyway, those shoes are super cute, where'd you get them?"
+						},
+						{
+							"say": "oguri",
+							"text": "I'm going to run it. Would you like a rice ball?"
+						},
+						{
+							"say": "norn",
+							"text": "...Ooh, gimme that. Don't tell anybody I took it, okay? I have a reputation!",
+							"show": [
+								{
+									"id": "norn",
+									"at": "right",
+									"expr": "surprised"
+								}
+							]
+						},
+						{
+							"hide": [
+								"norn"
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

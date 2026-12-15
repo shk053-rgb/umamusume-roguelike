@@ -1,0 +1,234 @@
+{
+	"id": "r4_nakayama",
+	"title": "Race 4 after: the slump at Nakayama",
+	"source_note": "Manga/recap beats: after the Japan Cup Oguri slumps and her team rebuilds her by reconnecting her with why she runs; Belno works out the Arima Kinen incline (wiki). The Nakayama trip, Musaka's door metaphor and the wording are ours (guess). The key choice of the run is unchanged from the old r4_after (same effects).",
+	"next": "scene:r5_pre",
+	"backgrounds": {
+		"nakayama": {
+			"top": "#d8e2ee",
+			"bottom": "#6f8a5a",
+			"label": "Nakayama racecourse, empty morning, the uphill finish"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		},
+		"kas": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu track, late afternoon"
+		}
+	},
+	"steps": [
+		{
+			"narrate": "Morning. A knock, then a cane against the door, then Belno's voice a little too cheerful.",
+			"bg": "dorm",
+			"look": "color"
+		},
+		{
+			"show": [
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "smile"
+				},
+				{
+					"id": "musaka",
+					"at": "left",
+					"expr": "serious"
+				}
+			],
+			"say": "belno",
+			"text": "Get dressed, Oguri! We're going on a field trip. Bring nothing! Bring a sandwich!"
+		},
+		{
+			"say": "musaka",
+			"text": "Pah. Move it, kid."
+		},
+		{
+			"narrate": "An hour by train. Nakayama racecourse, empty in the morning light. The stands are silent. The track looks smaller without a crowd.",
+			"bg": "nakayama"
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "belno",
+					"at": "center",
+					"expr": "smile"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"say": "belno",
+			"text": "This is where the Arima Kinen is. And this... (she points) ...is the hill."
+		},
+		{
+			"narrate": "A short, steep rise in the last stretch, like a wall the track forgot to hide."
+		},
+		{
+			"say": "belno",
+			"text": "I measured it twice. It's steeper than it looks. Everybody gets tired right here, then forgets, because they're staring at the finish line."
+		},
+		{
+			"say": "oguri",
+			"text": "...It's a nice hill."
+		},
+		{
+			"say": "belno",
+			"text": "It's a terrible hill! That's the good news! Nobody likes it!"
+		},
+		{
+			"narrate": "Oguri almost smiles. Then it fades."
+		},
+		{
+			"say": "oguri",
+			"text": "In the Japan Cup I felt something. Just for a second. Now it's gone."
+		},
+		{
+			"say": "oguri",
+			"text": "I keep reaching for it and there's nothing. I don't think I can win, Trainer."
+		},
+		{
+			"say": "musaka",
+			"text": "Ya're running at a door, kid."
+		},
+		{
+			"say": "oguri",
+			"text": "A door?"
+		},
+		{
+			"say": "musaka",
+			"text": "Since that race. Ya stare at it, ya kick it. Ya forgot what ya were doing before ya found it."
+		},
+		{
+			"say": "musaka",
+			"text": "Ya ran 'cause ya liked the grass. Pah. Don't make an old man say it twice."
+		},
+		{
+			"narrate": "Nobody says anything. A breeze moves across the empty stands, and the hill sits there in the sun, doing nothing at all."
+		},
+		{
+			"say": "belno",
+			"text": "So! I made a list of what we can do. It has three things on it. I'll hold it behind my back while you pick."
+		},
+		{
+			"choice": "(How do I handle this?)",
+			"options": [
+				{
+					"text": "Train alone at night.",
+					"effects": {
+						"resolve": 1,
+						"mood": -2
+					},
+					"then": [
+						{
+							"bg": "blk",
+							"look": "bw",
+							"accent": "#3d7fe0",
+							"narrate": "The track at midnight. Her legs shake. Her body feels heavier every lap. Nobody is there to say stop."
+						},
+						{
+							"look": "color",
+							"bg": "dorm",
+							"narrate": "Belno finds her at dawn, face down on the grass. They don't talk about it. (Burnout risk: next race starts with a Mood penalty.)"
+						},
+						{
+							"goto": "scene:r5_pre"
+						}
+					]
+				},
+				{
+					"text": "Talk to Musaka and Belno.",
+					"effects": {
+						"trust_musaka": 2,
+						"trust_belno": 2,
+						"mood": 2,
+						"resolve": 1
+					},
+					"then": [
+						{
+							"narrate": "They don't offer solutions. They take her home."
+						},
+						{
+							"bg": "kas",
+							"look": "color",
+							"show": [
+								{
+									"id": "oguri",
+									"at": "left",
+									"expr": "neutral"
+								},
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "smile"
+								},
+								{
+									"id": "march",
+									"at": "center",
+									"expr": "serious"
+								}
+							]
+						},
+						{
+							"say": "march",
+							"text": "Bet you can't beat me this time."
+						},
+						{
+							"narrate": "An old dirt track. Nothing on the line. Just two girls running."
+						},
+						{
+							"show": [
+								{
+									"id": "oguri",
+									"at": "left",
+									"expr": "smile"
+								}
+							],
+							"narrate": "Oguri laughs for the first time in weeks. She wins. Barely. She is nearly crying. She eats three servings of dinner."
+						},
+						{
+							"say": "kitahara",
+							"text": "Look, I don't know anything about the Zone. I barely know about trains. But I know you looked happy out there. So... that?"
+						},
+						{
+							"say": "oguri",
+							"text": "I remember now. I run because I love it."
+						},
+						{
+							"goto": "scene:r5_pre"
+						}
+					]
+				},
+				{
+					"text": "Hide in the cafeteria.",
+					"effects": {
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"narrate": "Belno joins her. They split a tray of takoyaki. Neither says anything about the race. Oguri eats the last one by accident, apologizes six times, and for a moment forgets to be sad."
+						},
+						{
+							"goto": "scene:r5_pre"
+						}
+					]
+				}
+			]
+		}
+	]
+}
