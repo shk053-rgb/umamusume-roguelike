@@ -20,16 +20,30 @@ class Card extends Control:
 	var caption: String = ""
 	var is_race: bool = false
 	var selected: bool = false
+	var tex: Texture2D ## real art if the file exists, else null (placeholder is drawn)
+
+	## Draws the picture to fill the card: characters from the top (faces), backgrounds from the middle.
+	func _draw_tex(dark: bool) -> void:
+		var k := maxf(size.x / tex.get_width(), size.y / tex.get_height())
+		var src_h := size.y / k
+		var src_w := size.x / k
+		var y0 := 0.0 if not is_race else (tex.get_height() - src_h) / 2.0
+		var x0 := (tex.get_width() - src_w) / 2.0
+		draw_texture_rect_region(tex, Rect2(Vector2.ZERO, size), Rect2(x0, y0, src_w, src_h), Color.BLACK if dark else Color.WHITE)
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("#2d3142") if selected else (Color("#232634") if open else Color("#0d0e13")))
-		if is_race:
-			var f := ThemeDB.fallback_font
+		var f := ThemeDB.fallback_font
+		if tex != null:
+			_draw_tex(not open) ## locked: the same picture as a black silhouette
+			draw_rect(Rect2(0, size.y - 28, size.x, 28), Color(0, 0, 0, 0.6))
+			draw_string(f, Vector2(8, size.y - 8), caption if open else "???", HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 16, Color.WHITE)
+		elif is_race:
 			draw_string(f, Vector2(12, size.y * 0.5), caption if open else "???", HORIZONTAL_ALIGNMENT_LEFT, size.x - 24, 22, Color.WHITE if open else Color(1, 1, 1, 0.3))
 		else:
 			PortraitArt.draw(self, look, Vector2(size.x / 2.0, size.y), size.y * 0.9, "smile" if open else "neutral", false)
 			draw_rect(Rect2(0, size.y - 28, size.x, 28), Color(0, 0, 0, 0.6))
-			draw_string(ThemeDB.fallback_font, Vector2(8, size.y - 8), caption if open else "???", HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 16, Color.WHITE)
+			draw_string(f, Vector2(8, size.y - 8), caption if open else "???", HORIZONTAL_ALIGNMENT_LEFT, size.x - 16, 16, Color.WHITE)
 
 
 func _ready() -> void:
@@ -92,6 +106,7 @@ func _show(races: bool) -> void:
 		card.is_race = races
 		card.caption = str(e.get("name", ""))
 		card.look = chars.get(e.get("id", ""), GENERIC) if open else SILHOUETTE
+		card.tex = ArtLib.background(str(e.get("bg", ""))) if races else ArtLib.character(str(e.get("id", "")), "neutral")
 		card.custom_minimum_size = Vector2(160, 200)
 		card.gui_input.connect(_on_card_input.bind(e, card))
 		grid.add_child(card)

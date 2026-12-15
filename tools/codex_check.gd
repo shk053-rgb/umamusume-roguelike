@@ -67,10 +67,16 @@ func _go() -> void:
 	root.add_child(screen)
 	await process_frame
 	_check(screen.grid.get_child_count() == codex.characters.size(), "screen shows a card per character")
+	var with_art := 0
+	for c in screen.grid.get_children():
+		with_art += 1 if c.tex != null else 0
+	print("     character cards with real art: ", with_art, " of ", screen.grid.get_child_count())
+	_check(screen.grid.get_child(0).tex != null, "Oguri's card uses her real art")
 	screen._show(true)
 	await process_frame
 	await process_frame
 	_check(screen.grid.get_child_count() == codex.races.size(), "races tab shows a card per race")
+	_check(screen.grid.get_child(0).tex != null, "race card uses a background picture")
 	_check(screen.describe(codex.races[0]).contains("Kasamatsu"), "race text includes the track")
 	screen.queue_free()
 	# title screen has the button
