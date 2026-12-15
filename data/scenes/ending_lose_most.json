@@ -1,0 +1,52 @@
+{
+	"id": "ending_lose_most",
+	"title": "Ending: Lose most",
+	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
+	"next": "scene:opening_kasamatsu",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "A quiet evening. The colors seem to fade as they talk."
+		},
+		{
+			"say": "tamamo",
+			"text": "You tried hard. Uchi saw that."
+		},
+		{
+			"say": "tamamo",
+			"text": "But I'm looking at bigger rivals now."
+		},
+		{
+			"say": "oguri",
+			"text": "I understand. I'll try again."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"narrate": "She says it, and she means it. Her eyes are still blue."
+		},
+		{
+			"narrate": "THE END. Lose most."
+		}
+	]
+}

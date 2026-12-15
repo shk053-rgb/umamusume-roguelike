@@ -1,0 +1,62 @@
+{
+	"id": "ending_win_few",
+	"title": "Ending: Win a few (underdog comeback)",
+	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
+	"next": "scene:opening_kasamatsu",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"kas": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu track, late afternoon"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"narrate": "The finish line. A long season of losses. One more in front."
+		},
+		{
+			"look": "color",
+			"narrate": "She crosses first. And the world floods with color.",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "smile"
+				}
+			]
+		},
+		{
+			"bg": "kas",
+			"narrate": "Back home, everyone is watching on the cafeteria TV. The whole room erupts."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "sad"
+				}
+			],
+			"say": "oguri",
+			"text": "I am so, so fortunate to be surrounded by such wonderful people."
+		},
+		{
+			"narrate": "A teary smile. THE END. Underdog comeback."
+		}
+	]
+}

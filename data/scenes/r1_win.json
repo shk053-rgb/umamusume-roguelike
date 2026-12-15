@@ -1,0 +1,258 @@
+{
+	"id": "r1_win",
+	"title": "Race 1 after (win): Gold Junior",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Includes the game-only Tamamo scouting scene (not confirmed in the source; the concept doc suggests swapping it to Oguri watching Tamamo before Race 3).",
+	"next": "scene:r2_pre",
+	"backgrounds": {
+		"kas": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu track, late afternoon"
+		}
+	},
+	"steps": [
+		{
+			"bg": "kas",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "smile"
+				},
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "Everyone, thank you for coming. Oguri Cap will be moving up to the national level."
+		},
+		{
+			"show": [
+				{
+					"id": "belno",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "belno",
+			"text": "You did it. I knew you would."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you, everyone. I am so, so fortunate to be surrounded by such wonderful people."
+		},
+		{
+			"show": [
+				{
+					"id": "march",
+					"at": "right",
+					"expr": "serious"
+				},
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"hide": [
+				"kitahara",
+				"belno"
+			],
+			"narrate": "March has been standing apart from the crowd. She walks over, jaw tight."
+		},
+		{
+			"choice": "(What do I say to March?)",
+			"options": [
+				{
+					"text": "\"That was a real race. Thank you for running it with me.\"",
+					"effects": {
+						"trust_march": 2
+					},
+					"then": [
+						{
+							"say": "march",
+							"text": "...Don't thank me. Just don't stop."
+						}
+					]
+				},
+				{
+					"text": "\"I'll see you at the top. Keep running.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "march",
+							"text": "I will. Count on it."
+						}
+					]
+				},
+				{
+					"text": "\"Can we get something to eat first?\"",
+					"effects": {},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "march",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "march",
+							"text": "...Unbelievable."
+						}
+					]
+				}
+			]
+		},
+		{
+			"say": "march",
+			"text": "I'm not done. I'll keep running, Oguri. Just watch me."
+		},
+		{
+			"hide": [
+				"march"
+			],
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "sad"
+				}
+			],
+			"narrate": "Kitahara scratches his neck. He is going after his national trainer license. Belno is applying to Tracen's sports science program. Everyone has somewhere to be."
+		},
+		{
+			"choice": "(How do I say goodbye?)",
+			"options": [
+				{
+					"text": "\"Thank you, Trainer. I'll see you again.\"",
+					"effects": {
+						"trust_kitahara": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "kitahara",
+							"text": "Count on it. I'll be a trainer worthy of you."
+						}
+					]
+				},
+				{
+					"text": "\"I'll make everyone back home proud.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "kitahara",
+							"text": "You already have."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"narrate": "The cheering fades. A bus to Tokyo, a new school, a new field. Oguri is heading to the national stage."
+		},
+		{
+			"bg": "kas",
+			"look": "color",
+			"hide": [
+				"kitahara",
+				"march",
+				"belno"
+			],
+			"narrate": "Up on the grandstand rail, a small figure is half hidden in the crowd, watching Oguri."
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "So that's the Kasamatsu girl everyone's talking about."
+		},
+		{
+			"say": "tamamo",
+			"text": "Hmph. Not bad. For a country racer."
+		},
+		{
+			"narrate": "She notices Oguri looking back. She grins, and she is gone."
+		},
+		{
+			"choice": "(Who was that?)",
+			"options": [
+				{
+					"text": "Wave at her.",
+					"effects": {
+						"trust_tamamo": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"narrate": "The small figure freezes, startled. Then she hurries away with her ears flat."
+						}
+					]
+				},
+				{
+					"text": "Frown and watch her go.",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"narrate": "Oguri's eyes narrow. Whoever that is, she has just become someone to beat."
+						}
+					]
+				},
+				{
+					"text": "Ask Belno, \"Who was that?\"",
+					"effects": {},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "belno",
+									"at": "left",
+									"expr": "neutral"
+								}
+							],
+							"say": "belno",
+							"text": "Tamamo Cross. She's the one everyone says to beat."
+						}
+					]
+				}
+			]
+		}
+	]
+}
