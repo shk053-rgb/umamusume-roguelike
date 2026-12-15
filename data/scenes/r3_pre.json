@@ -55,6 +55,42 @@
 			"narrate": "Tamamo catches her looking. She grins, hands behind her head, and starts to walk over."
 		},
 		{
+			"if": "runs_completed >= 1 and not beat_tamamo_before",
+			"then": [
+				{
+					"show": [
+						{
+							"id": "tamamo",
+							"at": "right",
+							"expr": "neutral"
+						}
+					],
+					"say": "tamamo",
+					"text": "...Huh. Have we done this before?"
+				},
+				{
+					"say": "oguri",
+					"text": "...I was just about to ask you that."
+				}
+			]
+		},
+		{
+			"if": "beat_tamamo_before",
+			"then": [
+				{
+					"show": [
+						{
+							"id": "tamamo",
+							"at": "right",
+							"expr": "serious"
+						}
+					],
+					"say": "tamamo",
+					"text": "Ya look at me like ya already know how this goes. Annoyin'."
+				}
+			]
+		},
+		{
 			"show": [
 				{
 					"id": "oguri",

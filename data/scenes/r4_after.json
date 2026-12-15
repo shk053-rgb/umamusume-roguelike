@@ -153,6 +153,15 @@
 			"text": "I don't think I can win."
 		},
 		{
+			"if": "last_ending == cooked",
+			"then": [
+				{
+					"say": "oguri",
+					"text": "I know this feeling. I've been here before. ...I'm not staying here this time."
+				}
+			]
+		},
+		{
 			"look": "color",
 			"bg": "dorm",
 			"show": [

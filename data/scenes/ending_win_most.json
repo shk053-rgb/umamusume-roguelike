@@ -29,6 +29,15 @@
 			"narrate": "A cold evening at Tokyo racecourse. The crowds are heading home."
 		},
 		{
+			"if": "runs_completed >= 3",
+			"then": [
+				{
+					"say": "tamamo",
+					"text": "...Yer gonna keep comin' back, huh? Somehow I knew."
+				}
+			]
+		},
+		{
 			"say": "tamamo",
 			"text": "This is it. Uchi's last day. Don't get all mushy on me."
 		},

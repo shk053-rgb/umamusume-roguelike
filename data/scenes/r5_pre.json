@@ -27,6 +27,14 @@
 			"narrate": "Tracen, evening. Tamamo is waiting outside the dorm."
 		},
 		{
+			"if": "ending_seen dominant",
+			"then": [
+				{
+					"narrate": "A strange feeling, like the evening is a little bit too familiar."
+				}
+			]
+		},
+		{
 			"show": [
 				{
 					"id": "oguri",

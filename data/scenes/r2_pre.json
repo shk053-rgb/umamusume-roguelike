@@ -22,6 +22,14 @@
 			"narrate": "Tracen Academy. A new school, a new field, and nobody here has heard of Kasamatsu."
 		},
 		{
+			"if": "last_ending == cooked or last_ending == lose_most",
+			"then": [
+				{
+					"narrate": "Oguri straightens her shoulders. Whatever happened before, this time she wants to do it right."
+				}
+			]
+		},
+		{
 			"show": [
 				{
 					"id": "oguri",

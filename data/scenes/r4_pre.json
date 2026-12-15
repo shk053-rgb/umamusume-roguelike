@@ -17,6 +17,14 @@
 	},
 	"steps": [
 		{
+			"if": "last_ending == win_few",
+			"then": [
+				{
+					"narrate": "A calm settles over her. Underdogs only know one way: keep going."
+				}
+			]
+		},
+		{
 			"bg": "trk",
 			"look": "color",
 			"narrate": "Tracen, a week before the Japan Cup. Foreign runners are in town. Belno is wearing a ridiculous disguise."

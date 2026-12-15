@@ -4,57 +4,386 @@
 	"source_note": "Events follow the anime's first episode. Wording is placeholder until Sam supplies real lines from the manga.",
 	"next": "race:first_race_tamamo",
 	"backgrounds": {
-		"regional_stands": {"top": "#9cc3e0", "bottom": "#4f7a4a", "label": "Regional track, the stands"},
-		"cafeteria": {"top": "#f0d9a8", "bottom": "#a07a50", "label": "Kasamatsu academy cafeteria"},
-		"academy_track": {"top": "#bcd7ef", "bottom": "#6b8f4e", "label": "Kasamatsu academy track"}
+		"regional_stands": {
+			"top": "#9cc3e0",
+			"bottom": "#4f7a4a",
+			"label": "Regional track, the stands"
+		},
+		"cafeteria": {
+			"top": "#f0d9a8",
+			"bottom": "#a07a50",
+			"label": "Kasamatsu academy cafeteria"
+		},
+		"academy_track": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu academy track"
+		}
 	},
 	"steps": [
-		{"bg": "regional_stands", "look": "color", "narrate": "A small regional race. In the stands, a young trainer watches the Japanese Derby on his phone instead of the track in front of him."},
-		{"show": [{"id": "kitahara", "at": "center", "expr": "sad"}], "say": "kitahara", "text": "Not one. Not a single star candidate out there."},
-		{"narrate": "Something white flashes past the fence. Fast. Much too fast for a field like this."},
-		{"show": [{"id": "kitahara", "at": "center", "expr": "surprised"}], "say": "kitahara", "text": "...Who was that?"},
-
-		{"bg": "cafeteria", "hide": ["kitahara"], "narrate": "Kasamatsu academy. Oguri Cap's first week. The other girls whisper about her. She doesn't seem to notice."},
-		{"show": [{"id": "oguri", "at": "left", "expr": "neutral"}, {"id": "belno", "at": "right", "expr": "surprised"}], "narrate": "Belno Light, another new student, has been keeping her distance. Then she sees the stack of empty trays."},
-		{"say": "belno", "text": "You ate all of it? Every single tray?"},
-		{"say": "oguri", "text": "Yes. Thank you for the meal."},
-		{"say": "belno", "text": "...Who are you even talking to?"},
-		{"choice": "(How do I answer her?)", "options": [
-			{"text": "\"I'm Oguri Cap. Sorry if I startled you.\"", "effects": {"trust_belno": 2},
-				"then": [{"show": [{"id": "belno", "at": "right", "expr": "smile"}], "say": "belno", "text": "Belno Light. You're kind of amazing, you know that?"}]},
-			{"text": "\"Was that too much? I wasn't sure.\"", "effects": {"trust_belno": 1},
-				"then": [{"show": [{"id": "belno", "at": "right", "expr": "smile"}], "say": "belno", "text": "Too much? That was the whole kitchen! ...I'm Belno, by the way."}]},
-			{"text": "\"I'm still hungry, actually.\"", "effects": {},
-				"then": [{"show": [{"id": "belno", "at": "right", "expr": "surprised"}], "say": "belno", "text": "Still?! Okay. Okay, I have to know you now."}]}
-		]},
-
-		{"bg": "academy_track", "hide": ["belno"], "show": [{"id": "oguri", "at": "left", "expr": "neutral"}], "narrate": "A demonstration race for the academy. Trainers line the rail. Fujimasa March, the school's star, runs first."},
-		{"show": [{"id": "march", "at": "right", "expr": "serious"}], "say": "announcer", "text": "Fujimasa March. Fifty point six seconds!"},
-		{"narrate": "The trainers murmur. Every one of them is impressed. All except one, who keeps watching the next runner."},
-		{"hide": ["march"], "look": "bw", "accent": "#3d7fe0", "show": [{"id": "oguri", "at": "center", "expr": "surprised"}], "narrate": "Just before the whistle, Oguri looks down. Someone has untied her shoes."},
-		{"say": "classmate", "text": "(giggling) Good luck, country girl."},
-		{"choice": "(What do I do?)", "options": [
-			{"text": "Quietly retie them and run.", "effects": {"resolve": 1},
-				"then": [{"show": [{"id": "oguri", "at": "center", "expr": "serious"}], "narrate": "She kneels, ties a double knot, and stands up as the whistle goes. A step behind. It doesn't matter."}]},
-			{"text": "Run anyway, laces loose.", "effects": {"resolve": 2, "mood": -1},
-				"then": [{"show": [{"id": "oguri", "at": "center", "expr": "serious"}], "narrate": "She doesn't even look down again. The laces whip around her ankles."}]},
-			{"text": "Ask the starter for a moment.", "effects": {"mood": 1},
-				"then": [{"show": [{"id": "oguri", "at": "center", "expr": "neutral"}], "narrate": "The starter nods. The giggling stops. She ties them properly and takes her mark."}]}
-		]},
-		{"narrate": "She starts low, almost touching the ground. Then she passes them. All of them."},
-		{"look": "color", "show": [{"id": "oguri", "at": "left", "expr": "neutral"}], "say": "announcer", "text": "Oguri Cap. Fifty-one point one seconds!"},
-		{"look": "bw", "accent": "#3d7fe0", "show": [{"id": "kitahara", "at": "right", "expr": "serious"}], "say": "kitahara", "text": "That's her. The one who ran past the fence."},
-		{"look": "color", "show": [{"id": "kitahara", "at": "right", "expr": "smile"}], "say": "kitahara", "text": "Oguri Cap, right? You're a star candidate. Join my team."},
-		{"say": "kitahara", "text": "But first tell me. Why do you run?"},
-		{"choice": "(Why do I run?)", "options": [
-			{"text": "\"For everyone back home.\"", "effects": {"resolve": 1},
-				"then": [{"show": [{"id": "oguri", "at": "left", "expr": "smile"}], "say": "kitahara", "text": "Good answer. Let's make them proud, then."}]},
-			{"text": "\"I just like running. I haven't thought past that.\"", "effects": {"trust_kitahara": 2},
-				"then": [{"say": "kitahara", "text": "Ha! Honest. I can work with honest."}]},
-			{"text": "\"...Sorry, can it wait? I need to eat.\"", "effects": {},
-				"then": [{"show": [{"id": "kitahara", "at": "right", "expr": "surprised"}], "say": "kitahara", "text": "...Sure. Lunch first. Then we talk."}]}
-		]},
-		{"hide": ["kitahara"], "show": [{"id": "march", "at": "right", "expr": "serious"}], "narrate": "Oguri joins Kitahara's team. Across the track, Fujimasa March watches her, arms crossed. She is not used to losing her place."},
-		{"hide": ["march", "oguri"], "narrate": "(Prototype note: the story's first race is the Gold Junior against March. Until that race is built, we jump ahead to the Fall Tenno Sho against Tamamo Cross.)"}
+		{
+			"bg": "regional_stands",
+			"look": "color",
+			"narrate": "A small regional race. In the stands, a young trainer watches the Japanese Derby on his phone instead of the track in front of him."
+		},
+		{
+			"if": "runs_completed >= 1",
+			"then": [
+				{
+					"narrate": "Something about the stands feels familiar, like a dream she can't place."
+				}
+			]
+		},
+		{
+			"if": "last_ending == cooked",
+			"then": [
+				{
+					"narrate": "A thin, cold feeling sits in her chest, as if she's already seen how this ends. She shakes it off."
+				}
+			]
+		},
+		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "center",
+					"expr": "sad"
+				}
+			],
+			"say": "kitahara",
+			"text": "Not one. Not a single star candidate out there."
+		},
+		{
+			"narrate": "Something white flashes past the fence. Fast. Much too fast for a field like this."
+		},
+		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "center",
+					"expr": "surprised"
+				}
+			],
+			"say": "kitahara",
+			"text": "...Who was that?"
+		},
+		{
+			"bg": "cafeteria",
+			"hide": [
+				"kitahara"
+			],
+			"narrate": "Kasamatsu academy. Oguri Cap's first week. The other girls whisper about her. She doesn't seem to notice."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"narrate": "Belno Light, another new student, has been keeping her distance. Then she sees the stack of empty trays."
+		},
+		{
+			"say": "belno",
+			"text": "You ate all of it? Every single tray?"
+		},
+		{
+			"say": "oguri",
+			"text": "Yes. Thank you for the meal."
+		},
+		{
+			"say": "belno",
+			"text": "...Who are you even talking to?"
+		},
+		{
+			"choice": "(How do I answer her?)",
+			"options": [
+				{
+					"text": "\"I'm Oguri Cap. Sorry if I startled you.\"",
+					"effects": {
+						"trust_belno": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "belno",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "belno",
+							"text": "Belno Light. You're kind of amazing, you know that?"
+						}
+					]
+				},
+				{
+					"text": "\"Was that too much? I wasn't sure.\"",
+					"effects": {
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "belno",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "belno",
+							"text": "Too much? That was the whole kitchen! ...I'm Belno, by the way."
+						}
+					]
+				},
+				{
+					"text": "\"I'm still hungry, actually.\"",
+					"effects": {},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "belno",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "belno",
+							"text": "Still?! Okay. Okay, I have to know you now."
+						}
+					]
+				}
+			]
+		},
+		{
+			"bg": "academy_track",
+			"hide": [
+				"belno"
+			],
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "A demonstration race for the academy. Trainers line the rail. Fujimasa March, the school's star, runs first."
+		},
+		{
+			"show": [
+				{
+					"id": "march",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "announcer",
+			"text": "Fujimasa March. Fifty point six seconds!"
+		},
+		{
+			"narrate": "The trainers murmur. Every one of them is impressed. All except one, who keeps watching the next runner."
+		},
+		{
+			"hide": [
+				"march"
+			],
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "surprised"
+				}
+			],
+			"narrate": "Just before the whistle, Oguri looks down. Someone has untied her shoes."
+		},
+		{
+			"say": "classmate",
+			"text": "(giggling) Good luck, country girl."
+		},
+		{
+			"choice": "(What do I do?)",
+			"options": [
+				{
+					"text": "Quietly retie them and run.",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "oguri",
+									"at": "center",
+									"expr": "serious"
+								}
+							],
+							"narrate": "She kneels, ties a double knot, and stands up as the whistle goes. A step behind. It doesn't matter."
+						}
+					]
+				},
+				{
+					"text": "Run anyway, laces loose.",
+					"effects": {
+						"resolve": 2,
+						"mood": -1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "oguri",
+									"at": "center",
+									"expr": "serious"
+								}
+							],
+							"narrate": "She doesn't even look down again. The laces whip around her ankles."
+						}
+					]
+				},
+				{
+					"text": "Ask the starter for a moment.",
+					"effects": {
+						"mood": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "oguri",
+									"at": "center",
+									"expr": "neutral"
+								}
+							],
+							"narrate": "The starter nods. The giggling stops. She ties them properly and takes her mark."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "She starts low, almost touching the ground. Then she passes them. All of them."
+		},
+		{
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				}
+			],
+			"say": "announcer",
+			"text": "Oguri Cap. Fifty-one point one seconds!"
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "kitahara",
+			"text": "That's her. The one who ran past the fence."
+		},
+		{
+			"look": "color",
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "Oguri Cap, right? You're a star candidate. Join my team."
+		},
+		{
+			"say": "kitahara",
+			"text": "But first tell me. Why do you run?"
+		},
+		{
+			"choice": "(Why do I run?)",
+			"options": [
+				{
+					"text": "\"For everyone back home.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "oguri",
+									"at": "left",
+									"expr": "smile"
+								}
+							],
+							"say": "kitahara",
+							"text": "Good answer. Let's make them proud, then."
+						}
+					]
+				},
+				{
+					"text": "\"I just like running. I haven't thought past that.\"",
+					"effects": {
+						"trust_kitahara": 2
+					},
+					"then": [
+						{
+							"say": "kitahara",
+							"text": "Ha! Honest. I can work with honest."
+						}
+					]
+				},
+				{
+					"text": "\"...Sorry, can it wait? I need to eat.\"",
+					"effects": {},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "surprised"
+								}
+							],
+							"say": "kitahara",
+							"text": "...Sure. Lunch first. Then we talk."
+						}
+					]
+				}
+			]
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"show": [
+				{
+					"id": "march",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"narrate": "Oguri joins Kitahara's team. Across the track, Fujimasa March watches her, arms crossed. She is not used to losing her place."
+		},
+		{
+			"hide": [
+				"march",
+				"oguri"
+			],
+			"narrate": "(Prototype note: the story's first race is the Gold Junior against March. Until that race is built, we jump ahead to the Fall Tenno Sho against Tamamo Cross.)"
+		}
 	]
 }

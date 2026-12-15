@@ -17,6 +17,14 @@
 			"narrate": "Kasamatsu, four days before the Gold Junior. Oguri is still angry about Kitahara's wager: win, and she transfers away from everyone here."
 		},
 		{
+			"if": "runs_completed >= 2",
+			"then": [
+				{
+					"narrate": "She has the strangest feeling that she's stood on this track before, hearing this exact voice."
+				}
+			]
+		},
+		{
 			"show": [
 				{
 					"id": "oguri",
