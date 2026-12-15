@@ -45,7 +45,7 @@
 		},
 		{
 			"say": "musaka",
-			"text": "(gruff) Tamamo never loses a head-on fight. Remember that."
+			"text": "Tamamo never loses a head-on fight. Remember that."
 		},
 		{
 			"say": "oguri",
@@ -166,7 +166,7 @@
 								}
 							],
 							"say": "tamamo",
-							"text": "Wha...? Uchi's tryin' ta be scary here, Anta! ...There's a takoyaki stand by gate two. Don't tell anyone I told ya."
+							"text": "Wha...? Uchi's tryin' ta be scary here, Anta! ...There's a takoyaki stand by gate two. Don't tell anyone Uchi told ya."
 						}
 					]
 				}

@@ -43,7 +43,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "(whispering) I got a good look at the visitors. One of them is Tamamo-style, but meaner. Her stride is wide, and she watches the outside rail constantly."
+			"text": "(whispering) I got a good look at the visitors. One of them runs Tamamo-style, but meaner. Wide stride, and she's always watching the outside rail."
 		},
 		{
 			"say": "oguri",
@@ -191,7 +191,7 @@
 		},
 		{
 			"say": "tamamo",
-			"text": "Not if I win first. Promise me ya won't lose to anyone else, though."
+			"text": "Not if Uchi wins first. Promise me ya won't lose to anyone else, though."
 		},
 		{
 			"say": "oguri",
@@ -246,7 +246,7 @@
 					"then": [
 						{
 							"say": "tamamo",
-							"text": "Yeah? So have I. Couldn't sleep either, huh?"
+							"text": "Yeah? Same here. Couldn't sleep either, huh?"
 						}
 					]
 				},
