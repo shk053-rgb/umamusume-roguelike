@@ -4,6 +4,10 @@ extends RefCounted
 ## flashing past everyone within reach. She may change plan and go early if
 ## Oguri pulls away ("react" in the race JSON is how likely that is).
 ## It gets the race passed in on each call (not stored) to avoid a reference loop.
+## Other rivals reuse this brain with a "style" in the race JSON's rival block ("tamamo"):
+## - "lightning" (default): Tamamo's White Lightning, with the freeze-frame cutscene.
+## - "kick": waits mid-pack, then kicks at fire_at with a strong finish. No cutscene, no pass-jump.
+## - "front_fade": goes out fast ("early" speed), then from fire_at fades by "fade" m/s each second.
 
 var c: Dictionary
 var state: String = "stalk" ## stalk -> cue -> fired
@@ -16,16 +20,22 @@ var react_at: float = -1.0
 var reacted: bool = false
 var early: float = 0.0
 var lead_at_fire: float = 0.0
+var style: String = "lightning"
+var fade_t: float = -1.0 ## front_fade: when she started to tire.
 
 
 func _init(s: RaceSim) -> void:
 	c = s.cfg.tamamo
+	style = c.get("style", "lightning")
 	luck = (s.rng.randf() * 2.0 - 1.0) * float(c.luck)
 	var jitter := (s.rng.randf() * 2.0 - 1.0) * float(c.jitter)
 	fire_at = float(c.fire_at) - float(s.cfg.mood) * float(c.mood_shift) + jitter
 
 
 func speed(sim: RaceSim) -> float:
+	if style == "front_fade":
+		var tired_for := sim.t - fade_t if fade_t >= 0.0 else 0.0
+		return maxf(float(c.floor), float(c.early) + luck - float(c.fade) * tired_for) + sin(sim.t * 0.7) * float(c.noise)
 	if state == "fired":
 		var resolve := sim.lanes.tam_resolve * float(sim.cfg.head_on.resolve)
 		var v: float = float(c.after) + luck + resolve - float(c.early_cost) * early - float(c.fade) * (sim.t - fired_t)
@@ -34,6 +44,11 @@ func speed(sim: RaceSim) -> float:
 
 
 func update(sim: RaceSim) -> void:
+	if style == "front_fade":
+		if fade_t < 0.0 and sim.tam.pos >= fire_at:
+			fade_t = sim.t
+			sim.events.append({"k": "cue"})
+		return
 	var gap := sim.me.pos - sim.tam.pos
 	if state == "stalk" and not react_rolled and sim.tam.pos > float(sim.cfg.length) * 0.4 \
 			and gap > float(c.reach) - float(c.react_margin):
@@ -62,6 +77,10 @@ func _go_early(sim: RaceSim) -> void:
 func _fire(sim: RaceSim) -> void:
 	state = "fired"
 	fired_t = sim.t
+	if style == "kick":
+		lead_at_fire = sim.me.pos - sim.tam.pos
+		sim.events.append({"k": "kick"})
+		return
 	var from := sim.tam.pos
 	var reach: float = from + float(c.reach) + (float(c.react_reach) if reacted else 0.0)
 	var passed: Array[RaceRunner] = []

@@ -49,17 +49,19 @@ func show_result(sim: RaceSim, data: Dictionary) -> void:
 	_won = win
 	_dominant = win and lengths >= float(Meta.endings.get("dominant_lengths", 3))
 	var lines: PackedStringArray = []
-	lines.append("YOU BEAT TAMAMO CROSS!" if win else "Tamamo wins. You finish %s." % RaceHud._ordinal(sim.place_of_me()))
+	var rival := sim.tam.display_name
+	lines.append("YOU WIN!" if win else "You finish %s." % RaceHud._ordinal(sim.place_of_me()))
 	lines.append("Margin: about %.1f lengths." % maxf(0.1, lengths))
 	if not win:
 		lines.append(str(data.tips[_tip(sim)]))
 	lines.append("")
 	lines.append("Oguri Cap:  " + ("(Again...) " if repeat else "") + str(talk.get("win_o", talk.o) if win else talk.o))
-	lines.append("Tamamo Cross:  \"" + str(data.win_tamamo if win else talk.t) + "\"")
+	lines.append(rival + ":  \"" + str(data.win_tamamo if win else talk.t) + "\"")
 	lines.append("")
 	var st := sim.stride.stats
 	lines.append("Strides: %d perfect, %d good, %d missed. Overtakes: %d. Drafting: %ds." % [st.perfect, st.good, st.miss, st.overtakes, roundi(st.drafted)])
-	lines.append("She struck around the %dm-to-go mark." % int(float(sim.cfg.length) - sim.ai.fire_at))
+	if sim.ai.style != "front_fade":
+		lines.append("%s struck around the %dm-to-go mark." % [sim.tam.short_name, int(float(sim.cfg.length) - sim.ai.fire_at)])
 	if sim.ai.reacted:
 		lines.append("She changed plan and went early this time.")
 	var chips: PackedStringArray = []

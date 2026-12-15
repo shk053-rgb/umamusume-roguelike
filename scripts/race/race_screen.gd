@@ -150,7 +150,7 @@ func _process(dt: float) -> void:
 			if count <= 0.0:
 				mode = "race"
 				view.racing = true
-				view.announce(data.announcer.start)
+				view.announce(RaceAnnouncer.fill(data.announcer.start, sim))
 				Audio.play("start_gun")
 				_flash("OPENING")
 		"race":
@@ -193,7 +193,7 @@ func _handle_events() -> void:
 				_say(lines.burst, 1.0)
 				Audio.play("burst")
 				view.shake = maxf(view.shake, 6.0)
-				view.announce(calls.burst)
+				view.announce(RaceAnnouncer.fill(calls.burst, sim))
 			"gap": Audio.play("gap")
 			"overtake":
 				Audio.play("overtake")
@@ -205,21 +205,25 @@ func _handle_events() -> void:
 				_say(lines.headon, 1.6)
 			"cue":
 				_say(lines.cue1, 1.1)
-				view.announce(calls.cue)
+				view.announce(RaceAnnouncer.fill(calls.fade if sim.ai.style == "front_fade" else calls.cue, sim))
 				get_tree().create_timer(1.1).timeout.connect(func() -> void:
 					if mode == "race": _say(lines.cue2, 1.6))
 			"notice":
 				view.glance = true
 				get_tree().create_timer(1.5).timeout.connect(func() -> void: view.glance = false)
 				_say(lines.notice, 1.6)
-				view.announce(calls.notice)
+				view.announce(RaceAnnouncer.fill(calls.notice, sim))
+			"kick":
+				_say(lines.get("kick", lines.cue2), 1.8)
+				view.announce(RaceAnnouncer.fill(calls.kick, sim))
+				view.shake = maxf(view.shake, 5.0)
 			"phase": _start_beat(int(e.n))
 			"fire":
 				mode = "cut"
 				dialogue.hide()
 				Audio.play("white_lightning")
 				view.shake = 16.0
-				view.announce(calls.fire)
+				view.announce(RaceAnnouncer.fill(calls.fire, sim))
 				cut.begin(e)
 	sim.events.clear()
 
@@ -255,7 +259,7 @@ func _finish() -> void:
 	sim.events.clear()
 	dialogue.hide()
 	var win := sim.me.fin < sim.tam.fin
-	view.announce(data.announcer.win if win else str(data.announcer.lose).format({"place": RaceHud._ordinal(sim.place_of_me())}))
+	view.announce(RaceAnnouncer.fill(data.announcer.win if win else data.announcer.lose, sim))
 	if win:
 		Audio.play("win")
 	results.show_result(sim, data)

@@ -118,13 +118,15 @@ func _draw_gap(w: float, font: Font) -> void:
 	_bars.draw_rect(Rect2(0, y, w, 14), Color(1, 1, 1, 0.08))
 	var gap := sim.me.pos - sim.tam.pos
 	var text := "she has struck"
-	if sim.ai.state != "fired":
+	if sim.ai.style != "lightning":
+		text = "ahead of her" if gap > 0.0 else "behind her"
+	elif sim.ai.state != "fired":
 		var x0: float = px.call(-span)
 		_bars.draw_rect(Rect2(x0, y, float(px.call(-reach)) - x0, 14), Color(1, 0.82, 0.25, 0.35))
 		text = "out of her reach" if gap > reach else "inside her reach"
 	_bars.draw_circle(Vector2(w * 0.5, y + 7), 6, GOLD)
 	_bars.draw_circle(Vector2(px.call(-gap), y + 7), 6, TAM)
-	_bars.draw_string(font, Vector2(0, y + 26), "Tamamo  %+.0fm   %s" % [-gap, text], HORIZONTAL_ALIGNMENT_CENTER, w, 12)
+	_bars.draw_string(font, Vector2(0, y + 26), "%s  %+.0fm   %s" % [sim.tam.short_name, -gap, text], HORIZONTAL_ALIGNMENT_CENTER, w, 12)
 
 
 static func _ordinal(n: int) -> String:

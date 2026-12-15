@@ -94,7 +94,7 @@ func step(dt: float) -> void:
 	lanes.update(self, dt)
 	_update_stamina(dt)
 	for u in runners:
-		u.v = speed_of(u)
+		u.v = speed_of(u) - float(uphill(u.pos).get("slow", 0.0))
 		if u == me and lanes.blocked:
 			u.v = minf(u.v, lanes.front.v + 0.4)
 		u.pos += u.v * dt
@@ -144,6 +144,7 @@ func _update_stamina(dt: float) -> void:
 		if held >= float(cfg.max_hold):
 			release_burst()
 	var drain: float = float(cfg.drain) + stride.mom * float(cfg.mom_drain)
+	drain += float(uphill(me.pos).get("drain", 0.0))
 	var loss := drain * (float(cfg.draft.save) if lanes.drafting else 1.0) * dt
 	if not holding and debt > 0.0:
 		var pay := minf(debt, float(cfg.pay_rate) * dt)
@@ -158,6 +159,12 @@ func _update_stamina(dt: float) -> void:
 		tired = true
 		holding = false
 		events.append({"k": "tired"})
+
+
+## The uphill stretch (tuning "uphill": from, to, slow, drain) if pos is on it, else {}.
+func uphill(pos: float) -> Dictionary:
+	var h: Dictionary = cfg.get("uphill", {})
+	return h if not h.is_empty() and pos >= float(h.from) and pos < float(h.to) else {}
 
 
 ## Runners sorted front to back.

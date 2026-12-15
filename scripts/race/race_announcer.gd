@@ -19,7 +19,7 @@ func update(sim: RaceSim) -> String:
 	var place := rank.find(sim.me) + 1
 	var to_go := float(sim.cfg.length) - sim.me.pos
 	var vars := {"place": RaceHud._ordinal(place), "where": _where(sim.me.lane), "leader": rank[0].display_name,
-		"tam_place": RaceHud._ordinal(rank.find(sim.tam) + 1)}
+		"tam_place": RaceHud._ordinal(rank.find(sim.tam) + 1), "rival": sim.tam.display_name}
 	var out := ""
 	if _last_place > 0 and place < _last_place and sim.t > 3.0:
 		out = lines.up
@@ -36,6 +36,11 @@ func update(sim: RaceSim) -> String:
 		_next_call = sim.t + 9.0
 		out = lines.status
 	return out.format(vars)
+
+
+## Fill in a fixed line ({rival}, {place}) for the screen.
+static func fill(line: String, sim: RaceSim) -> String:
+	return line.format({"rival": sim.tam.display_name, "place": RaceHud._ordinal(sim.place_of_me())})
 
 
 static func _where(lane: float) -> String:

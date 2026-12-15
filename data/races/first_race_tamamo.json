@@ -350,17 +350,19 @@
   "announcer": {
     "start": "And they're off!",
     "burst": "Oguri Cap kicks! She is going for it!",
-    "cue": "Tamamo Cross is stirring at the back...",
-    "notice": "Tamamo Cross has seen it! She is moving early!",
+    "cue": "{rival} is stirring at the back...",
+    "notice": "{rival} has seen it! She is moving early!",
     "fire": "HERE COMES TAMAMO CROSS! WHITE LIGHTNING!",
     "up": "Oguri Cap moves up to {place} {where}!",
     "down": "Oguri Cap is slipping back to {place}.",
     "f400": "400 to go! {leader} leads!",
     "f200_ahead": "200 to go! Oguri Cap holds on, but Tamamo's closing!",
-    "f200_behind": "200 to go! Tamamo Cross in front!",
-    "status": "{leader} leads. Oguri Cap {place}, Tamamo Cross waiting in {tam_place}.",
+    "f200_behind": "200 to go! {rival} in front!",
+    "status": "{leader} leads. Oguri Cap {place}, {rival} waiting in {tam_place}.",
     "win": "OGURI CAP! OGURI CAP BEATS TAMAMO CROSS!",
-    "lose": "Tamamo Cross wins it! Oguri Cap {place}."
+    "lose": "{rival} wins it! Oguri Cap {place}.",
+    "kick": "Here comes {rival}! She's kicking from the pack!",
+    "fade": "{rival} is tiring out front!"
   },
   "tips": {
     "few_taps": "You barely used STRIDE. Tapping on the beat is where your speed comes from.",

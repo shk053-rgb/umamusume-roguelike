@@ -74,6 +74,8 @@ func _drift(sim: RaceSim, u: RaceRunner, dt: float) -> void:
 
 
 func _head_on(sim: RaceSim, dt: float) -> void:
+	if sim.ai.style != "lightning":
+		return
 	var h: Dictionary = sim.cfg.head_on
 	var level := absf(sim.me.lane - sim.tam.lane) <= float(h.lanes) and absf(sim.me.pos - sim.tam.pos) < float(h.gap)
 	level_t = level_t + dt if sim.phase >= 1 and level else 0.0
