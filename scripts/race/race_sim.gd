@@ -8,6 +8,7 @@ var cfg: Dictionary
 var stride := RaceStride.new()
 var lanes := RaceLanes.new()
 var zone := RaceZone.new()
+var habits := RaceHabits.new()
 var rng := RandomNumberGenerator.new()
 var runners: Array[RaceRunner] = []
 var me: RaceRunner
@@ -126,6 +127,7 @@ func step(dt: float) -> void:
 	for i in stride.expire(cfg, t, tired):
 		events.append({"k": "stride", "grade": "miss", "combo": 0, "tapped": false})
 	lanes.update(self, dt)
+	habits.update(self, dt)
 	zone.update(self)
 	_update_stamina(dt)
 	for u in runners:
@@ -153,7 +155,7 @@ func speed_of(u: RaceRunner) -> float:
 		return ai.speed(self)
 	var f := u.filler
 	var v: float = f.v0 if u.pos / float(cfg.length) < float(f.at) else f.v1
-	return v + u.offset + sin(t * 0.5 + u.wobble) * 0.25
+	return habits.speed(self, u, v + u.offset + sin(t * 0.5 + u.wobble) * 0.25)
 
 
 func _my_speed() -> float:

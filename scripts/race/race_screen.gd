@@ -257,6 +257,10 @@ func _handle_events() -> void:
 					Audio.play("overrun")
 					view.pop("OVERRUN", Color("#ff8a80"), 22)
 			"gap": Audio.play("gap")
+			"habit":
+				var habit_lines: Dictionary = data.get("habit_lines", {})
+				if habit_lines.has(e.kind):
+					view.announce(str(habit_lines[e.kind]))
 			"overtake":
 				Audio.play("overtake")
 				view.pop("OVERTAKE!", Color("#7be07b"), 22)

@@ -14,6 +14,7 @@ var target_lane: float ## The lane she is moving towards.
 var pos: float = 0.0
 var fin: float = -1.0 ## Race time when she crossed the line, -1 if not yet.
 var filler: Dictionary = {} ## Speed plan for background runners (v0, v1, at).
+var habit: Dictionary = {} ## Named rival habit (see RaceHabits), {} if none.
 var wobble: float = 0.0
 var offset: float = 0.0
 var v: float = 0.0 ## Speed this step (m/s).
@@ -32,6 +33,7 @@ static func from_data(d: Dictionary) -> RaceRunner:
 	r.lane = float(d.lane)
 	r.target_lane = r.lane
 	r.pos = float(d.get("start", 0.0))
+	r.habit = d.get("habit", {})
 	if d.has("v0"):
 		r.filler = {"v0": d.v0, "v1": d.v1, "at": d.at}
 	return r
