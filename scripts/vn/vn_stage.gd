@@ -29,6 +29,36 @@ func set_bg(id: String) -> void:
 
 func _draw() -> void:
 	var bg: Dictionary = backgrounds.get(bg_id, {"top": "#203040", "bottom": "#101820", "label": ""})
+	var art := ArtLib.background(bg_id)
+	if art != null:
+		_draw_cover(art)
+	else:
+		_draw_placeholder_bg(bg)
+	var h := size.y * 0.66
+	for id: String in shown:
+		var c: Dictionary = characters.get(id, {})
+		var s: Dictionary = shown[id]
+		var at := Vector2(size.x * float(SLOTS.get(s.at, 0.5)), size.y - 40.0)
+		var dim := speaker != "" and speaker != id
+		var tex := ArtLib.character(id, s.expr)
+		if tex != null:
+			var th := size.y * float(ArtLib.config().get("char_height", 0.92))
+			var tw := th * tex.get_width() / tex.get_height()
+			draw_texture_rect(tex, Rect2(at.x - tw / 2.0, size.y - th, tw, th), false, Color(0.55, 0.55, 0.6) if dim else Color.WHITE)
+		else:
+			PortraitArt.draw(self, c, at, h, s.expr, dim)
+
+
+## Scale the picture to fill the screen, cropping the overflow (no stretching).
+func _draw_cover(tex: Texture2D) -> void:
+	var k := maxf(size.x / tex.get_width(), size.y / tex.get_height())
+	var src_w := size.x / k
+	var src_h := size.y / k
+	var src := Rect2((tex.get_width() - src_w) / 2.0, (tex.get_height() - src_h) / 2.0, src_w, src_h)
+	draw_texture_rect_region(tex, Rect2(Vector2.ZERO, size), src)
+
+
+func _draw_placeholder_bg(bg: Dictionary) -> void:
 	var top := Color(bg.top)
 	var bottom := Color(bg.bottom)
 	var bands := 24
@@ -37,9 +67,3 @@ func _draw() -> void:
 		draw_rect(r, top.lerp(bottom, float(i) / bands))
 	if bg.get("label", "") != "":
 		draw_string(ThemeDB.fallback_font, Vector2(16, 30), "[" + str(bg.label) + "]", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.5))
-	var h := size.y * 0.66
-	for id: String in shown:
-		var c: Dictionary = characters.get(id, {})
-		var s: Dictionary = shown[id]
-		var at := Vector2(size.x * float(SLOTS.get(s.at, 0.5)), size.y - 40.0)
-		PortraitArt.draw(self, c, at, h, s.expr, speaker != "" and speaker != id)
