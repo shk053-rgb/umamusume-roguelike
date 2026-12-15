@@ -1,0 +1,91 @@
+{
+	"_about": "Events for repeat players. 'unlock' uses the Gate format (data/scenes/README.md); the event only enters the pool when it is true. 'weight' = how many times it is put in the pool (default 1), so unlocked ones show up more often.",
+	"events": [
+		{
+			"id": "rematch_note",
+			"title": "A note under the door",
+			"text": "A folded paper, no name on it. Four words in sharp handwriting: 'Run properly this time.'",
+			"unlock": "runs_completed >= 1 and beat_tamamo_before",
+			"weight": 4,
+			"after_race": 0,
+			"options": [
+				{
+					"text": "Pin it above the bed.",
+					"result": "Tamamo wants you at your best. That cuts both ways.",
+					"effects": {
+						"trust_tamamo": 2,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Tear it up. Run your own race.",
+					"result": "Nobody tells Oguri how to run.",
+					"effects": {
+						"resolve": 2,
+						"trust_tamamo": -1
+					}
+				}
+			]
+		},
+		{
+			"id": "replay_of_last_time",
+			"title": "The replay",
+			"text": "Kasamatsu left last season's race on the clubhouse screen. Oguri stops in front of it.",
+			"unlock": "last_ending == cooked",
+			"weight": 4,
+			"after_race": 0,
+			"options": [
+				{
+					"text": "Watch it twice.",
+					"result": "It hurts. She notices where she lost her feet.",
+					"effects": {
+						"resolve": 2,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Turn it off.",
+					"result": "Not today. Today is a new race.",
+					"effects": {
+						"mood": 1,
+						"stamina": 3
+					}
+				}
+			]
+		},
+		{
+			"id": "veteran_warmup",
+			"title": "Old routine",
+			"text": "Kitahara hands over the warm-up sheet. 'You know this better than I do by now.'",
+			"unlock": "runs_completed >= 2",
+			"weight": 3,
+			"after_race": 0,
+			"options": [
+				{
+					"text": "Do it by the book.",
+					"result": "Boring. Exactly right.",
+					"effects": {
+						"resolve": 2,
+						"stamina": -1
+					}
+				},
+				{
+					"text": "Skip to the fun part.",
+					"result": "She feels strong. Maybe too strong.",
+					"effects": {
+						"stamina": 4,
+						"resolve": -1
+					}
+				},
+				{
+					"text": "Tell him to run it with you.",
+					"result": "Kitahara nearly cries. It helps.",
+					"effects": {
+						"trust_kitahara": 2,
+						"mood": 1
+					}
+				}
+			]
+		}
+	]
+}
