@@ -1,0 +1,138 @@
+{
+	"_about": "Race 1 tutorial prompts (Gold Junior vs March) for the PR 8 controls. Distances are sim metres (race is 800 m). Triggers: {at: metres}, or {event: name}. Events the race code needs to raise: race_start, first_beat, combo_3, march_leads, lane_free, draft_on, blocked, gap_flash, stamina_low, spurt_ready, spurt_used, spurt_ended, finish. 'pause': true freezes the race until the player does the shown action. 'recap' is the one-line version for later runs (veterans skip the rest). Prompts avoid words like Zone and White Lightning on purpose. Tamamo is not in this race, so her 45 m reach is shown as an unnamed 'danger zone' on the gap meter.",
+	"race": "gold_junior_march",
+	"first_run_only": true,
+	"controls": {
+		"stride": [
+			"Space"
+		],
+		"lane": [
+			"W",
+			"S",
+			"Up",
+			"Down"
+		],
+		"spurt": [
+			"J",
+			"Shift"
+		]
+	},
+	"prompts": [
+		{
+			"id": "stride",
+			"trigger": "{\"event\":\"race_start\"}",
+			"speaker": "Kitahara",
+			"line": "Tap SPACE on the beat. Right as the ring closes. Don't, uh, rush it.",
+			"hint": "SPACE: tap on the beat",
+			"pause": true,
+			"wait_for": "stride_tap",
+			"recap": "Tap SPACE on the beat."
+		},
+		{
+			"id": "combo",
+			"trigger": "{\"event\":\"combo_3\"}",
+			"speaker": "Belno",
+			"line": "Three in a row! Keep that rhythm and your speed builds!",
+			"hint": "Perfect taps build momentum",
+			"recap": "Keep tapping on the beat."
+		},
+		{
+			"id": "miss",
+			"trigger": "{\"at\":120}",
+			"speaker": "Kitahara",
+			"line": "If you miss a beat you lose a little speed. It's okay! Just find the rhythm again.",
+			"hint": "Misses cost speed",
+			"recap": "Misses cost speed."
+		},
+		{
+			"id": "march",
+			"trigger": "{\"event\":\"march_leads\"}",
+			"speaker": "Belno",
+			"line": "March is going out hard. That drains her. Let her.",
+			"hint": "March is fast early",
+			"recap": "March goes out fast."
+		},
+		{
+			"id": "lanes",
+			"trigger": "{\"at\":220}",
+			"speaker": "Kitahara",
+			"line": "W and S move you between lanes. Find some room.",
+			"hint": "W / S: change lane",
+			"recap": "W / S change lane."
+		},
+		{
+			"id": "draft",
+			"trigger": "{\"event\":\"draft_on\"}",
+			"speaker": "Belno",
+			"line": "Sit right behind a runner and you draft. Less wind, less stamina lost!",
+			"hint": "Draft: save stamina",
+			"recap": "Draft behind runners to save stamina."
+		},
+		{
+			"id": "blocked",
+			"trigger": "{\"event\":\"blocked\"}",
+			"speaker": "Kitahara",
+			"line": "Whoa, don't ride her heels, you'll get BLOCKED! Move out a lane!",
+			"hint": "BLOCKED: change lane",
+			"recap": "Don't sit on a runner's heels."
+		},
+		{
+			"id": "gap",
+			"trigger": "{\"event\":\"gap_flash\"}",
+			"speaker": "Belno",
+			"line": "There's a GAP! Go through it now, quick!",
+			"hint": "GAP: take it for a boost",
+			"recap": "Take flashing GAPs."
+		},
+		{
+			"id": "meter",
+			"trigger": "{\"at\":330}",
+			"speaker": "Belno",
+			"line": "The gap meter shows how far ahead of the field you are. The shaded part is the danger zone. Strong runners can reach you there.",
+			"hint": "Gap meter and danger zone",
+			"recap": "Stay clear of the danger zone."
+		},
+		{
+			"id": "stamina",
+			"trigger": "{\"event\":\"stamina_low\"}",
+			"speaker": "Kitahara",
+			"line": "Your stamina is in the red! Ease off, or you'll hit a wall.",
+			"hint": "Stamina: stay out of the red",
+			"recap": "Watch your stamina."
+		},
+		{
+			"id": "spurt_ready",
+			"trigger": "{\"event\":\"spurt_ready\"}",
+			"speaker": "Kitahara",
+			"line": "Now's a good time. Hold J or Shift to spurt!",
+			"hint": "Hold J / Shift: SPURT",
+			"recap": "Hold J or Shift to spurt."
+		},
+		{
+			"id": "spurt_cost",
+			"trigger": "{\"event\":\"spurt_ended\"}",
+			"speaker": "Belno",
+			"line": "That's the cost. You're slower for a moment. You only get one spurt per race, so make it count.",
+			"hint": "One spurt only",
+			"recap": "One spurt per race."
+		},
+		{
+			"id": "final",
+			"trigger": "{\"at\":700}",
+			"speaker": "Kitahara",
+			"line": "This is it! Run, Oguri!",
+			"hint": "Final stretch",
+			"recap": ""
+		}
+	],
+	"end": {
+		"win": {
+			"speaker": "Kitahara",
+			"line": "That's it. That's how you read a rival."
+		},
+		"lose": {
+			"speaker": "Belno",
+			"line": "She went out fast. Next time, wait for her to tire."
+		}
+	}
+}
