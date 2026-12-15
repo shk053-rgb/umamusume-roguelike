@@ -8,6 +8,8 @@
 ## How to play
 - **Space, Enter or a click** moves the story along. A first click finishes the line, a second moves on.
 - Pick choices with the mouse.
+- **Esc** (or P) pauses: Resume, Settings, Quit to title (Continue on the title screen picks the run back up). In story scenes **L**, the Log button or the mouse wheel up shows the backlog of past lines.
+- **Skip** (top right, next to Log) fast-forwards through lines you have read in earlier runs and stops at new lines and choices. **Auto** moves on by itself after a pause that depends on how long the line is.
 - In a race: **hold the HOLD TO BURST button (or Space)** and let go at the right time. Choices on the way change your stamina and timing.
 - After a race press **Continue the story**.
 - A full run is: opening, race 1 to race 5 with story scenes between them, then an ending, then an upgrade pick, then a new run.
@@ -31,6 +33,8 @@ Look at the **Output** panel at the bottom of Godot and copy any red lines to Og
 - `godot --headless --path . --script tools/meta_check.gd` checks endings and upgrades.
 - `godot --headless --path . --script tools/screens_check.gd` checks the title, endings gallery, end screen and Continue.
 - `godot --headless --path . --script tools/audio_check.gd` checks the sound layer and saved settings.
+- `godot --headless --path . --script tools/pause_check.gd` checks the pause menu and the story backlog.
+- `godot --headless --path . --script tools/vn_qol_check.gd` checks Skip and Auto.
 
 ## Web build (optional)
 `tools/build_web.sh /path/to/godot` exports to `build/web/` (needs the Godot 4.5 export templates installed). Then `cd build/web && python3 -m http.server 8060` and open http://localhost:8060. Output is not committed.
