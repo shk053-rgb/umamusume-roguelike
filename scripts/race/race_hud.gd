@@ -1,67 +1,130 @@
 class_name RaceHud
 extends HBoxContainer
-## Place, distance left, stamina bar (with the burst's unpaid cost striped red) and the burst button.
+## Bottom panel: place and distance, stamina (red = what the spurt still owes),
+## momentum, the gap to Tamamo with her reach zone, and the buttons.
 
+signal stride_pressed
 signal burst_down
 signal burst_up
+signal lane_pressed(dir: int)
+
+const GOLD := Color("#ffd23f")
+const BAD := Color("#ff6b5e")
+const OK := Color("#7be07b")
+const TAM := Color("#5fb4ff")
 
 var sim: RaceSim
 var _info := Label.new()
-var _bar := Control.new()
-var button := Button.new()
+var _note := Label.new()
+var _bars := Control.new()
+var spurt := Button.new()
 
 
 func _ready() -> void:
-	add_theme_constant_override("separation", 16)
+	add_theme_constant_override("separation", 12)
 	var left := VBoxContainer.new()
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(left)
-	_info.add_theme_font_size_override("font_size", 20)
+	_info.add_theme_font_size_override("font_size", 18)
 	left.add_child(_info)
-	_bar.custom_minimum_size = Vector2(0, 20)
-	_bar.draw.connect(_draw_bar)
-	left.add_child(_bar)
-	var note := Label.new()
-	note.text = "Stamina. The red part is what your burst will cost once you let go."
-	note.add_theme_font_size_override("font_size", 13)
-	note.modulate = Color(1, 1, 1, 0.7)
-	left.add_child(note)
-	button.text = "HOLD TO BURST\n(or Space)"
-	button.custom_minimum_size = Vector2(200, 76)
-	button.focus_mode = Control.FOCUS_NONE
-	button.button_down.connect(func() -> void: burst_down.emit())
-	button.button_up.connect(func() -> void: burst_up.emit())
-	add_child(button)
+	_bars.custom_minimum_size = Vector2(0, 72)
+	_bars.draw.connect(_draw_bars)
+	left.add_child(_bars)
+	_note.add_theme_font_size_override("font_size", 13)
+	left.add_child(_note)
+	var lanes := VBoxContainer.new()
+	add_child(lanes)
+	lanes.add_child(_button("▲", Vector2(60, 44), func() -> void: lane_pressed.emit(-1)))
+	lanes.add_child(_button("▼", Vector2(60, 44), func() -> void: lane_pressed.emit(1)))
+	add_child(_button("STRIDE\n(Space)", Vector2(150, 92), func() -> void: stride_pressed.emit()))
+	spurt.text = "HOLD\nSPURT (J)"
+	spurt.custom_minimum_size = Vector2(130, 92)
+	spurt.focus_mode = Control.FOCUS_NONE
+	spurt.button_down.connect(func() -> void: burst_down.emit())
+	spurt.button_up.connect(func() -> void: burst_up.emit())
+	add_child(spurt)
+
+
+func _button(text: String, min_size: Vector2, on_down: Callable) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = min_size
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 20)
+	b.button_down.connect(on_down)
+	return b
 
 
 func refresh(beat_open: bool) -> void:
 	if sim == null:
 		return
 	var to_go := maxi(0, ceili(float(sim.cfg.length) - sim.me.pos))
-	_info.text = "Place %s     %dm to go     %s" % [_ordinal(sim.place_of_me()), to_go, _state()]
-	button.disabled = sim.done or (sim.burst_used and not sim.holding and not beat_open)
-	_bar.queue_redraw()
+	var combo := "   combo x%d" % sim.stride.combo if sim.stride.combo >= 2 else ""
+	_info.text = "Place %s    %dm to go    %s%s" % [_ordinal(sim.place_of_me()), to_go, _state(), combo]
+	spurt.disabled = sim.done or (sim.burst_used and not sim.holding and not beat_open)
+	if sim.tired:
+		_set_note("Out of stamina", BAD)
+	elif sim.stamina < float(sim.cfg.low_at):
+		_set_note("Danger: low stamina, slowing down", BAD)
+	elif sim.lanes.drafting:
+		_set_note("Drafting: saving stamina", OK)
+	elif sim.lanes.blocked:
+		_set_note("Blocked! Change lanes", BAD)
+	else:
+		_set_note("Tap STRIDE with the click. Draft behind runners to save stamina.", Color(1, 1, 1, 0.6))
+	_bars.queue_redraw()
+
+
+func _set_note(t: String, c: Color) -> void:
+	_note.text = t
+	_note.modulate = c
 
 
 func _state() -> String:
-	if sim.tired:
-		return "Out of stamina"
 	if sim.holding:
-		return "Bursting %.1fs left%s" % [float(sim.cfg.max_hold) - sim.held, " (half power)" if sim.rattled else ""]
+		return "SPURT %.1fs left%s" % [float(sim.cfg.max_hold) - sim.held, " (half power)" if sim.rattled else ""]
 	if sim.rattled and not sim.burst_used:
-		return "Rattled: burst at half power"
-	return "Burst used" if sim.burst_used else "Burst ready"
+		return "Rattled: spurt at half power"
+	return "Spurt used" if sim.burst_used else "Spurt ready"
 
 
-func _draw_bar() -> void:
-	var w := _bar.size.x
-	var h := _bar.size.y
-	_bar.draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, 0.12))
-	var s := sim.stamina / 100.0 if sim else 1.0
-	var d := minf(sim.debt, sim.stamina) / 100.0 if sim else 0.0
-	var col := Color("#ff6b5e") if sim and sim.stamina < float(sim.cfg.low_at) else (Color("#ffd23f") if sim and sim.holding else Color("#d6dde4"))
-	_bar.draw_rect(Rect2(0, 0, w * (s - d), h), col)
-	_bar.draw_rect(Rect2(w * (s - d), 0, w * d, h), Color("#c0392b"))
+func _draw_bars() -> void:
+	var w := _bars.size.x
+	var font := ThemeDB.fallback_font
+	# stamina, with the danger zone marked
+	var s := sim.stamina / 100.0
+	var d := minf(sim.debt, sim.stamina) / 100.0
+	var low := float(sim.cfg.low_at) / 100.0
+	_bars.draw_rect(Rect2(0, 0, w, 16), Color(1, 1, 1, 0.12))
+	_bars.draw_rect(Rect2(0, 0, w * low, 16), Color(1, 0.3, 0.3, 0.18))
+	var col := BAD if sim.stamina < float(sim.cfg.low_at) else (GOLD if sim.holding else Color("#d6dde4"))
+	_bars.draw_rect(Rect2(0, 0, w * (s - d), 16), col)
+	_bars.draw_rect(Rect2(w * (s - d), 0, w * d, 16), Color("#c0392b"))
+	_bars.draw_string(font, Vector2(4, 13), "STAMINA", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color(0, 0, 0, 0.7))
+	# momentum
+	_bars.draw_rect(Rect2(0, 22, w, 10), Color(1, 1, 1, 0.12))
+	_bars.draw_rect(Rect2(0, 22, w * sim.stride.mom, 10), GOLD)
+	_bars.draw_string(font, Vector2(4, 31), "MOMENTUM", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0, 0, 0, 0.7))
+	_draw_gap(w, font)
+
+
+## Gap meter: Oguri in the middle, Tamamo left (behind) or right (ahead).
+## The gold zone is "out of her reach": be that far ahead when she strikes.
+func _draw_gap(w: float, font: Font) -> void:
+	var y := 40.0
+	var span := 70.0
+	var reach := float(sim.cfg.tamamo.reach)
+	var px := func(g: float) -> float: return w * (0.5 + clampf(g / span, -1.0, 1.0) * 0.5)
+	_bars.draw_rect(Rect2(0, y, w, 14), Color(1, 1, 1, 0.08))
+	var gap := sim.me.pos - sim.tam.pos
+	var text := "she has struck"
+	if sim.ai.state != "fired":
+		var x0: float = px.call(-span)
+		_bars.draw_rect(Rect2(x0, y, float(px.call(-reach)) - x0, 14), Color(1, 0.82, 0.25, 0.35))
+		text = "out of her reach" if gap > reach else "inside her reach"
+	_bars.draw_circle(Vector2(w * 0.5, y + 7), 6, GOLD)
+	_bars.draw_circle(Vector2(px.call(-gap), y + 7), 6, TAM)
+	_bars.draw_string(font, Vector2(0, y + 26), "Tamamo  %+.0fm   %s" % [-gap, text], HORIZONTAL_ALIGNMENT_CENTER, w, 12)
 
 
 static func _ordinal(n: int) -> String:

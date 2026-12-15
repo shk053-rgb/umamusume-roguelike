@@ -1,12 +1,15 @@
 extends Control
 ## First race vs Tamamo. Builds the screen and runs the flow:
 ## intro talk -> countdown -> Opening (2x speed) -> beat -> Middle -> beat -> Final stretch -> results.
+## Controls: STRIDE on the beat (Space/F/Enter or tap the track), lanes (W/S or arrows),
+## hold SPURT once (J or Shift).
 
 const REACT_LEVELS := [["Never (fixed timing)", 0.0], ["Sometimes (first race)", 0.25], ["Often", 0.5], ["Always (hard)", 1.0]]
 const STEP := 1.0 / 60.0
 
 var data: Dictionary
 var sim: RaceSim
+var caller: RaceAnnouncer
 var mode: String = "intro" ## intro, count, race, beat, cut, done
 var acc: float = 0.0
 var count: float = 0.0
@@ -14,7 +17,6 @@ var pressed: bool = false
 var line_timer: float = 0.0
 var overlay_timer: float = 0.0
 var beat_data: Dictionary = {}
-var cut: Dictionary = {}
 var _queue: Array = []
 var _queue_done: Callable
 
@@ -22,33 +24,59 @@ var view := RaceView.new()
 var dialogue := DialogueBox.new()
 var hud := RaceHud.new()
 var results := RaceResults.new()
+var sfx := RaceSfx.new()
+var cut := RaceCut.new()
 var react_pick := OptionButton.new()
 var mood := HSlider.new()
+var mute := Button.new()
 
 
 func _ready() -> void:
 	data = GameState.load_json("res://data/races/%s.json" % GameState.race_id)
 	RaceLayout.build(self)
+	add_child(sfx)
+	cut.finished.connect(_on_cut_done)
 	dialogue.advanced.connect(_next_line)
 	dialogue.chosen.connect(_on_chosen)
+	hud.stride_pressed.connect(_stride)
+	hud.lane_pressed.connect(_lane)
 	hud.burst_down.connect(_down)
 	hud.burst_up.connect(_up)
+	view.gui_input.connect(_on_view_input)
 	results.again.connect(start)
 	react_pick.item_selected.connect(func(_i: int) -> void: start())
 	mood.drag_ended.connect(func(_changed: bool) -> void: start())
+	mute.pressed.connect(func() -> void:
+		sfx.muted = not sfx.muted
+		mute.text = "Sound off" if sfx.muted else "Sound on")
+	_pick_story_difficulty()
 	start()
+
+
+## Use the run's difficulty setting (title screen) when the game has one.
+func _pick_story_difficulty() -> void:
+	if not GameState.has_method("react_chance"):
+		return
+	var chance: float = GameState.call("react_chance")
+	for i in REACT_LEVELS.size():
+		if is_equal_approx(REACT_LEVELS[i][1], chance):
+			react_pick.select(i)
 
 
 func start() -> void:
 	data.tuning.react = REACT_LEVELS[react_pick.selected][1]
 	data.tuning.mood = mood.value
 	sim = RaceSim.new(data, randi())
+	caller = RaceAnnouncer.new(data)
 	view.sim = sim
 	hud.sim = sim
+	cut.setup(self)
 	view.cam = 0.0
 	view.frozen = false
 	view.glance = false
+	view.racing = false
 	view.overlay = ""
+	view.call_text = ""
 	results.hide()
 	mode = "intro"
 	_play(data.intro, func() -> void:
@@ -57,15 +85,52 @@ func start() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventKey and e.keycode == KEY_SPACE and not e.echo:
-		_down() if e.pressed else _up()
+	if not e is InputEventKey or e.echo:
+		return
+	match e.keycode:
+		KEY_SPACE, KEY_F, KEY_ENTER:
+			if e.pressed:
+				_stride()
+		KEY_J, KEY_SHIFT:
+			_down() if e.pressed else _up()
+		KEY_W, KEY_UP:
+			if e.pressed:
+				_lane(-1)
+		KEY_S, KEY_DOWN:
+			if e.pressed:
+				_lane(1)
+
+
+func _on_view_input(e: InputEvent) -> void:
+	if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
+		_stride()
+
+
+func _stride() -> void:
+	if dialogue.waiting:
+		dialogue.tap()
+		return
+	if mode != "race":
+		return
+	var g := sim.tap_stride()
+	if g == "":
+		return
+	sfx.play_sfx(g)
+	var label := g.to_upper()
+	if g != "miss" and sim.stride.combo >= 4:
+		label += " x%d" % sim.stride.combo
+	var col := Color("#ff8a80") if g == "miss" else (Color("#ffd23f") if g == "perfect" else Color.WHITE)
+	view.pop(label, col, 20 if g == "perfect" else 16)
+
+
+func _lane(dir: int) -> void:
+	if mode == "race":
+		sim.move_lane(dir)
 
 
 func _down() -> void:
 	pressed = true
-	if dialogue.waiting:
-		dialogue.tap()
-	elif mode == "race":
+	if mode == "race":
 		sim.press_burst()
 
 
@@ -83,8 +148,11 @@ func _process(dt: float) -> void:
 			view.sub_lines = ["OPENING"]
 			if count <= 0.0:
 				mode = "race"
+				view.racing = true
+				view.announce(data.announcer.start)
 				_flash("OPENING")
 		"race":
+			var beat_before := floori(sim.t / float(sim.cfg.beat))
 			acc += dt * (2.0 if sim.phase == 0 else 1.0)
 			while acc >= STEP and mode == "race":
 				sim.step(STEP)
@@ -92,8 +160,17 @@ func _process(dt: float) -> void:
 				_handle_events()
 				if sim.done:
 					_finish()
+			if mode == "race":
+				if floori(sim.t / float(sim.cfg.beat)) > beat_before:
+					sfx.play_sfx("beat")
+				var call := caller.update(sim)
+				if call != "":
+					view.announce(call)
 		"cut":
-			_update_cut(dt)
+			cut.update(dt)
+	var p := clampf(sim.me.pos / float(sim.cfg.length), 0.0, 1.0)
+	var racing := mode == "race" or mode == "cut"
+	sfx.crowd = (0.06 + 0.24 * p * p + (0.08 if sim.ai.state == "fired" else 0.0)) if racing else 0.04
 	if line_timer > 0.0:
 		line_timer -= dt
 		if line_timer <= 0.0 and mode != "beat" and not dialogue.waiting:
@@ -107,26 +184,47 @@ func _process(dt: float) -> void:
 
 func _handle_events() -> void:
 	var lines: Dictionary = data.race_lines
+	var calls: Dictionary = data.announcer
 	for e: Dictionary in sim.events:
 		match e.k:
-			"burst": _say(lines.burst, 1.2)
+			"burst":
+				_say(lines.burst, 1.0)
+				sfx.play_sfx("spurt")
+				view.shake = maxf(view.shake, 6.0)
+				view.announce(calls.burst)
+			"gap": sfx.play_sfx("gap")
+			"overtake":
+				sfx.play_sfx("overtake")
+				view.pop("OVERTAKE!", Color("#7be07b"), 22)
+				view.shake = maxf(view.shake, 3.0)
 			"tired": _say(lines.tired, 2.0)
-			"boxed": _say(lines.boxed, 1.2)
-			"gap": _say(lines.gap, 1.0)
 			"headon":
 				view.head_on_t = 1.5
 				_say(lines.headon, 1.6)
 			"cue":
 				_say(lines.cue1, 1.1)
+				view.announce(calls.cue)
 				get_tree().create_timer(1.1).timeout.connect(func() -> void:
 					if mode == "race": _say(lines.cue2, 1.6))
 			"notice":
 				view.glance = true
 				get_tree().create_timer(1.5).timeout.connect(func() -> void: view.glance = false)
 				_say(lines.notice, 1.6)
+				view.announce(calls.notice)
 			"phase": _start_beat(int(e.n))
-			"fire": _start_cut(e)
+			"fire":
+				mode = "cut"
+				dialogue.hide()
+				sfx.play_sfx("lightning")
+				view.shake = 16.0
+				view.announce(calls.fire)
+				cut.begin(e)
 	sim.events.clear()
+
+
+func _on_cut_done(safe: bool) -> void:
+	mode = "race"
+	_say(data.race_lines.safe if safe else data.race_lines.passed, 2.3)
 
 
 func _start_beat(n: int) -> void:
@@ -143,40 +241,9 @@ func _on_chosen(key: String) -> void:
 	_flash(beat_data.name)
 
 
-func _start_cut(e: Dictionary) -> void:
-	mode = "cut"
-	dialogue.hide()
-	cut = e.duplicate()
-	cut.t = 0.0
-	cut.dur = 2.6 + 0.25 * e.passed.size()
-	sim.tam.pos = e.from
-	view.frozen = true
-	view.overlay = "WHITE LIGHTNING"
-
-
-func _update_cut(dt: float) -> void:
-	cut.t += dt
-	var k: float = cut.t / cut.dur
-	var ease := clampf((k - 0.25) / 0.55, 0.0, 1.0)
-	sim.tam.pos = lerpf(cut.from, cut.to, 1.0 - pow(1.0 - ease, 3.0))
-	var names: Array = cut.passed
-	var shown := clampi(int((k - 0.3) / 0.5 * names.size()) + 1, 0, names.size()) if k > 0.3 else 0
-	view.sub_lines = []
-	if shown > 0:
-		view.sub_lines.append("Passes " + ", ".join(names.slice(0, shown)))
-	if k > 0.8:
-		view.sub_lines.append("Oguri is out of her reach!" if cut.safe else "She flashed past Oguri. Burst at half power.")
-	if k >= 1.0:
-		sim.tam.pos = cut.to
-		view.frozen = false
-		view.overlay = ""
-		view.sub_lines = []
-		mode = "race"
-		_say(data.race_lines.safe if cut.safe else data.race_lines.passed, 2.3)
-
-
 func _finish() -> void:
 	mode = "done"
+	view.racing = false
 	sim.release_burst()
 	while sim.finish_order.size() < sim.runners.size() and sim.t < 200.0:
 		sim.done = false
@@ -184,6 +251,10 @@ func _finish() -> void:
 	sim.done = true
 	sim.events.clear()
 	dialogue.hide()
+	var win := sim.me.fin < sim.tam.fin
+	view.announce(data.announcer.win if win else str(data.announcer.lose).format({"place": RaceHud._ordinal(sim.place_of_me())}))
+	if win:
+		sfx.play_sfx("win")
 	results.show_result(sim, data)
 
 

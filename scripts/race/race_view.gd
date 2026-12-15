@@ -1,26 +1,53 @@
 class_name RaceView
 extends Control
-## Draws the track, distance poles, runners and the White Lightning cutscene overlay.
+## Draws the track, runners, the beat ring under Oguri, tags (DRAFTING, BLOCKED, GAP),
+## stride popups, speed lines, zoom and shake, the announcer strip and the cutscene.
+## Big centre text (overlay) and the popups are set by race_screen.gd.
 
 const TURF := Color("#2f7a3c")
 const TURF_B := Color("#358544")
 const STRIP_H := 56.0
+const GOLD := Color("#ffd23f")
+const GREEN := Color("#7be07b")
 
 var sim: RaceSim
 var cam: float = 0.0
+var zoom: float = 1.0
+var shake: float = 0.0 ## Pixels; fades out by itself.
 var frozen: bool = false ## True during the cutscene: only Tamamo moves.
-var overlay: String = "" ## Big text in the middle (countdown, phase names, WHITE LIGHTNING).
+var racing: bool = false ## Show the beat ring and gap arrow.
+var overlay: String = ""
 var sub_lines: PackedStringArray = []
-var glance: bool = false ## Show "!" over Tamamo when she changes plan.
-var head_on_t: float = 0.0 ## Seconds left to show HEAD-ON! over Tamamo.
+var glance: bool = false ## "!" over Tamamo when she changes plan.
+var head_on_t: float = 0.0
+var flash: float = 0.0 ## White flash strength (cutscene).
+var call_text: String = "" ## Announcer line in the top strip.
+var call_t: float = 0.0
+var pops: Array[Dictionary] = [] ## {txt, col, size, t}
+var _off := Vector2.ZERO ## Shake offset for this frame.
+
+
+func pop(txt: String, col: Color, fs: int = 18) -> void:
+	pops.append({"txt": txt, "col": col, "size": fs, "t": 0.0})
+
+
+func announce(txt: String) -> void:
+	call_text = txt
+	call_t = 0.0
 
 
 func _process(dt: float) -> void:
 	if sim == null:
 		return
 	head_on_t = maxf(0.0, head_on_t - dt)
-	var target := sim.tam.pos + 8.0 if frozen else sim.me.pos
-	cam += (target - cam) * (0.18 if frozen else 0.25)
+	call_t += dt
+	shake *= pow(0.88, dt * 60.0)
+	zoom += ((1.15 if sim.holding else 1.0) - zoom) * minf(1.0, dt * 3.6)
+	for p in pops:
+		p.t += dt
+	pops = pops.filter(func(p: Dictionary) -> bool: return p.t < 0.7)
+	var target := sim.tam.pos + 8.0 if frozen else sim.me.pos + 6.0
+	cam += (target - cam) * (0.18 if frozen else 0.3)
 	queue_redraw()
 
 
@@ -30,65 +57,131 @@ func _draw() -> void:
 	var w := size.x
 	var h := size.y
 	var length: float = sim.cfg.length
-	var ppm := maxf(5.0, w / 85.0)
+	var ppm := maxf(6.5, w / 80.0) * zoom
 	var font := ThemeDB.fallback_font
-	var to_x := func(m: float) -> float: return (m - cam) * ppm + w * 0.45
-	draw_rect(Rect2(0, 0, w, h), TURF)
-	var first := floorf((cam - w / ppm) / 10.0) * 10.0
-	var m := first
+	var now := Time.get_ticks_msec() / 1000.0
+	_off = Vector2(randf_range(-0.5, 0.5), randf_range(-0.5, 0.5)) * shake
+	draw_set_transform(_off)
+	var to_x := func(m: float) -> float: return (m - cam) * ppm + w * 0.4
+	var n_lanes: float = sim.cfg.lanes
+	var lane_h := (h - STRIP_H - 32.0) / n_lanes
+	var lane_y := func(l: float) -> float: return STRIP_H + 18.0 + lane_h * (l + 0.5)
+	draw_rect(Rect2(-20, -20, w + 40, h + 40), TURF)
+	var m := floorf((cam - w / ppm) / 10.0) * 10.0
 	while m < cam + w / ppm:
 		if int(m / 10.0) % 2 == 0:
 			draw_rect(Rect2(to_x.call(m), STRIP_H, 10.0 * ppm, h), TURF_B)
 		if int(m) % 100 == 0 and m > 0.0 and m <= length:
 			var x: float = to_x.call(m)
-			var label := "FINISH" if m == length else "%dm to go" % int(length - m)
-			draw_rect(Rect2(x - 2, STRIP_H + 8, 4 if m == length else 2, h), Color.WHITE if m == length else Color(1, 1, 1, 0.5))
-			draw_string(font, Vector2(x - 60, STRIP_H + 4), label, HORIZONTAL_ALIGNMENT_CENTER, 120, 14)
+			if m == length:
+				for yy in range(int(STRIP_H + 8), int(h - 6), 10):
+					draw_rect(Rect2(x - 4, yy, 8, 10), Color("#111") if (yy / 10) % 2 else Color.WHITE)
+			else:
+				draw_rect(Rect2(x - 1, STRIP_H + 8, 2, h), Color(1, 1, 1, 0.5))
 		m += 10.0
-	draw_rect(Rect2(0, STRIP_H + 4, w, 4), Color("#f4f4ee"))
-	draw_rect(Rect2(0, h - 6, w, 4), Color("#f4f4ee"))
-	_draw_strip(w, length)
-	var lane_h := (h - STRIP_H - 32.0) / 8.0
-	var s := maxf(2.4, lane_h * 0.125)
+	for l in range(1, int(n_lanes)):
+		var y: float = STRIP_H + 18.0 + lane_h * l
+		draw_line(Vector2(0, y), Vector2(w, y), Color(1, 1, 1, 0.07))
+	draw_rect(Rect2(-20, STRIP_H + 4, w + 40, 4), Color("#f4f4ee"))
+	draw_rect(Rect2(-20, h - 6, w + 40, 4), Color("#f4f4ee"))
+	_speed_lines(w, h, now)
+	draw_set_transform(Vector2.ZERO) # runners get the shake through their position
+	var s := maxf(2.4, lane_h * 0.16)
 	var order := sim.runners.duplicate()
 	order.sort_custom(func(a: RaceRunner, b: RaceRunner) -> bool: return a.lane < b.lane)
-	var t := Time.get_ticks_msec() / 1000.0
 	for u: RaceRunner in order:
 		var x: float = to_x.call(u.pos)
-		if x < -80.0 or x > w + 80.0:
-			continue
-		var y := STRIP_H + 18.0 + lane_h * (u.lane + 0.5)
-		var is_me := u == sim.me
-		var is_tam := u == sim.tam
-		var ph := 1.0 if frozen and not is_tam else t * 13.0 + u.lane * 1.7
-		if is_me or is_tam:
-			draw_set_transform(Vector2(x, y + 5.4 * s), 0.0, Vector2(1.0, 0.3))
-			draw_arc(Vector2.ZERO, 3.8 * s, 0, TAU, 32, Color("#ffd23f") if is_me else Color("#5fb4ff"), 3.0)
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		RunnerArt.draw(self, u, Vector2(x, y), s, ph, is_tam and sim.ai.state == "fired" and (frozen or sim.t - sim.ai.fired_t < 3.0))
-		var col := Color("#ffd23f") if is_me else (Color("#bfe2ff") if is_tam else Color(1, 1, 1, 0.85))
-		draw_string(font, Vector2(x - 70, y - 8.4 * s), u.short_name, HORIZONTAL_ALIGNMENT_CENTER, 140, 14, col)
-		if is_me and sim.lanes.boxed and sim.holding:
-			draw_string(font, Vector2(x - 70, y - 8.4 * s - 18), "BOXED IN", HORIZONTAL_ALIGNMENT_CENTER, 140, 15, Color("#ff8a80"))
-		if is_tam and head_on_t > 0.0:
-			draw_string(font, Vector2(x - 70, y - 8.4 * s - 18), "HEAD-ON!", HORIZONTAL_ALIGNMENT_CENTER, 140, 16, Color("#5fb4ff"))
-		if is_tam and glance:
-			draw_string(font, Vector2(x - 20, y - 11.0 * s), "!", HORIZONTAL_ALIGNMENT_CENTER, 40, 28, Color("#ffd23f"))
+		if x > -80.0 and x < w + 80.0:
+			_runner(u, Vector2(x, lane_y.call(u.lane)) + _off, s, lane_h, now, font)
+	draw_set_transform(Vector2.ZERO)
 	if frozen:
-		draw_rect(Rect2(0, 0, w, h), Color(0.04, 0.08, 0.16, 0.35))
+		draw_rect(Rect2(0, 0, w, h), Color(0.04, 0.08, 0.16, 0.4))
+	if flash > 0.0:
+		draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, flash))
+	_draw_strip(w, length, font)
 	if overlay != "":
-		var fs := int(minf(64.0, w / 12.0))
-		draw_string_outline(font, Vector2(0, h * 0.4), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, fs, 8, Color(0, 0, 0, 0.5))
-		draw_string(font, Vector2(0, h * 0.4), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, fs, Color("#ffe57a"))
+		var fs := minf(60.0, w / 9.0)
+		fs = minf(fs, fs * w * 0.9 / maxf(1.0, font.get_string_size(overlay, HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs)).x))
+		draw_string_outline(font, Vector2(0, h * 0.42), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, int(fs), 8, Color(0, 0, 0, 0.5))
+		draw_string(font, Vector2(0, h * 0.42), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, int(fs), Color("#ffe57a"))
 		for i in sub_lines.size():
-			draw_string(font, Vector2(0, h * 0.4 + 34 + i * 24), sub_lines[i], HORIZONTAL_ALIGNMENT_CENTER, w, 18)
+			draw_string(font, Vector2(0, h * 0.42 + 34 + i * 24), sub_lines[i], HORIZONTAL_ALIGNMENT_CENTER, w, 18)
 
 
-func _draw_strip(w: float, length: float) -> void:
+func _runner(u: RaceRunner, at: Vector2, s: float, lane_h: float, now: float, font: Font) -> void:
+	var is_me := u == sim.me
+	var is_tam := u == sim.tam
+	var ring := at + Vector2(0, 5.4 * s)
+	if is_me and racing:
+		var ph := fmod(sim.t / float(sim.cfg.beat), 1.0)
+		_ellipse(ring, 3.4 * s * (1.0 + (1.0 - ph) * 0.9), Color(1, 0.82, 0.25, 0.3 + 0.7 * ph), 2.0)
+		_ellipse(ring, 3.4 * s, GOLD, 3.0)
+		if sim.lanes.drafting:
+			for i in 3:
+				var xx := at.x + 2.0 * s + fmod(now * 160.0 + i * 20.0, 40.0)
+				var yy := at.y - 3.0 * s + i * 3.0 * s
+				draw_line(Vector2(xx, yy), Vector2(xx + 18, yy), Color(0.48, 0.88, 0.48, 0.7), 2.0)
+	elif is_tam:
+		_ellipse(ring, 3.4 * s, Color("#5fb4ff"), 2.5)
+	var struck := is_tam and sim.ai.state == "fired" and (frozen or sim.t - sim.ai.fired_t < 3.0)
+	if struck:
+		var pts := PackedVector2Array()
+		for i in 7:
+			pts.append(at + Vector2(-i * 16.0 - 10.0, -2.0 * s + (-7.0 if i % 2 else 7.0)))
+		draw_polyline(pts, Color(0.78, 0.92, 1.0, 0.9), 3.0)
+	var speed := 9.0 + sim.me.v * 0.35 if is_me else 13.0
+	var ph2 := 1.0 if frozen and not is_tam else now * speed + u.lane * 1.7
+	var length: float = sim.cfg.length
+	var lunge := 0.35 if is_me and u.pos > length - 25.0 and u.pos < length + 5.0 else 0.0
+	RunnerArt.draw(self, u, at, s, ph2, struck, lunge)
+	var col := GOLD if is_me else (Color("#bfe2ff") if is_tam else Color(1, 1, 1, 0.8))
+	var top := at.y - 8.2 * s
+	draw_string(font, Vector2(at.x - 70, top), u.short_name, HORIZONTAL_ALIGNMENT_CENTER, 140, 13 if is_me or is_tam else 11, col)
+	if is_me and sim.lanes.blocked:
+		draw_string(font, Vector2(at.x - 70, top - 15), "BLOCKED", HORIZONTAL_ALIGNMENT_CENTER, 140, 13, Color("#ff8a80"))
+	elif is_me and sim.lanes.drafting:
+		draw_string(font, Vector2(at.x - 70, top - 15), "DRAFTING", HORIZONTAL_ALIGNMENT_CENTER, 140, 13, GREEN)
+	if is_tam and head_on_t > 0.0:
+		draw_string(font, Vector2(at.x - 70, top - 15), "HEAD-ON!", HORIZONTAL_ALIGNMENT_CENTER, 140, 14, Color("#5fb4ff"))
+	if is_tam and glance:
+		draw_string(font, Vector2(at.x - 20, top - 18), "!", HORIZONTAL_ALIGNMENT_CENTER, 40, 26, GOLD)
+	if is_me and racing and sim.t < sim.lanes.gap_until:
+		var blink := int(now / 0.15) % 2 == 0
+		var arrow := "▲ GAP" if sim.lanes.gap_dir < 0 else "▼ GAP"
+		draw_string(font, Vector2(at.x + 6.0 * s, at.y + sim.lanes.gap_dir * lane_h), arrow, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, GREEN if blink else Color("#c8ffc8"))
+	if is_me:
+		for p in pops:
+			var a: float = 1.0 - p.t / 0.7
+			draw_string_outline(font, Vector2(at.x - 100, top - 34 - (1.0 - a) * 24), p.txt, HORIZONTAL_ALIGNMENT_CENTER, 200, p.size, 4, Color(0, 0, 0, 0.5 * a))
+			draw_string(font, Vector2(at.x - 100, top - 34 - (1.0 - a) * 24), p.txt, HORIZONTAL_ALIGNMENT_CENTER, 200, p.size, Color(p.col, a))
+
+
+func _ellipse(c: Vector2, r: float, col: Color, width: float) -> void:
+	draw_set_transform(c, 0.0, Vector2(1.0, 0.28))
+	draw_arc(Vector2.ZERO, r, 0, TAU, 32, col, width)
+	draw_set_transform(Vector2.ZERO)
+
+
+## White streaks that get thicker the faster Oguri runs.
+func _speed_lines(w: float, h: float, now: float) -> void:
+	var fast := maxf(0.0, sim.me.v - 16.0) / 5.0
+	if frozen or not racing or fast < 0.05:
+		return
+	for i in int(14.0 * fast + 3.0):
+		var y := STRIP_H + 12.0 + fmod(i * 97.0, h - STRIP_H - 20.0)
+		var x := (w + 200.0) - fmod(now * 1000.0 * (0.8 + fast) + i * 173.0, w + 400.0)
+		draw_line(Vector2(x, y), Vector2(x + 40.0 + 120.0 * fast, y), Color(1, 1, 1, minf(0.5, fast * 0.6)), 2.0)
+
+
+## Top strip: everyone's progress, plus the announcer's latest call.
+func _draw_strip(w: float, length: float, font: Font) -> void:
 	draw_rect(Rect2(0, 0, w, STRIP_H - 4), Color("#0f2a19"))
-	var y := STRIP_H * 0.45
+	var y := STRIP_H * 0.72
 	draw_rect(Rect2(16, y - 1, w - 32, 2), Color(1, 1, 1, 0.25))
 	for u in sim.runners:
-		var x := 16.0 + (w - 32.0) * minf(1.0, u.pos / length)
+		var x := 16.0 + (w - 32.0) * clampf(u.pos / length, 0.0, 1.0)
 		var big := u == sim.me or u == sim.tam
-		draw_circle(Vector2(x, y), 6.0 if big else 4.0, u.fit)
+		draw_circle(Vector2(x, y), 6.0 if big else 4.0, GOLD if u == sim.me else (Color("#5fb4ff") if u == sim.tam else Color(1, 1, 1, 0.5)))
+	var a := minf(1.0, 1.4 - call_t / 4.0)
+	if call_text != "" and a > 0.0:
+		draw_string(font, Vector2(0, y - 14), call_text, HORIZONTAL_ALIGNMENT_CENTER, w, 17, Color(1, 1, 1, a))
