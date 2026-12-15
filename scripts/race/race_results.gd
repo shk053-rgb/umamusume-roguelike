@@ -8,6 +8,7 @@ signal again
 const HISTORY_PATH := "user://race_history.json"
 
 var _label := Label.new()
+var _continue: Button
 var _won: bool = false
 var _dominant: bool = false
 
@@ -29,7 +30,8 @@ func _ready() -> void:
 	b.custom_minimum_size = Vector2(0, 48)
 	b.pressed.connect(func() -> void: again.emit())
 	v.add_child(b)
-	var c := Button.new()
+	_continue = Button.new()
+	var c := _continue
 	c.text = "Continue the story"
 	c.custom_minimum_size = Vector2(0, 48)
 	c.pressed.connect(func() -> void: GameState.finish_race(_won, _dominant))
@@ -70,6 +72,8 @@ func show_result(sim: RaceSim, data: Dictionary) -> void:
 	lines.append("Recent: " + " | ".join(chips))
 	_label.text = "\n".join(lines)
 	show()
+	if Controls.gamepad_connected():
+		_continue.grab_focus()
 
 
 ## Which tip to show after a loss (texts under "tips" in the race JSON).
