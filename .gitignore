@@ -25,3 +25,6 @@ export_credentials.cfg
 Thumbs.db
 .vscode/
 .idea/
+
+# Web build output (tools/build_web.sh)
+build/

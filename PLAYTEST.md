@@ -31,3 +31,6 @@ Look at the **Output** panel at the bottom of Godot and copy any red lines to Og
 - `godot --headless --path . --script tools/meta_check.gd` checks endings and upgrades.
 - `godot --headless --path . --script tools/screens_check.gd` checks the title, endings gallery, end screen and Continue.
 - `godot --headless --path . --script tools/audio_check.gd` checks the sound layer and saved settings.
+
+## Web build (optional)
+`tools/build_web.sh /path/to/godot` exports to `build/web/` (needs the Godot 4.5 export templates installed). Then `cd build/web && python3 -m http.server 8060` and open http://localhost:8060. Output is not committed.
