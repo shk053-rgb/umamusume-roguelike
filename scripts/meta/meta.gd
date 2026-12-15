@@ -195,6 +195,7 @@ func finish_run() -> void:
 	save["best_wins"] = maxi(int(save["best_wins"]), wins())
 	if not save["endings_seen"].has(e.get("scene", "")):
 		save["endings_seen"].append(e.get("scene", ""))
+		save["ending_first_run"][e.get("scene", "")] = int(save["runs"]) ## which run first got it, for the gallery
 	save["memory"].append({"ending": e.get("scene", ""), "line": e.get("memory", ""), "wins": wins()})
 	save["memory"] = save["memory"].slice(-3) ## keep only the last 3 runs
 	save["checkpoint"] = {} ## the run is over

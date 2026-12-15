@@ -62,6 +62,10 @@ func _go() -> void:
 	_collect(g, cards)
 	_check(cards.size() == 5, "gallery: 5 endings shown (got %d)" % cards.size())
 	_check(cards.filter(func(c: Control) -> bool: return c.open).size() == 1, "gallery: 1 unlocked, rest silhouettes")
+	var texts: Array[String] = []
+	_texts(g, texts)
+	_check(texts.any(func(t: String) -> bool: return t.begins_with("Win it all")), "gallery: locked ending shows its hint")
+	_check(not texts.any(func(t: String) -> bool: return t.begins_with("Take most of the season")), "gallery: seen ending hides its hint")
 	g.queue_free()
 	# end screen and event screen build without errors
 	m.results = {}
@@ -84,6 +88,13 @@ func _go() -> void:
 		FileAccess.open(SaveData.PATH, FileAccess.WRITE).store_string(backup)
 	print("%d problems" % _fails.size())
 	quit(1 if _fails.size() > 0 else 0)
+
+
+func _texts(n: Node, out: Array[String]) -> void:
+	if n is Label:
+		out.append((n as Label).text)
+	for c in n.get_children():
+		_texts(c, out)
 
 
 func _collect(n: Node, out: Array) -> void:
