@@ -181,11 +181,15 @@ func _run() -> void:
 ## Who picks the choices: the character with the most lines in this scene (Oguri usually,
 ## Tamamo in her interludes).
 func _main_speaker() -> String:
+	if GameState.scene_id.begins_with("tam_"): ## Tamamo's interludes are hers
+		return "tamamo"
 	var count := {}
 	for st: Dictionary in scene.steps:
 		var w: String = st.get("say", "")
 		if w != "":
 			count[w] = int(count.get(w, 0)) + 1
+	if count.has("oguri"): ## the player's own thoughts: choices are always Oguri's in her scenes
+		return "oguri"
 	var best := "oguri"
 	for w: String in count:
 		if int(count[w]) > int(count.get(best, 0)):
