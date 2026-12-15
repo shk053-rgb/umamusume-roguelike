@@ -81,7 +81,7 @@
 		},
 		{
 			"say": "musaka",
-			"text": "So you're the Kasamatsu girl. Name's Musaka. Kitahara's my nephew."
+			"text": "So ya're the Kasamatsu girl. Name's Musaka. Kitahara's my nephew."
 		},
 		{
 			"say": "oguri",
@@ -89,7 +89,7 @@
 		},
 		{
 			"say": "musaka",
-			"text": "Boy can't follow ya to the Central yet. License. So I'll look after ya, until he gets to the Central himself."
+			"text": "Boy can't follow ya to the Central yet. License. I'll look after ya till he gets there himself."
 		},
 		{
 			"say": "oguri",
@@ -184,7 +184,7 @@
 				}
 			],
 			"say": "musaka",
-			"text": "Hmph. Win the Mainichi Okan, kid, and ya get a race against Tamamo Cross in the Fall Tenno Sho. That's the only road I've got for ya."
+			"text": "Hmph. Win the Mainichi Okan, kid, and ya get Tamamo Cross in the Fall Tenno Sho. Only road I've got for ya."
 		},
 		{
 			"say": "oguri",
