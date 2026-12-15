@@ -42,6 +42,10 @@ func go_to(target: String) -> void:
 	var parts := target.split(":")
 	if parts[0] in ["scene", "race"]:
 		Meta.checkpoint(target)
+	if parts[0] == "scene" and not parts[1].begins_with("tam_"):
+		var interlude := Meta.interlude_before(target)
+		if interlude != "":
+			parts = PackedStringArray(["scene", interlude])
 	if parts[0] == "scene" and Meta.take_event_for(parts[1]):
 		Meta.next_after_event = target
 		parts = PackedStringArray(["event"])

@@ -80,6 +80,7 @@ func release_burst() -> void:
 ## Apply a story-beat choice (effects are listed under "choices" in the JSON).
 func choose(effects: Dictionary) -> void:
 	stamina = minf(100.0, stamina + float(effects.get("stamina", 0.0)))
+	me.pos += float(effects.get("distance", 0.0))
 	if effects.has("momentum"):
 		stride.mom = float(effects.momentum)
 	ai.cue_bonus += float(effects.get("cue_bonus", 0.0))

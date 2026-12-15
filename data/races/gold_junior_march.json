@@ -155,7 +155,8 @@
       "stamina": 6
     },
     "move": {
-      "momentum": 1
+      "distance": 8,
+      "stamina": -2
     },
     "watch": {
       "cue_bonus": 1.2

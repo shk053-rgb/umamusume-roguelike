@@ -10,7 +10,10 @@ const STEP := 1.0 / 60.0
 var data: Dictionary
 var sim: RaceSim
 var caller: RaceAnnouncer
-var mode: String = "intro" ## intro, count, race, beat, cut, done
+var mode: String = "intro" ## intro, count, race, beat, cut, panel, tut (paused by a tutorial prompt), done
+var race_id: String
+var tutorial: RaceTutorial
+var _fires_shown: bool = false
 var acc: float = 0.0
 var count: float = 0.0
 var pressed: bool = false
@@ -29,11 +32,21 @@ var cut := RaceCut.new()
 var react_pick := OptionButton.new()
 var mood := HSlider.new()
 var mute := Button.new()
+var bw := ColorRect.new() ## black-and-white manga look for freeze-frame panels
 
 
 func _ready() -> void:
 	data = GameState.load_json(GameState.race_path())
+	race_id = GameState.race_path().get_file().get_basename()
+	RaceExtras.apply(data, race_id)
 	RaceLayout.build(self)
+	bw.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bw.material = ShaderMaterial.new()
+	(bw.material as ShaderMaterial).shader = load("res://shaders/manga_bw.gdshader")
+	bw.hide()
+	view.add_child(bw)
+	view.move_child(bw, 0)
 	add_child(sfx)
 	cut.finished.connect(_on_cut_done)
 	dialogue.advanced.connect(_next_line)
@@ -69,6 +82,8 @@ func start() -> void:
 	data.tuning.mood = mood.value
 	sim = RaceSim.new(data, randi())
 	caller = RaceAnnouncer.new(data)
+	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
+	_fires_shown = false
 	view.sim = sim
 	hud.sim = sim
 	cut.setup(self)
@@ -111,6 +126,9 @@ func _stride() -> void:
 	if dialogue.waiting:
 		dialogue.tap()
 		return
+	if mode == "tut": ## the paused tutorial prompt waits for the first STRIDE tap
+		mode = "race"
+		dialogue.hide()
 	if mode != "race":
 		return
 	var g := sim.tap_stride()
@@ -168,6 +186,7 @@ func _process(dt: float) -> void:
 				var call := caller.update(sim)
 				if call != "":
 					view.announce(call)
+				_check_story_moments()
 		"cut":
 			cut.update(dt)
 	var p := clampf(sim.me.pos / float(sim.cfg.length), 0.0, 1.0)
@@ -214,9 +233,9 @@ func _handle_events() -> void:
 				_say(lines.notice, 1.6)
 				view.announce(RaceAnnouncer.fill(calls.notice, sim))
 			"kick":
-				_say(lines.get("kick", lines.cue2), 1.8)
 				view.announce(RaceAnnouncer.fill(calls.kick, sim))
 				view.shake = maxf(view.shake, 5.0)
+				_show_panels("fires", func() -> void: _say(lines.get("kick", lines.cue2), 1.8))
 			"phase": _start_beat(int(e.n))
 			"fire":
 				mode = "cut"
@@ -229,8 +248,44 @@ func _handle_events() -> void:
 
 
 func _on_cut_done(safe: bool) -> void:
-	mode = "race"
-	_say(data.race_lines.safe if safe else data.race_lines.passed, 2.3)
+	_show_panels("fires", func() -> void: _say(data.race_lines.safe if safe else data.race_lines.passed, 2.3))
+
+
+## Freeze the race and play cutscene panels for a moment, then carry on (then = what to do after).
+func _show_panels(moment: String, then: Callable) -> void:
+	_fires_shown = _fires_shown or moment == "fires"
+	var list := RaceExtras.panels(race_id, moment)
+	if list.is_empty():
+		if mode != "done":
+			mode = "race"
+		then.call()
+		return
+	var was_done := mode == "done"
+	mode = "panel"
+	view.overlay = ""
+	view.frozen = true
+	_play(list, func() -> void:
+		bw.hide()
+		view.frozen = false
+		mode = "done" if was_done else "race"
+		then.call())
+
+
+## March's fast start (her "fires" panels) and the race 1 tutorial prompts.
+func _check_story_moments() -> void:
+	if sim.ai.style == "front_fade" and not _fires_shown and sim.t > 3.0 and sim.ranking()[0] == sim.tam:
+		_show_panels("fires", func() -> void: pass)
+		return
+	var p := tutorial.update(sim) if tutorial else {}
+	if p.is_empty():
+		return
+	var text: String = p.line + ("\n[%s]" % p.hint if str(p.hint) != "" else "")
+	if p.pause:
+		mode = "tut"
+		view.overlay = ""
+		dialogue.say([p.speaker, text], false)
+	else:
+		_say([p.speaker, text], 3.2)
 
 
 func _start_beat(n: int) -> void:
@@ -258,11 +313,11 @@ func _finish() -> void:
 	sim.done = true
 	sim.events.clear()
 	dialogue.hide()
-	var win := sim.me.fin < sim.tam.fin
+	var win := sim.place_of_me() == 1
 	view.announce(RaceAnnouncer.fill(data.announcer.win if win else data.announcer.lose, sim))
 	if win:
 		Audio.play("win")
-	results.show_result(sim, data)
+	_show_panels("finish_win" if sim.place_of_me() == 1 else "finish_lose", func() -> void: results.show_result(sim, data))
 
 
 func _say(line: Array, secs: float) -> void:
@@ -290,4 +345,10 @@ func _next_line() -> void:
 			_queue_done = Callable()
 			d.call()
 		return
-	dialogue.say(_queue.pop_front(), true)
+	var item: Variant = _queue.pop_front()
+	if item is Dictionary: ## a cutscene panel: line plus colour or black-and-white look
+		bw.visible = item.bw
+		(bw.material as ShaderMaterial).set_shader_parameter("accent", item.accent)
+		dialogue.say(item.line, true)
+	else:
+		dialogue.say(item, true)

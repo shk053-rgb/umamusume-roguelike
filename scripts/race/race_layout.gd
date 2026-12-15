@@ -41,13 +41,13 @@ static func _top_bar(s: Control) -> HBoxContainer:
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 12)
 	var title := Label.new()
-	title.text = "%s: Oguri vs Tamamo" % s.data.title
+	title.text = "%s: Oguri vs %s" % [s.data.title, _rival_name(s.data)]
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.add_theme_font_size_override("font_size", 22)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(title)
-	bar.add_child(_label("Tamamo:"))
+	bar.add_child(_label("Rival reacts:"))
 	for lvl: Array in s.REACT_LEVELS:
 		s.react_pick.add_item(lvl[0])
 	s.react_pick.select(1)
@@ -71,3 +71,10 @@ static func _label(t: String) -> Label:
 	var l := Label.new()
 	l.text = t
 	return l
+
+
+static func _rival_name(data: Dictionary) -> String:
+	for r: Dictionary in data.runners:
+		if r.get("rival", false):
+			return str(r.get("short", r.name))
+	return "rival"

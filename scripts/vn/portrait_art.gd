@@ -7,8 +7,12 @@ const SKIN := Color("#f3d5c0")
 const INK := Color("#2a2a33")
 
 
+## Final art set names -> the faces this placeholder can draw (unknown names draw neutral).
+const PLACEHOLDER_FACE := {"smug": "smile", "shocked": "surprised", "determined": "serious", "crying": "sad"}
+
 ## at = bottom centre of the bust, h = height in pixels, expr = neutral/smile/surprised/sad/serious.
 static func draw(ci: CanvasItem, c: Dictionary, at: Vector2, h: float, expr: String, dim: bool) -> void:
+	expr = PLACEHOLDER_FACE.get(expr, expr) ## final-art names map onto the placeholder faces
 	var u := h / 10.0
 	var hair := Color(c.get("hair", "#444444"))
 	var fit := Color(c.get("outfit", "#555555"))

@@ -9,6 +9,7 @@ func _init() -> void:
 	var args := OS.get_cmdline_user_args()
 	var id: String = args[0] if args.size() > 0 else "first_race_tamamo"
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/races/%s.json" % id))
+	RaceExtras.apply(data, id)
 	print("%s (%d m in the sim)" % [id, int(data.tuning.length)])
 	for k: String in RaceBot.SKILLS:
 		var r := RaceBot.win_rate(data, k)

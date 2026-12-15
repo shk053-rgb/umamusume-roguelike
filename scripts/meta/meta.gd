@@ -7,7 +7,9 @@ const UPGRADES := "res://data/progression/upgrades.json"
 const ENDINGS := "res://data/endings.json"
 ## Events show up before these scenes (slot 0 first, slot 1 only if the run rolled two).
 const EVENT_SLOTS := {"r2_pre": 0, "r4_pre": 1}
-const EVENT_FILES := ["stamina", "trust", "mood"]
+const EVENT_FILES := ["stamina", "trust", "mood", "story"]
+## Tamamo-side interludes, unlocked after a finished run. Each plays before the scene in its "next".
+const INTERLUDES := ["tam_1", "tam_2", "tam_3", "tam_4"]
 
 var save: Dictionary = {}
 var upgrades: Array = [] ## from upgrades.json
@@ -68,12 +70,32 @@ func current_event() -> Dictionary:
 	return events[event_index] if event_index < events.size() else {}
 
 
+## Events for this run, one per slot. Slot n shows before EVENT_SLOTS' scenes, after that many
+## races are done (r2_pre: 1, r4_pre: 3); an event with "after_race" N needs N races done.
 func pick_events(count: int) -> Array:
 	var pool: Array = []
 	for f: String in EVENT_FILES:
 		pool.append_array(GameState.load_json("res://data/events/%s.json" % f).get("events", []))
 	pool.shuffle()
-	return pool.slice(0, count)
+	var picked: Array = []
+	for races_done: int in [1, 3].slice(0, count):
+		for e: Dictionary in pool:
+			if not picked.has(e) and int(e.get("after_race", 0)) <= races_done:
+				picked.append(e)
+				break
+	return picked
+
+
+## The Tamamo interlude to play before `target` ("scene:r2_pre"), or "" if none is due.
+func interlude_before(target: String) -> String:
+	for id: String in INTERLUDES:
+		if _shown.has(id):
+			continue
+		var d := GameState.load_json("res://data/scenes/%s.json" % id)
+		if str(d.get("next", "")) == target and Gate.check(str(d.get("unlock", "")), save):
+			_shown.append(id)
+			return id
+	return ""
 
 
 ## Apply the option the player picked for an event. Returns its result line.
@@ -91,6 +113,10 @@ func race_number(race_id: String) -> int:
 ## Call after each race. `dominant` = won by a wide margin.
 func record_race(race_id: String, won: bool, dominant: bool = false) -> void:
 	results[race_number(race_id)] = {"won": won, "dominant": won and dominant}
+	if won and race_number(race_id) == 3: ## remembered across runs, for "beat_tamamo_before" gates
+		save["flags"] = save.get("flags", {})
+		save["flags"]["beat_tamamo"] = true
+		SaveData.write(save)
 
 
 func won(n: int) -> bool:
@@ -150,7 +176,8 @@ func finish_run() -> void:
 		save["endings_seen"].append(e.get("scene", ""))
 	save["memory"].append({"ending": e.get("scene", ""), "line": e.get("memory", ""), "wins": wins()})
 	save["memory"] = save["memory"].slice(-3) ## keep only the last 3 runs
-	save["checkpoint"] = {} ## the run is over	SaveData.write(save)
+	save["checkpoint"] = {} ## the run is over
+	SaveData.write(save)
 
 
 ## Remember where the run is, so "Continue" on the title screen can pick it up.

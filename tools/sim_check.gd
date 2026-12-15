@@ -15,6 +15,7 @@ func _init() -> void:
 	print(head)
 	for id: String in RACES:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/races/%s.json" % id))
+		RaceExtras.apply(data, id)
 		var row := "%-20s" % id
 		for k: String in RaceBot.SKILLS:
 			row += "%8d%%" % RaceBot.win_rate(data, k).win

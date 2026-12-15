@@ -57,7 +57,7 @@
       "jitter": 25,
       "cue_secs": 2.4,
       "reach": 40,
-      "after": 20.7,
+      "after": 20.5,
       "fade": 0.25,
       "floor": 16.0,
       "luck": 0.6,
@@ -181,7 +181,8 @@
       "stamina": 6
     },
     "move": {
-      "momentum": 1
+      "distance": 8,
+      "stamina": -2
     },
     "watch": {
       "cue_bonus": 1.2

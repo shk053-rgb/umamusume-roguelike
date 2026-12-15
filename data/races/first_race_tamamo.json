@@ -188,6 +188,13 @@
     },
     "rhythm": {
       "power_bonus": 0.08
+    },
+    "pack": {
+      "stamina": 6
+    },
+    "move": {
+      "distance": 8,
+      "stamina": -2
     }
   },
   "intro": [

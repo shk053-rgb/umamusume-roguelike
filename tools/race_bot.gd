@@ -44,7 +44,8 @@ static func play(data: Dictionary, seed_value: int, sk: Dictionary) -> RaceSim:
 		for e: Dictionary in sim.events:
 			if e.k == "phase":
 				var opts: Array = data.beats[e.n - 1].options
-				sim.choose(data.choices[opts[0][0] if e.n == 1 else "rhythm"])
+				var keys: Array = opts.map(func(o: Array) -> String: return o[0])
+				sim.choose(data.choices[keys[0] if e.n == 1 or not keys.has("rhythm") else "rhythm"])
 		sim.events.clear()
 	return sim
 

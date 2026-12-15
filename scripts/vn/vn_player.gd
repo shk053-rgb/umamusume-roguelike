@@ -60,6 +60,10 @@ func _unhandled_input(e: InputEvent) -> void:
 func _run() -> void:
 	while not _queue.is_empty():
 		var step: Dictionary = _queue.pop_front()
+		if step.has("if"): ## gated lines: only when the story memory condition is true
+			if Gate.check(str(step["if"]), Meta.save):
+				_queue = (step.get("then", []) as Array) + _queue
+			continue
 		_apply_staging(step)
 		if step.has("say") or step.has("narrate"):
 			var who: String = step.get("say", "")
@@ -73,13 +77,29 @@ func _run() -> void:
 			var opts: Array = []
 			for i in _options.size():
 				opts.append([str(i), _options[i].text, ""])
-			stage.speaker = "oguri"
-			dialogue.ask([characters.oguri.name, step.choice], opts)
+			var who: String = step.get("speaker", scene.get("speaker", _main_speaker()))
+			stage.speaker = who
+			dialogue.ask([characters.get(who, {}).get("name", who.capitalize()), step.choice], opts)
 			return
 		if step.has("goto"):
 			GameState.go_to(step.goto)
 			return
 	GameState.go_to(scene.get("next", "race:first_race_tamamo"))
+
+
+## Who picks the choices: the character with the most lines in this scene (Oguri usually,
+## Tamamo in her interludes).
+func _main_speaker() -> String:
+	var count := {}
+	for st: Dictionary in scene.steps:
+		var w: String = st.get("say", "")
+		if w != "":
+			count[w] = int(count.get(w, 0)) + 1
+	var best := "oguri"
+	for w: String in count:
+		if int(count[w]) > int(count.get(best, 0)):
+			best = w
+	return best
 
 
 func _apply_staging(step: Dictionary) -> void:

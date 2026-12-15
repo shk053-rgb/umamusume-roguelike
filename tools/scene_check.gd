@@ -64,6 +64,8 @@ func _target_ok(t: String, where: String) -> void:
 			var w := "%s: race '%s' is not built yet" % [where, parts[1]]
 			if not warnings.has(w):
 				warnings.append(w)
+	elif parts[0] in ["ending", "end", "title", "event", "gallery", "settings"]:
+		pass ## meta screens (scripts/game_state.gd go_to)
 	else:
 		errors.append("%s: unknown target type '%s'" % [where, t])
 
