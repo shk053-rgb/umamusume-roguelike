@@ -3,7 +3,7 @@
 ## Open and play (about 5 minutes to set up)
 1. Install **Godot 4.5** (free, godotengine.org, "Download", the standard version, not .NET). It is one file, no installer: unzip and open it.
 2. In the Godot window, click **Import**, pick the `project.godot` file from this folder, then **Import & Edit**.
-3. Press **F5** (the play button, top right). The game starts at the opening scene.
+3. Press **F5** (the play button, top right). You get the title screen: **New Run**, **Continue** (picks up from the last story scene), **Endings** (gallery, locked ones are silhouettes), a button that cycles how often Tamamo reacts (Never/Sometimes/Often; the race does not use it yet) and **Quit**.
 
 ## How to play
 - **Space, Enter or a click** moves the story along. A first click finishes the line, a second moves on.
@@ -28,3 +28,4 @@ Look at the **Output** panel at the bottom of Godot and copy any red lines to Og
 ## Quick checks (optional, for helpers)
 - `godot --headless --path . --script tools/vn_check.gd` plays every story scene automatically.
 - `godot --headless --path . --script tools/meta_check.gd` checks endings and upgrades.
+- `godot --headless --path . --script tools/screens_check.gd` checks the title, endings gallery, end screen and Continue.

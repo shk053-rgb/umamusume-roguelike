@@ -26,6 +26,7 @@ func _ready() -> void:
 	endings = GameState.load_json(ENDINGS)
 	rng.randomize()
 	save = SaveData.load_save()
+	GameState.difficulty = save.get("difficulty", "sometimes")
 
 
 ## Call at the start of a run (GameState.start_run does).
@@ -149,7 +150,29 @@ func finish_run() -> void:
 		save["endings_seen"].append(e.get("scene", ""))
 	save["memory"].append({"ending": e.get("scene", ""), "line": e.get("memory", ""), "wins": wins()})
 	save["memory"] = save["memory"].slice(-3) ## keep only the last 3 runs
+	save["checkpoint"] = {} ## the run is over	SaveData.write(save)
+
+
+## Remember where the run is, so "Continue" on the title screen can pick it up.
+func checkpoint(target: String) -> void:
+	save["checkpoint"] = {"target": target, "stats": GameState.stats, "results": results,
+		"events": events, "shown": _shown}
 	SaveData.write(save)
+
+
+func has_checkpoint() -> bool:
+	return not save.get("checkpoint", {}).is_empty()
+
+
+func resume() -> void:
+	var c: Dictionary = save["checkpoint"]
+	GameState.stats = c["stats"]
+	events = c["events"]
+	_shown = c["shown"]
+	results = {}
+	for k: String in c["results"]: ## JSON turns the race numbers into text, turn them back
+		results[int(k)] = c["results"][k]
+	GameState.go_to(c["target"])
 
 
 func last_memory() -> String:

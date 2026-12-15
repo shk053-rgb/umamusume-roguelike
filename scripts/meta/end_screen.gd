@@ -33,6 +33,10 @@ func _show_offers() -> void:
 		b.text = "Start a new run"
 		b.pressed.connect(GameState.start_run)
 		_box.add_child(b)
+		var t := Button.new()
+		t.text = "Title screen"
+		t.pressed.connect(GameState.go_to.bind("title:"))
+		_box.add_child(t)
 		return
 	_label("Pick an upgrade (%d left):" % _picks_left, 22)
 	for u: Dictionary in offers:

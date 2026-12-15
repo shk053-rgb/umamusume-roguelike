@@ -1,6 +1,6 @@
 extends Control
-## Entry scene. Starts a new run: the opening story scene, then the first race.
+## Entry scene. Goes to the title screen.
 
 
 func _ready() -> void:
-	GameState.start_run()
+	GameState.go_to("title:")

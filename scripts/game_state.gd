@@ -8,6 +8,10 @@ var stats: Dictionary = {}
 var race_id: String = "first_race_tamamo" ## Which data/races/<id>.json the race screen loads.
 var test_mode: bool = false ## Tests set this so go_to() only records the target instead of changing scene.
 var last_target: String = ""
+## How reactive Tamamo is: "never", "sometimes" (default) or "often". Chosen on the title screen and
+## saved. The race reads react_chance() later; nothing in the race uses it yet.
+var difficulty: String = "sometimes"
+const REACT := {"never": 0.0, "sometimes": 0.25, "often": 0.5}
 var scene_id: String = "" ## Which data/scenes/<id>.json the VN screen plays.
 
 
@@ -15,6 +19,10 @@ func start_run() -> void:
 	stats = {"mood": 0, "resolve": 0}
 	Meta.begin_run()
 	go_to("scene:opening_kasamatsu")
+
+
+func react_chance() -> float:
+	return float(REACT.get(difficulty, 0.25))
 
 
 func add(effects: Dictionary) -> void:
@@ -32,6 +40,8 @@ func go_to(target: String) -> void:
 		last_target = target
 		return
 	var parts := target.split(":")
+	if parts[0] in ["scene", "race"]:
+		Meta.checkpoint(target)
 	if parts[0] == "scene" and Meta.take_event_for(parts[1]):
 		Meta.next_after_event = target
 		parts = PackedStringArray(["event"])
@@ -43,6 +53,10 @@ func go_to(target: String) -> void:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/race/race.tscn")
 	elif parts[0] == "event": ## set Meta.next_after_event first, it is where the event screen goes when done
 		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/event_screen.tscn")
+	elif parts[0] == "title":
+		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/title_screen.tscn")
+	elif parts[0] == "gallery":
+		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/gallery_screen.tscn")
 	elif parts[0] == "ending": ## "ending:pick" = the ending scene chosen from the run's results
 		go_to("scene:" + str(Meta.ending().get("scene", "ending_cooked")))
 	elif parts[0] == "end":
