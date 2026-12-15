@@ -88,6 +88,11 @@ func show_touch(pad: TouchPad) -> void:
 			(buttons[k] as Control).modulate = Color.WHITE
 
 
+## Screen rectangle of HUD card i (0 body, 1 spurt gauge, 2 place/gap); the tutorial points at it.
+func card_rect(i: int) -> Rect2:
+	return _cards[i].get_global_rect() if i < _cards.size() else Rect2()
+
+
 func _card(draw_fn: Callable) -> Control:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL

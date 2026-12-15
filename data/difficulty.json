@@ -1,0 +1,19 @@
+{
+	"_about": "Easy / Normal (Settings > Difficulty). Each mode changes a copy of every race's tuning: good_window and perfect_window = tap timing windows in seconds (a floor, never makes a race stricter), miss_loss_mult scales the speed lost per miss, sweet_widen adds seconds to both ends of the gold release window, rival_slower takes m/s off the rival's speeds, react = chance the rival reacts to you (0 = never), stamina adds starting stamina.",
+	"default": "normal",
+	"modes": {
+		"normal": {
+			"label": "Normal"
+		},
+		"easy": {
+			"label": "Easy",
+			"good_window": 0.2,
+			"perfect_window": 0.1,
+			"miss_loss_mult": 0.5,
+			"sweet_widen": 0.5,
+			"rival_slower": 0.35,
+			"react": 0.0,
+			"stamina": 10
+		}
+	}
+}

@@ -36,6 +36,8 @@ var cut := RaceCut.new()
 var react_pick := OptionButton.new()
 var mood := HSlider.new()
 var mute := Button.new()
+var coach := RaceCoach.new() ## tutorial highlights and coach bubbles
+var tut_wait: String = "" ## what the paused tutorial prompt waits for: stride, spurt or lane
 var bw := ColorRect.new() ## black-and-white manga look for freeze-frame panels
 
 
@@ -52,6 +54,8 @@ func _ready() -> void:
 	view.add_child(bw)
 	view.move_child(bw, 0)
 	add_child(sfx)
+	coach.screen = self
+	add_child(coach)
 	cut.finished.connect(_on_cut_done)
 	dialogue.advanced.connect(_next_line)
 	dialogue.chosen.connect(_on_chosen)
@@ -88,7 +92,9 @@ func start() -> void:
 	data.tuning.react = REACT_LEVELS[react_pick.selected][1]
 	data.tuning.mood = mood.value
 	var number: int = Meta.race_number(race_id)
-	sim = RaceSim.new(RaceMods.apply(data, Meta.mods(), number > 0 and Meta.zone_open(number)), randi())
+	sim = RaceSim.new(RaceDifficulty.apply(RaceMods.apply(data, Meta.mods(), number > 0 and Meta.zone_open(number))), randi())
+	coach.clear()
+	_dialogue_at_top(false)
 	caller = RaceAnnouncer.new(data, race_id)
 	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
 	_fires_shown = false
@@ -161,8 +167,9 @@ func _stride() -> void:
 		dialogue.tap()
 		return
 	if mode == "tut": ## the paused tutorial prompt waits for the first STRIDE tap
-		_resume()
-		dialogue.hide()
+		if tut_wait == "stride":
+			_end_tut()
+			sim.tap_stride()
 		return
 	if mode != "race":
 		return
@@ -177,13 +184,35 @@ func _resume() -> void:
 		Audio.sync_music("race", sim.t + float(sim.cfg.get("music_offset", 0.0)))
 
 
+## The player did what the paused tutorial prompt asked: carry on racing.
+func _end_tut() -> void:
+	_resume()
+	dialogue.hide()
+	coach.clear()
+	_dialogue_at_top(false)
+
+
+## Paused tutorial prompts move the dialogue box to the top of the track, so the highlighted
+## note ring / buttons at the bottom stay clear.
+func _dialogue_at_top(on: bool) -> void:
+	dialogue.anchor_top = 0.0 if on else 1.0
+	dialogue.anchor_bottom = 0.0 if on else 1.0
+	dialogue.offset_top = (RaceView.STRIP_H + 14.0) if on else (-150.0 - RaceHighway.HEIGHT)
+	dialogue.offset_bottom = (RaceView.STRIP_H + 124.0) if on else (-12.0 - RaceHighway.HEIGHT)
+	dialogue.grow_vertical = Control.GROW_DIRECTION_END if on else Control.GROW_DIRECTION_BEGIN
+
+
 func _lane(dir: int) -> void:
+	if mode == "tut" and tut_wait == "lane":
+		_end_tut()
 	if mode == "race":
 		sim.move_lane(dir)
 
 
 func _down() -> void:
 	pressed = true
+	if mode == "tut" and tut_wait == "spurt":
+		_end_tut()
 	if mode == "race":
 		sim.press_burst()
 
@@ -361,13 +390,19 @@ func _check_story_moments() -> void:
 	var p := tutorial.update(sim) if tutorial else {}
 	if p.is_empty():
 		return
-	var text: String = p.line + ("\n[%s]" % p.hint if str(p.hint) != "" else "")
 	if p.pause:
 		mode = "tut"
+		tut_wait = str(p.wait_for)
 		view.overlay = ""
-		dialogue.say([p.speaker, text], false)
+		dialogue.say([p.speaker, p.line], false)
+		_dialogue_at_top(true)
+		coach.focus(p.focus, p.caption, -1.0, p.demo)
 	else:
-		_say([p.speaker, text], 3.2)
+		coach.toast(p.speaker, p.hint if str(p.hint) != "" else p.line)
+		if p.get("urgent", false):
+			_flash(p.line)
+		if str(p.focus) != "":
+			coach.focus(p.focus, "", 2.5)
 
 
 func _start_beat(n: int) -> void:

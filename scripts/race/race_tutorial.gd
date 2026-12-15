@@ -1,22 +1,28 @@
 class_name RaceTutorial
 extends RefCounted
-## Race 1 coaching prompts from data/races/tutorial.json. A prompt fires once, on a distance
-## ({"at": metres}) or a race moment ({"event": name}). On a first run the full line shows
-## (the first STRIDE prompt pauses the race until you tap); after that only the short recap.
-## Moments it watches for: race_start, combo_3, march_leads, draft_on, blocked, gap_flash,
-## stamina_low, spurt_ready, spurt_ended.
+## Coaching prompts from data/races/tutorial.json ("races": {race id: [prompts]}), one mechanic
+## per race: race 1 teaches rhythm and the spurt, race 2 lanes. A prompt fires once, on a distance
+## ({"at": metres}) or a race moment ({"event": name}). On a first run the full prompt shows; a
+## "pause" prompt freezes the race until the player does "wait_for" (stride, spurt or lane), with
+## "focus" (ring, spurt, lanes, stride, stamina, gauge, place) highlighted on screen. Later runs
+## only get the short recap. {stride} {spurt} {lanes} become the right button names.
+## Moments: race_start, combo_3, first_miss, march_leads, draft_on, blocked, gap_flash,
+## stamina_low, spurt_ready, in_window, spurt_ended.
 
 var prompts: Array = []
 var veteran: bool = false
 var _done: Dictionary = {}
 var _quiet_until: float = 0.0
+var _quiet: float = 4.0 ## seconds between prompts, so there is time to read
 
 
 func _init(race_id: String, runs_done: int) -> void:
 	var t := RaceExtras._json("res://data/races/tutorial.json")
-	if t.get("race", "") != race_id:
-		return
-	prompts = t.get("prompts", [])
+	if t.has("races"):
+		prompts = t.races.get(race_id, [])
+	elif t.get("race", "") == race_id:
+		prompts = t.get("prompts", [])
+	_quiet = float(t.get("quiet_secs", 4.0))
 	veteran = runs_done > 0 and t.get("first_run_only", true)
 
 
@@ -26,11 +32,13 @@ func active() -> bool:
 
 ## The next prompt due now, or {} . Returned prompt: {speaker, line, hint, pause}.
 func update(sim: RaceSim) -> Dictionary:
-	if prompts.is_empty() or sim.t < _quiet_until:
+	if prompts.is_empty():
 		return {}
 	var moments := _moments(sim)
 	for p: Dictionary in prompts:
 		if _done.has(p.id):
+			continue
+		if sim.t < _quiet_until and not p.get("urgent", false):
 			continue
 		var trig: Dictionary = p.trigger
 		var due: bool = moments.has(trig.get("event", "-")) or (trig.has("at") and sim.me.pos >= float(trig.at))
@@ -39,10 +47,12 @@ func update(sim: RaceSim) -> Dictionary:
 		_done[p.id] = true
 		if veteran and str(p.get("recap", "")) == "":
 			continue
-		_quiet_until = sim.t + 2.5
+		_quiet_until = sim.t + _quiet
 		if veteran:
-			return {"speaker": p.speaker, "line": p.recap, "hint": "", "pause": false}
-		return {"speaker": p.speaker, "line": p.line, "hint": p.get("hint", ""), "pause": p.get("pause", false)}
+			return {"speaker": p.speaker, "line": Controls.fill(p.recap), "hint": "", "pause": false, "focus": ""}
+		return {"speaker": p.speaker, "line": Controls.fill(p.line), "hint": Controls.fill(p.get("hint", "")),
+			"pause": p.get("pause", false), "focus": p.get("focus", ""), "wait_for": p.get("wait_for", "stride"),
+			"demo": p.get("demo", ""), "caption": Controls.fill(p.get("caption", "")), "urgent": p.get("urgent", false)}
 	return {}
 
 
@@ -52,6 +62,10 @@ func _moments(sim: RaceSim) -> Array:
 		m.append("race_start")
 	if sim.stride.combo >= 3:
 		m.append("combo_3")
+	if int(sim.stride.stats.get("miss", 0)) > 0:
+		m.append("first_miss")
+	if sim.holding and sim.held >= float(sim.cfg.get("sweet", [4.5, 6.0])[0]):
+		m.append("in_window")
 	if sim.t > 3.0 and sim.ranking()[0] == sim.tam:
 		m.append("march_leads")
 	if sim.lanes.drafting:

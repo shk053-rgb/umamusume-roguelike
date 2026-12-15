@@ -24,6 +24,14 @@ func judge(grade: String) -> void:
 		_bursts.append({"g": grade, "t": 0.0})
 
 
+## Where the hit ring is on screen (the tutorial points at it).
+func ring_rect() -> Rect2:
+	var hx := minf(150.0, size.x * 0.14)
+	var ring := minf(24.0, size.y * 0.24)
+	var c := get_global_rect().position + Vector2(hx, size.y * 0.55)
+	return Rect2(c - Vector2(ring, ring), Vector2(ring, ring) * 2.0)
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE ## taps fall through to the track view (= STRIDE)
 	set_anchors_preset(Control.PRESET_BOTTOM_WIDE)

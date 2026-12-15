@@ -61,6 +61,22 @@ func _pad(action: String, button: int) -> void:
 	InputMap.action_add_event(action, e)
 
 
+## What to call an action's button in a tutorial line, for the device in use:
+## {stride}, {spurt}, {lanes} in data/races/tutorial.json become these.
+func prompt_name(action: String) -> String:
+	var names := {"stride": ["SPACE", "A", "STRIDE"], "spurt": ["J", "RT", "SPURT"], "lanes": ["W / S", "LB / RB", "UP / DN"]}
+	var row: Array = names.get(action, [action, action, action])
+	if touch_enabled():
+		return row[2]
+	return row[1] if gamepad_connected() else row[0]
+
+
+func fill(text: String) -> String:
+	for a: String in ["stride", "spurt", "lanes"]:
+		text = text.replace("{%s}" % a, prompt_name(a))
+	return text
+
+
 ## Touch buttons show on touch devices (setting "auto"), or always ("on") or never ("off").
 func touch_enabled() -> bool:
 	var mode: String = Audio.settings.get("touch", "auto")

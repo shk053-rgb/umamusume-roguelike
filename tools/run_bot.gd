@@ -77,6 +77,8 @@ func _race(s: Node) -> void:
 	if s.mode == "beat" and not s.dialogue.waiting and f % 20 == 0:
 		_press_first(s.dialogue)
 	if s.mode in ["race", "tut"]:
+		if s.mode == "tut" and s.tut_wait == "lane":
+			s._lane(-1)
 		if s.mode == "tut" or s.sim.t >= next_tap - 0.02:
 			s._stride()
 			next_tap = (roundi(s.sim.t / 0.5) + 1) * 0.5
