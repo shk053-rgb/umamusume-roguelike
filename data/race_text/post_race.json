@@ -1,0 +1,973 @@
+{
+	"_note": "Post-race comment bank for races 2 to 5. Keyed by race id, then by the burst_report() kind (never, gassed, early, late, short, rattled, good) plus the fun-pass mistakes missed_beats, boxed_in and no_draft. Each kind has 2 variants: Oguri's inner line 'o', a reply from the rival 'rival' and a supportive coach reply 'coach'. Use one per run; pick the other variant on repeat runs. Oguri lines come from the doc's post-race comment bank; replies are in each character's voice. Mostly game-only wording.",
+	"races": {
+		"mainichi_okan": {
+			"never": [
+				{
+					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You never used it? That's so weird, like, why?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Next time, just press it. Even if it's wrong."
+					}
+				},
+				{
+					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Ehh, you just ran? Seriously? Okay!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Next time, just press it. Even if it's wrong."
+					}
+				}
+			],
+			"gassed": [
+				{
+					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You blew it at the start! Ha! That's so you!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Pace is a skill. We'll work on it."
+					}
+				},
+				{
+					"o": "I went way too hard. My legs were gone before the last turn.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Wow, you were flying and then, like, poof!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Pace is a skill. We'll work on it."
+					}
+				}
+			],
+			"early": [
+				{
+					"o": "I thought I could hold on. My legs just stopped.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Too early, country girl. Everybody saw it coming!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice patience. Starting with lunch."
+					}
+				},
+				{
+					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You went way too soon! I was cackling!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice patience. Starting with lunch."
+					}
+				}
+			],
+			"late": [
+				{
+					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "I was already ahead! Try harder next time, okay?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Trust your gut. It's good."
+					}
+				},
+				{
+					"o": "She was already gone when I moved. I waited too long.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You were so slow to start, I almost felt bad!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Trust your gut. It's good."
+					}
+				}
+			],
+			"short": [
+				{
+					"o": "I let go too soon. One more breath and I'd have made it.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "So close! I almost felt bad winning!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "You're almost there. I'm sure of it!"
+					}
+				},
+				{
+					"o": "I stopped pushing a step too early. I can still feel it.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You quit a second too soon! I saw it!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "You're almost there. I'm sure of it!"
+					}
+				}
+			],
+			"rattled": [
+				{
+					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Ehh, did I scare you? I'm kind of a big deal!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That's okay. We'll build a bigger lead."
+					}
+				},
+				{
+					"o": "My body wouldn't answer. I asked too much of it.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You looked rattled! Don't be, I'm only talented."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That's okay. We'll build a bigger lead."
+					}
+				}
+			],
+			"good": [
+				{
+					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Okay, that was actually good! Don't tell anyone I said it!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That was great, Oguri! I mean it!"
+					}
+				},
+				{
+					"o": "I timed it right. I just ran out of track.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Okay, okay, fine, you're good. Annoyingly good."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That was great, Oguri! I mean it!"
+					}
+				}
+			],
+			"missed_beats": [
+				{
+					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Your rhythm was all over the place! Do you want to dance with me?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll drill the rhythm. Tap along with me."
+					}
+				},
+				{
+					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You kept stumbling! It was, like, adorable."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll drill the rhythm. Tap along with me."
+					}
+				}
+			],
+			"boxed_in": [
+				{
+					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You were so stuck! Next time, look for a gap, okay?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice finding gaps. Belno has drills."
+					}
+				},
+				{
+					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Pro tip: don't sit in the middle of the pack. Duh!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice finding gaps. Belno has drills."
+					}
+				}
+			],
+			"no_draft": [
+				{
+					"o": "I ran in the open the whole way. Every step cost me.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "You ran in the wind the whole time? That's so inefficient!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Drafting saves so much! I'll show you a clip."
+					}
+				},
+				{
+					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"rival": {
+						"speaker": "Norn Ace",
+						"line": "Why would you run out in the open? Come on!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Drafting saves so much! I'll show you a clip."
+					}
+				}
+			]
+		},
+		"first_race_tamamo": {
+			"never": [
+				{
+					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "You ran the whole thing without tryin'? Don't waste my time."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Next time, just press it. Even if it's wrong."
+					}
+				},
+				{
+					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Hmph. Ya didn't even use it? Disappointing."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Next time, just press it. Even if it's wrong."
+					}
+				}
+			],
+			"gassed": [
+				{
+					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ha! Blew it all at the start, huh? Pace yourself, rookie."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Pace is a skill. We'll work on it."
+					}
+				},
+				{
+					"o": "I went way too hard. My legs were gone before the last turn.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya ran out of gas. I could hear it from the back."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Pace is a skill. We'll work on it."
+					}
+				}
+			],
+			"early": [
+				{
+					"o": "I thought I could hold on. My legs just stopped.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Runnin' away that early? I just had to wait for you to get tired."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice patience. Starting with lunch."
+					}
+				},
+				{
+					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya went too early. I waited, and ya came back to me."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice patience. Starting with lunch."
+					}
+				}
+			],
+			"late": [
+				{
+					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Too slow! By the time ya moved, I was already past ya."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Trust your gut. It's good."
+					}
+				},
+				{
+					"o": "She was already gone when I moved. I waited too long.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya waited too long. I was already in front."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Trust your gut. It's good."
+					}
+				}
+			],
+			"short": [
+				{
+					"o": "I let go too soon. One more breath and I'd have made it.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Close. But close don't count."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "You're almost there. I'm sure of it!"
+					}
+				},
+				{
+					"o": "I stopped pushing a step too early. I can still feel it.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya let go too soon, Oguri. Not far enough."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "You're almost there. I'm sure of it!"
+					}
+				}
+			],
+			"rattled": [
+				{
+					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Thought ya could outrun me? Not with a lead that small."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That's okay. We'll build a bigger lead."
+					}
+				},
+				{
+					"o": "My body wouldn't answer. I asked too much of it.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Right on yer shoulder, wasn't I? That's what happens."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That's okay. We'll build a bigger lead."
+					}
+				}
+			],
+			"good": [
+				{
+					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "...Not bad. Ya actually made me work for that one."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That was great, Oguri! I mean it!"
+					}
+				},
+				{
+					"o": "I timed it right. I just ran out of track.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya timed it right. I just had a little more."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That was great, Oguri! I mean it!"
+					}
+				}
+			],
+			"missed_beats": [
+				{
+					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Yer rhythm was all over the place. Try listenin' to yer feet."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll drill the rhythm. Tap along with me."
+					}
+				},
+				{
+					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya kept missin' the beat. That's not how ya beat me."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll drill the rhythm. Tap along with me."
+					}
+				}
+			],
+			"boxed_in": [
+				{
+					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya got stuck in the pack. I never get stuck. Learn that."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice finding gaps. Belno has drills."
+					}
+				},
+				{
+					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Boxed in? Pfft. Find the gap, or make one."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice finding gaps. Belno has drills."
+					}
+				}
+			],
+			"no_draft": [
+				{
+					"o": "I ran in the open the whole way. Every step cost me.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya ran in the wind the whole time? That's just showin' off."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Drafting saves so much! I'll show you a clip."
+					}
+				},
+				{
+					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya never tucked in. Do ya like gettin' tired?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Drafting saves so much! I'll show you a clip."
+					}
+				}
+			]
+		},
+		"japan_cup": {
+			"never": [
+				{
+					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Oh, you didn't try? How refreshing. For me, I mean."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Next time, I'll plan the burst for you."
+					}
+				},
+				{
+					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Didn't even use it? How sweet. I'll take the win."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Next time, I'll plan the burst for you."
+					}
+				}
+			],
+			"gassed": [
+				{
+					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Oh dear, did you run out? I did warn you. I think."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "I measured your stamina. We can fix it."
+					}
+				},
+				{
+					"o": "I went way too hard. My legs were gone before the last turn.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You were so lively early on. Such a shame."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "I measured your stamina. We can fix it."
+					}
+				}
+			],
+			"early": [
+				{
+					"o": "I thought I could hold on. My legs just stopped.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You went early? I told Tamamo you would. She was less polite about it."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "We'll time it better. I'll chart it!"
+					}
+				},
+				{
+					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Too soon, darling. I waited. That's all it takes."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "We'll time it better. I'll chart it!"
+					}
+				}
+			],
+			"late": [
+				{
+					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You woke up a little late, didn't you?"
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Your timing needs one small change. I'll show you."
+					}
+				},
+				{
+					"o": "She was already gone when I moved. I waited too long.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "I'd already gone by the time you noticed me."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Your timing needs one small change. I'll show you."
+					}
+				}
+			],
+			"short": [
+				{
+					"o": "I let go too soon. One more breath and I'd have made it.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Oh, so close! Almost makes me nervous. Almost."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Hold it one more second. I'll mark where."
+					}
+				},
+				{
+					"o": "I stopped pushing a step too early. I can still feel it.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "A few more breaths and it would've been you. Almost."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Hold it one more second. I'll mark where."
+					}
+				}
+			],
+			"rattled": [
+				{
+					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Oh, did we startle you? How rude of us."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Keep a bigger lead and she can't catch you!"
+					}
+				},
+				{
+					"o": "My body wouldn't answer. I asked too much of it.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You looked awfully surprised when I came by."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Keep a bigger lead and she can't catch you!"
+					}
+				}
+			],
+			"good": [
+				{
+					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "That was a good run. Don't let it go to your head."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "That was a perfect run! I took notes!"
+					}
+				},
+				{
+					"o": "I timed it right. I just ran out of track.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Hm. You made it hard. I'll remember that."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "That was a perfect run! I took notes!"
+					}
+				}
+			],
+			"missed_beats": [
+				{
+					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Your timing was off today. A shame."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "I'll make a beat track. We'll rehearse!"
+					}
+				},
+				{
+					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You kept missing your footing. I almost felt bad."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "I'll make a beat track. We'll rehearse!"
+					}
+				}
+			],
+			"boxed_in": [
+				{
+					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You were so stuck, darling. We all saw it."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "I have a map of every gap. We'll practice!"
+					}
+				},
+				{
+					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Next time, don't sit where Michelle can elbow you."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "I have a map of every gap. We'll practice!"
+					}
+				}
+			],
+			"no_draft": [
+				{
+					"o": "I ran in the open the whole way. Every step cost me.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "You never hid behind anyone? Brave. Or foolish."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Try tucking in behind her. I drew the diagram!"
+					}
+				},
+				{
+					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"rival": {
+						"speaker": "Obey Your Master",
+						"line": "Running alone in this field? Bold."
+					},
+					"coach": {
+						"speaker": "Belno Light",
+						"line": "Try tucking in behind her. I drew the diagram!"
+					}
+				}
+			]
+		},
+		"arima_kinen": {
+			"never": [
+				{
+					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya didn't use it?! In THIS race? Ya serious?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Next time, just press it. Even if it's wrong."
+					}
+				},
+				{
+					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya came to the Arima without usin' it. What was that?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Next time, just press it. Even if it's wrong."
+					}
+				}
+			],
+			"gassed": [
+				{
+					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya burned it all on the hill. Ya shoulda waited."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Pace is a skill. We'll work on it."
+					}
+				},
+				{
+					"o": "I went way too hard. My legs were gone before the last turn.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya ran out right when it mattered. Hold back, Oguri."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Pace is a skill. We'll work on it."
+					}
+				}
+			],
+			"early": [
+				{
+					"o": "I thought I could hold on. My legs just stopped.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya went early and the hill finished the job. I know the feelin'."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice patience. Starting with lunch."
+					}
+				},
+				{
+					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya couldn't hold it. The hill's cruel like that."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice patience. Starting with lunch."
+					}
+				}
+			],
+			"late": [
+				{
+					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya started too late. By the hill, I was gone."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Trust your gut. It's good."
+					}
+				},
+				{
+					"o": "She was already gone when I moved. I waited too long.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya waited too long. This is my last race. Ya gotta go sooner."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Trust your gut. It's good."
+					}
+				}
+			],
+			"short": [
+				{
+					"o": "I let go too soon. One more breath and I'd have made it.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "So close. Don't make that face, okay?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "You're almost there. I'm sure of it!"
+					}
+				},
+				{
+					"o": "I stopped pushing a step too early. I can still feel it.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya let go right before the line. Learn from it."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "You're almost there. I'm sure of it!"
+					}
+				}
+			],
+			"rattled": [
+				{
+					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya looked shaken. Good. That's how ya know it's real."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That's okay. We'll build a bigger lead."
+					}
+				},
+				{
+					"o": "My body wouldn't answer. I asked too much of it.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "I was right on ya at the end, wasn't I?"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That's okay. We'll build a bigger lead."
+					}
+				}
+			],
+			"good": [
+				{
+					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "...Good race. That's how it should've ended."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That was great, Oguri! I mean it!"
+					}
+				},
+				{
+					"o": "I timed it right. I just ran out of track.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya ran it perfect. I just got there first."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "That was great, Oguri! I mean it!"
+					}
+				}
+			],
+			"missed_beats": [
+				{
+					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya lost the rhythm on the hill. Keep breathin', Oguri."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll drill the rhythm. Tap along with me."
+					}
+				},
+				{
+					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya kept missin' beats. This course doesn't forgive that."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll drill the rhythm. Tap along with me."
+					}
+				}
+			],
+			"boxed_in": [
+				{
+					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya got stuck in the pack? On my last race? Come on!"
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice finding gaps. Belno has drills."
+					}
+				},
+				{
+					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya were boxed in. Next time, go wide."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "We'll practice finding gaps. Belno has drills."
+					}
+				}
+			],
+			"no_draft": [
+				{
+					"o": "I ran in the open the whole way. Every step cost me.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya ran in the wind the whole way. That's stupid brave."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Drafting saves so much! I'll show you a clip."
+					}
+				},
+				{
+					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"rival": {
+						"speaker": "Tamamo Cross",
+						"line": "Ya never tucked in. Even I use the pack."
+					},
+					"coach": {
+						"speaker": "Kitahara",
+						"line": "Drafting saves so much! I'll show you a clip."
+					}
+				}
+			]
+		}
+	}
+}
