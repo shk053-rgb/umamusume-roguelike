@@ -20,11 +20,22 @@
 			"bg": "tok",
 			"look": "color",
 			"narrate": "Final stretch. Tamamo's white lightning splits the field, passing runner after runner.",
-			"cg": "tamamo_white_lightning"
+			"cg": "tamamo_white_lightning",
+			"fx": [
+				"flash",
+				"speed_lines"
+			]
 		},
 		{
 			"cg": "tenno_sho_head_on",
-			"narrate": "Head-on. Oguri's shoulder against Tamamo's. Neither of them gives an inch."
+			"narrate": "Head-on. Oguri's shoulder against Tamamo's. Neither of them gives an inch.",
+			"fx": [
+				"shake",
+				{
+					"name": "speed_lines",
+					"dur": 1.0
+				}
+			]
 		},
 		{
 			"look": "bw",

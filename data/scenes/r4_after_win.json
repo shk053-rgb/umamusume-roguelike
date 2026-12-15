@@ -28,7 +28,14 @@
 		},
 		{
 			"cg": "oguri_zone_flicker",
-			"narrate": "The noise drops away. For one breath the track is a tunnel, and Oguri is already inside it."
+			"narrate": "The noise drops away. For one breath the track is a tunnel, and Oguri is already inside it.",
+			"fx": [
+				"flash",
+				{
+					"name": "speed_lines",
+					"dur": 2.0
+				}
+			]
 		},
 		{
 			"look": "bw",

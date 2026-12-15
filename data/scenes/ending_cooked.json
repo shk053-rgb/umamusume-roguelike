@@ -23,7 +23,10 @@
 				}
 			],
 			"narrate": "Tamamo walks past. She doesn't look at Oguri. She doesn't even slow down.",
-			"cg": "ending_cooked"
+			"cg": "ending_cooked",
+			"fx": [
+				"slide"
+			]
 		},
 		{
 			"hide": [

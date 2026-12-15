@@ -27,7 +27,10 @@
 				}
 			],
 			"narrate": "A quiet evening. The colors seem to fade as they talk.",
-			"cg": "ending_lose_most"
+			"cg": "ending_lose_most",
+			"fx": [
+				"slide"
+			]
 		},
 		{
 			"say": "tamamo",

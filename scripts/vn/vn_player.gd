@@ -2,7 +2,7 @@ extends Control
 ## Plays a visual-novel scene from data/scenes/<GameState.scene_id>.json.
 ## Each step can set the background ("bg"), show a full-screen picture ("cg"), switch looks ("look": "color" or "bw"
 ## with an "accent" colour), show/hide characters, then say a line, offer a
-## choice, or jump somewhere ("goto"). See data/scenes/README.md for the format.
+## choice, or jump somewhere ("goto"). "fx" adds shake/flash/speed_lines/zoom/slide (see vn_fx.gd). See data/scenes/README.md for the format.
 
 var scene: Dictionary
 var characters: Dictionary
@@ -10,6 +10,7 @@ var _queue: Array = []
 var _options: Array = []
 
 var stage := VnStage.new()
+var fx := VnFx.new()
 var bw := ColorRect.new()
 var dialogue := DialogueBox.new()
 var stats_label := Label.new()
@@ -39,6 +40,12 @@ func _ready() -> void:
 
 func _build() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	clip_contents = true ## shake and slide must not draw outside the screen
+	var backdrop := ColorRect.new() ## shows in the gap while a panel slides in
+	backdrop.color = Color.BLACK
+	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(backdrop)
 	for n: Control in [stage, bw]:
 		n.set_anchors_preset(Control.PRESET_FULL_RECT)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -47,6 +54,9 @@ func _build() -> void:
 	mat.shader = load("res://shaders/manga_bw.gdshader")
 	bw.material = mat
 	bw.hide()
+	fx.stage = stage
+	fx.shaken = [stage, bw]
+	add_child(fx)
 	dialogue.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	dialogue.offset_left = 40
 	dialogue.offset_right = -40
@@ -125,6 +135,7 @@ func _unhandled_input(e: InputEvent) -> void:
 
 ## Runs steps until one needs the player (a line or a choice).
 func _run() -> void:
+	fx.finish() ## moving on snaps any running effect to its end
 	if _line_text != "": ## the player is moving past this line: remember they have read it
 		Meta.mark_seen(GameState.scene_id, _line_text)
 		_line_text = ""
@@ -190,6 +201,9 @@ func _apply_staging(step: Dictionary) -> void:
 		stage.hide_char(id)
 	for s: Dictionary in step.get("show", []):
 		stage.show_char(s.id, s.get("at", "center"), s.get("expr", "neutral"))
+	if step.has("fx"):
+		fx.enabled = not skip_on
+		fx.play(step.fx)
 
 
 func _on_chosen(key: String) -> void:

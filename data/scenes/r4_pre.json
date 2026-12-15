@@ -180,7 +180,14 @@
 		},
 		{
 			"say": "oguri",
-			"text": "I won't. ...I'll win this time."
+			"text": "I won't. ...I'll win this time.",
+			"fx": [
+				{
+					"name": "zoom",
+					"who": "oguri",
+					"amount": 1.25
+				}
+			]
 		},
 		{
 			"say": "tamamo",

@@ -27,7 +27,10 @@
 				}
 			],
 			"narrate": "A cold evening at Tokyo racecourse. The crowds are heading home.",
-			"cg": "ending_win_most"
+			"cg": "ending_win_most",
+			"fx": [
+				"slide"
+			]
 		},
 		{
 			"if": "runs_completed >= 3",

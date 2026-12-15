@@ -95,6 +95,14 @@ func _check_steps(id: String, steps: Array, bgs: Dictionary) -> void:
 				errors.append("%s: show of unknown character '%s'" % [id, sh.get("id", "")])
 			if not EXPRS.has(sh.get("expr", "neutral")):
 				errors.append("%s: unknown expression '%s'" % [id, sh.get("expr")])
+		if step.has("fx"):
+			var fxs: Array = step.fx if step.fx is Array else [step.fx]
+			for f: Variant in fxs:
+				var fname: String = str(f.get("name", "")) if f is Dictionary else str(f)
+				if not VnFx.KNOWN.has(fname):
+					errors.append("%s: unknown fx '%s'" % [id, fname])
+				elif fname == "zoom" and not (f is Dictionary and chars.has(f.get("who", ""))):
+					errors.append("%s: zoom fx needs 'who' = a known character" % id)
 		if step.has("say") or step.has("narrate"):
 			if str(step.get("text", step.get("narrate", ""))).strip_edges() == "":
 				errors.append("%s: empty line" % id)

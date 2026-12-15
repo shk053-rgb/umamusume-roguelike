@@ -36,7 +36,11 @@
 		},
 		{
 			"narrate": "The world stops. White lightning splits the field.",
-			"cg": "tamamo_white_lightning"
+			"cg": "tamamo_white_lightning",
+			"fx": [
+				"flash",
+				"speed_lines"
+			]
 		},
 		{
 			"say": "tamamo",
@@ -44,7 +48,10 @@
 		},
 		{
 			"say": "announcer",
-			"text": "White Lightning!"
+			"text": "White Lightning!",
+			"fx": [
+				"shake"
+			]
 		},
 		{
 			"look": "bw",

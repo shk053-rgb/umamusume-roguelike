@@ -46,7 +46,10 @@
 		},
 		{
 			"cg": "march_crying_after_race1",
-			"narrate": "March drops to her knees on the dirt, shoulders shaking. She doesn't hide her face."
+			"narrate": "March drops to her knees on the dirt, shoulders shaking. She doesn't hide her face.",
+			"fx": [
+				"shake"
+			]
 		},
 		{
 			"show": [
@@ -70,7 +73,14 @@
 		},
 		{
 			"say": "march",
-			"text": "I'm so weak, ain't I..."
+			"text": "I'm so weak, ain't I...",
+			"fx": [
+				{
+					"name": "zoom",
+					"who": "march",
+					"amount": 1.25
+				}
+			]
 		},
 		{
 			"choice": "(What do I say to March?)",
