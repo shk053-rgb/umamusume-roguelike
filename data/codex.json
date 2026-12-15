@@ -197,7 +197,7 @@
 			"track": "Tokyo",
 			"distance_m": 2000,
 			"surface": "turf",
-			"real_world_note": "The autumn Tenno Sho is run at Tokyo over 2000 metres on turf. In the story it is the first race against Tamamo and shows her White Lightning.",
+			"real_world_note": "The autumn Tenno Sho is run at Tokyo over 2000 metres on turf. In the story it is the first race against Tamamo and shows her White Lightning. In real life Tamamo Cross won the 1988 autumn Tenno Sho by just 0.2 seconds over Oguri Cap.",
 			"unlock": {
 				"scene": "r3_pre"
 			},
@@ -209,7 +209,7 @@
 			"track": "Tokyo",
 			"distance_m": 2400,
 			"surface": "turf",
-			"real_world_note": "Japan's international race, 2400 metres of turf at Tokyo.",
+			"real_world_note": "Japan's international race, 2400 metres of turf at Tokyo. The 1988 race was won by American outsider Pay the Butler over both gray stars. In 1989 Oguri Cap lost by a neck to Horlicks, whose 2:22.2 set a 2400 m world record.",
 			"unlock": {
 				"scene": "r4_pre"
 			},
@@ -221,7 +221,7 @@
 			"track": "Nakayama",
 			"distance_m": 2500,
 			"surface": "turf",
-			"real_world_note": "A fan-voted year-end grand prix at Nakayama with a short, steep uphill finish.",
+			"real_world_note": "A fan-voted year-end grand prix at Nakayama with a short, steep uphill finish. In real life Oguri Cap won the 1988 Arima Kinen by a half length, 0.1 seconds ahead of Tamamo Cross, whose last race it was. He won again in 1990.",
 			"unlock": {
 				"scene": "r5_pre"
 			},
