@@ -14,9 +14,11 @@ class Card extends Control:
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("#232634") if open else Color("#0d0e13"))
 		if open and art != null:
-			var s := minf(size.x / art.get_width(), size.y / art.get_height())
-			var sz := art.get_size() * s
-			draw_texture_rect(art, Rect2((size - sz) / 2.0, sz), false)
+			## fill the card and crop the sides (the CGs are wide, the cards tall)
+			var src_w := minf(art.get_width(), art.get_height() * size.x / size.y)
+			var src_h := minf(art.get_height(), src_w * size.y / size.x)
+			var src := Rect2((art.get_width() - src_w) / 2.0, (art.get_height() - src_h) / 2.0, src_w, src_h)
+			draw_texture_rect_region(art, Rect2(Vector2.ZERO, size), src)
 		else:
 			PortraitArt.draw(self, chars if open else SILHOUETTE, Vector2(size.x / 2.0, size.y), size.y * 0.9, "smile" if open else "neutral", false)
 		if not open:
