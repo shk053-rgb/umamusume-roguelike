@@ -13,6 +13,7 @@ config/features=PackedStringArray("4.5", "GL Compatibility")
 [autoload]
 
 GameState="*res://scripts/game_state.gd"
+Meta="*res://scripts/meta/meta.gd"
 
 [display]
 

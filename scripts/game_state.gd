@@ -11,6 +11,7 @@ var scene_id: String = "" ## Which data/scenes/<id>.json the VN screen plays.
 
 func start_run() -> void:
 	stats = {"mood": 0, "resolve": 0}
+	Meta.begin_run()
 	go_to("scene:opening_kasamatsu")
 
 
@@ -32,6 +33,10 @@ func go_to(target: String) -> void:
 	elif parts[0] == "race":
 		race_id = parts[1]
 		get_tree().change_scene_to_file.call_deferred("res://scenes/race/race.tscn")
+	elif parts[0] == "event": ## set Meta.next_after_event first, it is where the event screen goes when done
+		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/event_screen.tscn")
+	elif parts[0] == "end":
+		get_tree().change_scene_to_file.call_deferred("res://scenes/meta/end_screen.tscn")
 	else:
 		push_error("Unknown target: " + target)
 
