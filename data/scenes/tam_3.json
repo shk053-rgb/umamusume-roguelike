@@ -1,0 +1,104 @@
+{
+	"id": "tam_3",
+	"title": "Tamamo: After the Tenno Sho",
+	"unlock": "runs_completed >= 1",
+	"after": "r3_win / r3_lose",
+	"next": "scene:r4_pre",
+	"source_note": "Tamamo-side interlude, unlocked after a finished run. Each line has a 'src' tag: manga, recap, wiki or guess. The Zone, the cramp and the head-on rule are from recaps and Sam's manga pages; the dialogue with the old man is guessed.",
+	"backgrounds": {
+		"stands": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo stands, empty"
+		}
+	},
+	"steps": [
+		{
+			"bg": "stands",
+			"look": "color",
+			"narrate": "The stands are empty. Tamamo sits on the rail with a leg cramp she did not tell anyone about.",
+			"src": "recap"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "sad"
+				}
+			],
+			"say": "tamamo",
+			"text": "Tch... It was the Zone. Uchi barely felt her feet.",
+			"src": "recap"
+		},
+		{
+			"show": [
+				{
+					"id": "oldman",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "oldman",
+			"text": "You pushed past yourself again.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "Yeah. 'Cause the girl was right there. Right beside me. Uchi couldn't lose to her.",
+			"src": "manga"
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"narrate": "When someone lines up beside Tamamo, something wakes up in her. She never loses a head-on fight. She hates losing by nature.",
+			"src": "manga"
+		},
+		{
+			"say": "oldman",
+			"text": "And you're scared.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "...Eh?",
+			"src": "guess"
+		},
+		{
+			"say": "oldman",
+			"text": "She'd have caught you in another ten metres.",
+			"src": "guess"
+		},
+		{
+			"look": "color",
+			"narrate": "Tamamo is quiet for a long time. Then she grins.",
+			"src": "guess"
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "Good. Then Uchi's got a real rival. About time.",
+			"src": "guess"
+		}
+	]
+}

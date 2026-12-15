@@ -201,7 +201,7 @@
 					"then": [
 						{
 							"say": "oguri",
-							"text": "Thank you for the meal."
+							"text": "Thank you for the meal. Please save some for tomorrow."
 						},
 						{
 							"say": "belno",
@@ -223,6 +223,41 @@
 					]
 				}
 			]
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "musaka",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"narrate": "The night before. Musaka is waiting on the dorm steps, cane across his knees."
+		},
+		{
+			"say": "musaka",
+			"text": "Kitahara called. Says he's finally close to that license."
+		},
+		{
+			"say": "oguri",
+			"text": "That's wonderful!"
+		},
+		{
+			"say": "musaka",
+			"text": "Pah. Then my job's almost done. ...Don't make it easy on me. Run."
+		},
+		{
+			"say": "oguri",
+			"text": "Thank you for everything, trainer. Really."
+		},
+		{
+			"say": "musaka",
+			"text": "Ya already said that. Go to bed, kid."
 		},
 		{
 			"hide": [

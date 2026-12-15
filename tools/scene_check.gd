@@ -6,7 +6,7 @@ extends SceneTree
 ## Also follows the story from opening_kasamatsu and reports scenes nobody reaches.
 ## Exits with code 1 if any error is found. Missing race files are only warnings (not built yet).
 
-const EXPRS := ["neutral", "smile", "surprised", "sad", "serious"]
+const EXPRS := ["neutral", "smile", "surprised", "sad", "serious", "smug", "shocked", "determined", "crying"]
 const LOOKS := ["color", "bw"]
 
 var errors: Array = []
@@ -170,5 +170,5 @@ func _reachability() -> void:
 					seen[n2] = true
 					todo.append(n2)
 	for id3: String in scenes:
-		if not seen.has(id3) and not id3.begins_with("ending_"):
+		if not seen.has(id3) and not id3.begins_with("ending_") and not id3.begins_with("tam_"):
 			warnings.append("%s: not reachable from the opening or r1_pre" % id3)

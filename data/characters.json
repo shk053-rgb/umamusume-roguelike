@@ -9,12 +9,13 @@
 	},
 	"belno": {
 		"name": "Belno Light",
-		"hair": "#c58a4a",
+		"hair": "#7a4a2a",
 		"eyes": "#6a4a2a",
 		"outfit": "#e4e6ee",
 		"ears": true,
 		"long_hair": true,
-		"note": "colours are placeholders, not checked against the source"
+		"note": "Brown hair with a white streak, 'B' hair clips, cheerful. Colours are placeholders; confirmed from Sam's manga references.",
+		"streak": "#ffffff"
 	},
 	"march": {
 		"name": "Fujimasa March",
@@ -23,15 +24,18 @@
 		"outfit": "#e4e6ee",
 		"ears": true,
 		"long_hair": true,
-		"note": "colours are placeholders, not checked against the source"
+		"note": "Fujimasa March, Kasamatsu rival. Cold, with a cruel streak; cries in defeat ('I'm so weak, ain't I...'). Trainer: Shibasaki. Colours are placeholders until checked against the manga.",
+		"trainer": "shibasaki"
 	},
 	"kitahara": {
 		"name": "Kitahara",
 		"hair": "#2b2522",
 		"eyes": "#3a2a20",
-		"outfit": "#5b5e66",
+		"outfit": "#33405a",
 		"ears": false,
-		"long_hair": false
+		"long_hair": false,
+		"cap": true,
+		"note": "Wears a cap and a blazer."
 	},
 	"announcer": {
 		"name": "Announcer"
@@ -49,12 +53,13 @@
 	},
 	"musaka": {
 		"name": "Musaka",
-		"hair": "#6a4a8a",
-		"eyes": "#3a2a50",
-		"outfit": "#33384a",
-		"ears": true,
-		"long_hair": true,
-		"note": "placeholder colours, not checked"
+		"hair": "#b8b8b8",
+		"eyes": "#2a2a30",
+		"outfit": "#e0883a",
+		"ears": false,
+		"long_hair": false,
+		"note": "Genjiro Musaka: an old man, Kitahara's uncle, who becomes Oguri's trainer when she moves to the Central (Kitahara can't follow yet; Musaka looks after her 'until you come to the Central'). Straw hat, round sunglasses, loud aloha shirt, cane. Gruff but kind. He is a trainer, never a runner. Colours are placeholders.",
+		"role": "trainer"
 	},
 	"dicta": {
 		"name": "Dicta Striker",
@@ -70,11 +75,48 @@
 	},
 	"norn": {
 		"name": "Norn Ace",
-		"hair": "#e8b84a",
+		"hair": "#b8845a",
 		"eyes": "#b05a8a",
-		"outfit": "#e4e6ee",
+		"outfit": "#c9c2b4",
 		"ears": true,
 		"long_hair": true,
-		"note": "placeholder colours, not checked"
+		"note": "Norn Ace (from Sam's reference): wavy side ponytail with a black bow, bangs hiding one eye, oversized cardigan sliding off one shoulder over a white shirt, pleated skirt with black stripes, thigh-highs and loafers. Chatty and confident, open-mouth grin; insecure under the surface. Colours are placeholders (the art is black and white).",
+		"look": "wavy side ponytail, black bow, one eye hidden by bangs, oversized cardigan"
+	},
+	"shibasaki": {
+		"name": "Shibasaki",
+		"hair": "#3a3a40",
+		"eyes": "#2a2a30",
+		"outfit": "#4a4e58",
+		"ears": false,
+		"long_hair": false,
+		"note": "March's trainer. Look is a placeholder."
+	},
+	"obey_your_master": {
+		"name": "Obey Your Master",
+		"hair": "#7a2a3a",
+		"eyes": "#3a2a40",
+		"outfit": "#6a2a6a",
+		"ears": true,
+		"long_hair": true,
+		"note": "Overseas runner. Plays psychological games before the race (fake friendliness, then a jab at Tamamo's mood) and surges into the lead with 200 m left. Colours and look are placeholders."
+	},
+	"mom": {
+		"name": "Mom",
+		"hair": "#8a6a52",
+		"eyes": "#4a3a30",
+		"outfit": "#c9b090",
+		"ears": false,
+		"long_hair": true,
+		"note": "Tamamo's mother (manga: massaged her legs daily; bad knee). Look is a placeholder."
+	},
+	"oldman": {
+		"name": "Old Trainer",
+		"hair": "#c8c8c8",
+		"eyes": "#3a3a40",
+		"outfit": "#5a5e68",
+		"ears": false,
+		"long_hair": false,
+		"note": "Tamamo's trainer and former landlord (recaps imply he is ill). Name and look are placeholders."
 	}
 }

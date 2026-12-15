@@ -27,7 +27,7 @@
 				}
 			],
 			"say": "musaka",
-			"text": "You did not earn it this time. The Tenno Sho goes on without you, unless you find another way in."
+			"text": "Ya didn't earn it this time, kid. The Tenno Sho goes on without ya, unless we find another way in."
 		},
 		{
 			"say": "oguri",
@@ -62,6 +62,35 @@
 			]
 		},
 		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "(phone, loud) I heard! I heard! ...What did I hear? Did you win?"
+		},
+		{
+			"say": "oguri",
+			"text": "I'll tell you in person."
+		},
+		{
+			"say": "kitahara",
+			"text": "Okay! Okay. I'll... study. Loudly."
+		},
+		{
+			"hide": [
+				"kitahara"
+			],
+			"narrate": "The dorm is quiet. Oguri lies awake, thinking about the small girl on the track."
+		},
+		{
+			"say": "oguri",
+			"text": "(Tamamo Cross. What does it feel like to run like that?)"
+		},
+		{
 			"choice": "(What do I say?)",
 			"options": [
 				{
@@ -72,7 +101,7 @@
 					"then": [
 						{
 							"say": "musaka",
-							"text": "See that you are."
+							"text": "See that ya are."
 						}
 					]
 				},
@@ -92,7 +121,7 @@
 								}
 							],
 							"say": "musaka",
-							"text": "...Good. Then say it to her face. Not to me."
+							"text": "...Good. Then say it to her face, not to an old man."
 						}
 					]
 				},

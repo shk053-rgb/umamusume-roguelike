@@ -1,0 +1,323 @@
+{
+	"title": "Mainichi Okan",
+	"tuning": {
+		"length": 900,
+		"base": 16,
+		"drain": 0.8,
+		"burst_add": 7,
+		"debt_rate": 5,
+		"pay_rate": 20,
+		"tired_v": 13,
+		"max_hold": 8,
+		"low_at": 20,
+		"wind_drain": 0.5,
+		"shake_secs": 3,
+		"shake_slow": 1,
+		"rattled_power": 0.5,
+		"phases": [
+			315,
+			432
+		],
+		"mood": 0,
+		"react": 0.25,
+		"tamamo": {
+			"early": 16.7,
+			"fire_at": 99999,
+			"jitter": 0,
+			"cue_secs": 2.4,
+			"reach": 1000000000.0,
+			"after": 16.0,
+			"fade": 0.0,
+			"floor": 16.0,
+			"luck": 0.0,
+			"mood_shift": 0,
+			"react_margin": 0,
+			"react_cue": 1.4,
+			"react_reach": 0,
+			"react_delay": [
+				0.6,
+				1
+			],
+			"early_cost": 0.0,
+			"noise": 0.3
+		}
+	},
+	"runners": [
+		{
+			"id": "oguri",
+			"name": "Oguri Cap",
+			"short": "Oguri",
+			"hair": "#c3c8cf",
+			"fit": "#2d4e9c",
+			"trim": "#ffffff",
+			"num": 6,
+			"lane": 3,
+			"player": true
+		},
+		{
+			"id": "norn",
+			"name": "Norn Ace",
+			"short": "Norn",
+			"hair": "#e8b84a",
+			"fit": "#d96aa0",
+			"trim": "#f2efe6",
+			"num": 3,
+			"lane": 4,
+			"rival": true
+		},
+		{
+			"id": "f0",
+			"name": "Tracen Comet",
+			"short": "Tracen Comet",
+			"hair": "#5a3a22",
+			"fit": "#e0a43a",
+			"trim": "#f2efe6",
+			"num": 1,
+			"lane": 0,
+			"v0": 16.3,
+			"v1": 15.7,
+			"at": 0.5
+		},
+		{
+			"id": "f1",
+			"name": "Silver Reed",
+			"short": "Silver Reed",
+			"hair": "#c8ccd4",
+			"fit": "#8a9bb0",
+			"trim": "#f2efe6",
+			"num": 2,
+			"lane": 1,
+			"v0": 15.9,
+			"v1": 16.2,
+			"at": 0.7
+		},
+		{
+			"id": "f2",
+			"name": "Crimson Veil",
+			"short": "Crimson Veil",
+			"hair": "#2a2226",
+			"fit": "#d9534f",
+			"trim": "#f2efe6",
+			"num": 4,
+			"lane": 2,
+			"v0": 16.0,
+			"v1": 16.0,
+			"at": 0.6
+		},
+		{
+			"id": "f3",
+			"name": "Mint Cadence",
+			"short": "Mint Cadence",
+			"hair": "#3b2f4f",
+			"fit": "#6fc9a0",
+			"trim": "#f2efe6",
+			"num": 5,
+			"lane": 5,
+			"v0": 15.8,
+			"v1": 16.2,
+			"at": 0.8
+		},
+		{
+			"id": "f4",
+			"name": "Dusk Rondo",
+			"short": "Dusk Rondo",
+			"hair": "#8a4a2c",
+			"fit": "#c98a5c",
+			"trim": "#f2efe6",
+			"num": 7,
+			"lane": 6,
+			"v0": 16.1,
+			"v1": 15.9,
+			"at": 0.5
+		},
+		{
+			"id": "f5",
+			"name": "Pearl Gate",
+			"short": "Pearl Gate",
+			"hair": "#e3c9a8",
+			"fit": "#8a9bb0",
+			"trim": "#f2efe6",
+			"num": 8,
+			"lane": 7,
+			"v0": 15.9,
+			"v1": 16.1,
+			"at": 0.65
+		}
+	],
+	"choices": {
+		"pack": {
+			"stamina": 4
+		},
+		"move": {
+			"distance": 8,
+			"stamina": -2
+		},
+		"watch": {
+			"cue_bonus": 1.2
+		},
+		"rhythm": {
+			"power_bonus": 0.05
+		}
+	},
+	"intro": [
+		[
+			"",
+			"Tracen Academy's Mainichi Okan. A bigger field than Kasamatsu ever had."
+		],
+		[
+			"Musaka",
+			"Hmph. Win this, kid, and ya earn the Tenno Sho."
+		],
+		[
+			"Norn Ace",
+			"Ehh, you're really here?! Okay, okay, so, like, try not to trip, country girl, it would be so awkward for everyone!"
+		],
+		[
+			"Oguri Cap",
+			"I'll do my best."
+		]
+	],
+	"beats": [
+		{
+			"name": "MIDDLE",
+			"lines": [
+				[
+					"",
+					"Tracen's field is tougher. Several runners are fighting for position."
+				],
+				[
+					"Belno Light",
+					"Norn Ace is mid-pack. Watch the ones on the outside!"
+				]
+			],
+			"question": [
+				"Oguri Cap",
+				"(Where do I run the middle?)"
+			],
+			"options": [
+				[
+					"pack",
+					"Tuck into the pack",
+					"Save a little stamina"
+				],
+				[
+					"move",
+					"Move up toward the front",
+					"Gain ground, cost a little stamina"
+				]
+			]
+		},
+		{
+			"name": "FINAL STRETCH",
+			"lines": [
+				[
+					"",
+					"The last stretch. Two or three runners are surging at once."
+				],
+				[
+					"Kitahara",
+					"(cheering from afar) Run, Oguri!"
+				]
+			],
+			"question": [
+				"Oguri Cap",
+				"(What do I focus on?)"
+			],
+			"options": [
+				[
+					"watch",
+					"Watch Norn",
+					"Hear her tell a little sooner"
+				],
+				[
+					"rhythm",
+					"Find my own rhythm",
+					"A slightly stronger burst"
+				]
+			]
+		}
+	],
+	"race_lines": {
+		"burst": [
+			"Oguri Cap",
+			"Now!"
+		],
+		"cue1": [
+			"Norn Ace",
+			"Okay, okay, okay, here I go!"
+		],
+		"cue2": [
+			"Norn Ace",
+			"(Trying hard is so embarrassing, but... ugh, fine!)"
+		],
+		"notice": [
+			"Norn Ace",
+			"(She's getting away?! No way, no way, no way!)"
+		],
+		"tired": [
+			"Oguri Cap",
+			"(My legs... they won't answer.)"
+		],
+		"safe": [
+			"Norn Ace",
+			"Ehh?! No fair! You can't just do that!"
+		],
+		"passed": [
+			"Oguri Cap",
+			"(The field is moving. Keep calm.)"
+		]
+	},
+	"after": {
+		"never": {
+			"label": "no burst",
+			"o": "(I kept waiting for the right moment... and it never came. I didn't even try.)",
+			"t": "You never used it? Ehh, that's so weird, like, why?"
+		},
+		"gassed": {
+			"label": "gassed",
+			"o": "(I went way too hard. By the last stretch I was so gassed I couldn't even kick.)",
+			"t": "You blew it at the start! Ha! That's so you.",
+			"win_o": "(I emptied everything... and somehow it was enough. I can barely stand.)"
+		},
+		"early": {
+			"label": "too early",
+			"o": "(I opened the gap too early. When it mattered, there was nothing left in my legs.)",
+			"t": "Too early, country girl.",
+			"win_o": "(I went early and just barely held on. My legs are still shaking.)"
+		},
+		"late": {
+			"label": "too late",
+			"o": "(She was already gone when I moved. I waited too long.)",
+			"t": "I'm already ahead. Try harder."
+		},
+		"short": {
+			"label": "let go too soon",
+			"o": "(I let go too soon. One more breath and I'd have been out of her reach.)",
+			"t": "Close. Almost."
+		},
+		"rattled": {
+			"label": "caught in reach",
+			"o": "(I moved, but not far enough. She was right on my shoulder when the lightning hit.)",
+			"t": "Not far enough. Try harder."
+		},
+		"good": {
+			"label": "well timed",
+			"o": "(I timed it right. She was just... faster at the very end. Next time.)",
+			"t": "...Okay, that was actually good! Don't tell anyone I said it, okay?",
+			"win_o": "(I felt her coming. But this time, I was already gone.)"
+		}
+	},
+	"win_tamamo": "...Ehh. You're kinda cool, you know that? Whatever! Don't let it go to your head.",
+	"course": {
+		"real_distance_m": 1800,
+		"surface": "turf",
+		"track": "Tokyo",
+		"sim_scale": 0.5,
+		"verified": true,
+		"note": "Mainichi Okan is a 1800 m turf race at Tokyo."
+	},
+	"rival_style": {
+		"kind": "mid_pack_talent",
+		"note": "Norn is the named rival for the sim. The field's other burst threats are the fillers; the rival AI cannot model several named bursts yet."
+	}
+}

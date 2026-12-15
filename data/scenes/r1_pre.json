@@ -88,7 +88,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "I watched March run. She goes out fast, then slows in the last stretch. If you hold back early, you can catch her."
+			"text": "I watched March run! She goes out fast, then slows in the last stretch. If you hold back early, you can catch her!"
 		},
 		{
 			"choice": "(What do I do with Belno's tip?)",
@@ -189,13 +189,13 @@
 								}
 							],
 							"say": "march",
-							"text": "Don't hold back, Oguri. I'll know."
+							"text": "Don't hold back, Oguri. I don't lose to people who go easy on me."
 						},
 						{
 							"hide": [
 								"march"
 							],
-							"narrate": "It isn't a taunt. It's a dare."
+							"narrate": "It isn't a request. It's a warning."
 						}
 					]
 				},
@@ -215,7 +215,7 @@
 								}
 							],
 							"say": "norn",
-							"text": "Ehh, you're really gonna run it? Trying hard is so embarrassing, y'know?"
+							"text": "Ehh, you're really gonna run it? Like, actually? Trying hard is so embarrassing, y'know? ...Anyway, those shoes are super cute, where'd you get them?"
 						},
 						{
 							"say": "oguri",
@@ -223,7 +223,7 @@
 						},
 						{
 							"say": "norn",
-							"text": "...Gimme that. Don't tell anybody I took it.",
+							"text": "...Ooh, gimme that. Don't tell anybody I took it, okay? I have a reputation!",
 							"show": [
 								{
 									"id": "norn",
