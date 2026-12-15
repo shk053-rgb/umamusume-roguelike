@@ -149,20 +149,20 @@
 				"ending_seen_any": true,
 				"tam_unlocked": true
 			},
-			"guessed": "Appears in a Tamamo interlude, so it unlocks with them."
+			"guessed": "Not in the wiki. Her look and lines are guessed; only the knee massages and the uniform cost come from Sam's manga pages. She unlocks with the Tamamo interludes."
 		},
 		{
 			"id": "oldman",
-			"name": "Old Trainer",
+			"name": "Masami Komiyama",
 			"role": "Tamamo's trainer.",
 			"bio": "A coughing old man who used to be Tamamo's landlord and now trains her. He is gruffer than he looks.",
-			"fun_fact": "Recaps imply he is ill, which may be why Tamamo retires.",
-			"fact_source": "recap",
+			"fun_fact": "He is the sick old man who trains Tamamo; her retirement is tied to his illness in the recaps.",
+			"fact_source": "wiki",
 			"unlock": {
 				"ending_seen_any": true,
 				"tam_unlocked": true
 			},
-			"guessed": "His name and personality are guessed; the illness is implied in the recaps, not stated."
+			"guessed": "His name and the illness are from the wiki; his personality and look are guessed."
 		}
 	],
 	"races": [

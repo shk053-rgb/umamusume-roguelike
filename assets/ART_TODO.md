@@ -20,9 +20,9 @@ Format: `assets/characters/<id>/<expression>.webp` (id folder per `data/art.json
 | 2 | Kitahara (`kitahara`) | `shocked` | shows neutral | Kitahara, wide eyes, surprised |
 | 1 | Teacher (`teacher`) | `determined` | shows neutral | Teacher, serious, focused, jaw set |
 | 1 | Shibasaki (`shibasaki`) | `determined` | drawn placeholder | Shibasaki, serious, focused, jaw set |
-| 1 | Old Trainer (`oldman`) | `neutral` | drawn placeholder | Old Trainer, calm, default face |
-| 1 | Old Trainer (`oldman`) | `determined` | drawn placeholder | Old Trainer, serious, focused, jaw set |
-| 1 | Old Trainer (`oldman`) | `crying` | drawn placeholder | Old Trainer, tears, sad, hurting |
+| 1 | Masami Komiyama (`oldman`) | `neutral` | drawn placeholder | Masami Komiyama, calm, default face |
+| 1 | Masami Komiyama (`oldman`) | `determined` | drawn placeholder | Masami Komiyama, serious, focused, jaw set |
+| 1 | Masami Komiyama (`oldman`) | `crying` | drawn placeholder | Masami Komiyama, tears, sad, hurting |
 | 1 | Norn Ace (`norn`) | `shocked` | shows neutral | Norn Ace, wide eyes, surprised |
 | 1 | Mom (`mom`) | `smug` | drawn placeholder | Mom, confident grin / smile |
 | 1 | Mom (`mom`) | `crying` | drawn placeholder | Mom, tears, sad, hurting |
@@ -33,7 +33,7 @@ Format: `assets/characters/<id>/<expression>.webp` (id folder per `data/art.json
 ## Characters with no portrait at all
 
 - `mom` (Mom), 2 uses. Needs at least `neutral.webp` (see the look in `data/characters.json`).
-- `oldman` (Old Trainer), 3 uses. Needs at least `neutral.webp` (see the look in `data/characters.json`).
+- `oldman` (Masami Komiyama), 3 uses. Needs at least `neutral.webp` (see the look in `data/characters.json`).
 - `shibasaki` (Shibasaki), 1 uses. Needs at least `neutral.webp` (see the look in `data/characters.json`).
 
 ## Backgrounds (`assets/bg/<id>.webp`)

@@ -4,7 +4,7 @@
 	"unlock": "runs_completed >= 1",
 	"after": "r1_win / r1_lose",
 	"next": "scene:r2_pre",
-	"source_note": "Tamamo-side interlude, unlocked after a finished run. Each line has a 'src' tag: manga, recap, wiki or guess. Her mother's massages and the school-uniform cost are from Sam's manga pages; siblings and takoyaki from the wiki.",
+	"source_note": "Tamamo-side interlude, unlocked after a finished run. Each line has a 'src' tag: manga, recap, wiki or guess. Her mother's massages and the school-uniform cost are from Sam's manga pages; siblings and takoyaki from the wiki. The phone wallpaper of her siblings at a kotatsu is from the wiki; her mother is not in the wiki, so her look and lines are guesses.",
 	"backgrounds": {
 		"home": {
 			"top": "#e8d3b0",
@@ -90,6 +90,10 @@
 			"say": "tamamo",
 			"text": "Don't worry about it! Kono Tamamo Cross-sama is gonna race her butt off and pay it all back!",
 			"src": "guess (paraphrases her wiki intro line)"
+		},
+		{
+			"narrate": "Before heading out she checks her phone. The wallpaper is her little brother and sister squeezed under the kotatsu, cheeks stuffed with mandarins.",
+			"src": "wiki"
 		},
 		{
 			"bg": "dusk",

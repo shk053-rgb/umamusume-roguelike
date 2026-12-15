@@ -124,13 +124,13 @@
 		"accent": "#f2b8a0"
 	},
 	"oldman": {
-		"name": "Old Trainer",
+		"name": "Masami Komiyama",
 		"hair": "#c8c8c8",
 		"eyes": "#3a3a40",
 		"outfit": "#5a5e68",
 		"ears": false,
 		"long_hair": false,
-		"note": "Tamamo's trainer and former landlord (recaps imply he is ill). Name and look are placeholders.",
+		"note": "Masami Komiyama: Tamamo's trainer, a sick old man and her former landlord (wiki). Look is a placeholder. Folder/id stays 'oldman'.",
 		"accent": "#b8a888"
 	},
 	"tony_bianca": {
