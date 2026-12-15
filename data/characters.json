@@ -99,5 +99,23 @@
 		"ears": true,
 		"long_hair": true,
 		"note": "Overseas runner. Plays psychological games before the race (fake friendliness, then a jab at Tamamo's mood) and surges into the lead with 200 m left. Colours and look are placeholders."
+	},
+	"mom": {
+		"name": "Mom",
+		"hair": "#8a6a52",
+		"eyes": "#4a3a30",
+		"outfit": "#c9b090",
+		"ears": false,
+		"long_hair": true,
+		"note": "Tamamo's mother (manga: massaged her legs daily; bad knee). Look is a placeholder."
+	},
+	"oldman": {
+		"name": "Old Trainer",
+		"hair": "#c8c8c8",
+		"eyes": "#3a3a40",
+		"outfit": "#5a5e68",
+		"ears": false,
+		"long_hair": false,
+		"note": "Tamamo's trainer and former landlord (recaps imply he is ill). Name and look are placeholders."
 	}
 }

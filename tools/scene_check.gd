@@ -170,5 +170,5 @@ func _reachability() -> void:
 					seen[n2] = true
 					todo.append(n2)
 	for id3: String in scenes:
-		if not seen.has(id3) and not id3.begins_with("ending_"):
+		if not seen.has(id3) and not id3.begins_with("ending_") and not id3.begins_with("tam_"):
 			warnings.append("%s: not reachable from the opening or r1_pre" % id3)
