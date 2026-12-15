@@ -1,5 +1,5 @@
 {
-	"_about": "Final art drop-in. Character art: assets/characters/<id>/<expr>.png. Backgrounds: assets/bg/<bg id>.png. Missing files fall back to the drawn placeholders. A scene expression with no file tries 'aliases' in order, then 'neutral', then the placeholder.",
+	"_about": "Final art drop-in. Character art: assets/characters/<folder>/<expr>.webp (or .png). Backgrounds: assets/bg/<bg id>.webp. CGs: assets/cg/<id>.webp (scene step \"cg\"). 'folders' maps a character id to its folder when the names differ. Missing files fall back to the drawn placeholders. A scene expression with no file tries 'aliases' in order, then 'neutral', then 'default', then the placeholder.",
 	"expressions": [
 		"neutral",
 		"smug",
@@ -33,5 +33,8 @@
 			"sad"
 		]
 	},
-	"char_height": 0.92
+	"char_height": 0.92,
+	"folders": {
+		"dicta": "dicta_striker"
+	}
 }

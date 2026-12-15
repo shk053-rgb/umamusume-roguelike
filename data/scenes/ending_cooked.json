@@ -22,13 +22,15 @@
 					"expr": "neutral"
 				}
 			],
-			"narrate": "Tamamo walks past. She doesn't look at Oguri. She doesn't even slow down."
+			"narrate": "Tamamo walks past. She doesn't look at Oguri. She doesn't even slow down.",
+			"cg": "ending_cooked"
 		},
 		{
 			"hide": [
 				"tamamo"
 			],
-			"narrate": "A newspaper headline mentions someone else's name."
+			"narrate": "A newspaper headline mentions someone else's name.",
+			"cg": ""
 		},
 		{
 			"show": [

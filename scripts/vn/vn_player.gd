@@ -1,6 +1,6 @@
 extends Control
 ## Plays a visual-novel scene from data/scenes/<GameState.scene_id>.json.
-## Each step can set the background ("bg"), switch looks ("look": "color" or "bw"
+## Each step can set the background ("bg"), show a full-screen picture ("cg"), switch looks ("look": "color" or "bw"
 ## with an "accent" colour), show/hide characters, then say a line, offer a
 ## choice, or jump somewhere ("goto"). See data/scenes/README.md for the format.
 
@@ -181,6 +181,8 @@ func _main_speaker() -> String:
 func _apply_staging(step: Dictionary) -> void:
 	if step.has("bg"):
 		stage.set_bg(step.bg)
+	if step.has("cg"):
+		stage.set_cg(str(step.cg))
 	if step.has("look"):
 		bw.visible = step.look == "bw"
 		(bw.material as ShaderMaterial).set_shader_parameter("accent", Color(step.get("accent", "#3d7fe0")))

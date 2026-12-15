@@ -26,7 +26,8 @@
 					"expr": "smile"
 				}
 			],
-			"narrate": "A cold evening at Tokyo racecourse. The crowds are heading home."
+			"narrate": "A cold evening at Tokyo racecourse. The crowds are heading home.",
+			"cg": "ending_win_most"
 		},
 		{
 			"if": "runs_completed >= 3",
@@ -35,7 +36,8 @@
 					"say": "tamamo",
 					"text": "...Yer gonna keep comin' back, huh? Somehow I knew."
 				}
-			]
+			],
+			"cg": ""
 		},
 		{
 			"say": "tamamo",

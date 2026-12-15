@@ -9,6 +9,7 @@ Each `.json` here is one visual-novel scene. `GameState.go_to("scene:<file name>
   - `"look": "color"` or `"look": "bw"` switches to black-and-white manga style. Add `"accent": "#3d7fe0"` to keep one colour (for example Oguri's blue eyes).
   - `"show": [{"id": "oguri", "at": "left|center|right", "expr": "neutral|smile|surprised|sad|serious"}]` shows or updates characters.
   - `"hide": ["belno"]` removes characters.
+  - `"cg": "<id>"` shows a full-screen picture from `assets/cg/<id>.webp` over everything; `"cg": ""` or a new `"bg"` removes it.
   - Then one of:
     - `"say": "<character id>", "text": "..."` for a spoken line.
     - `"narrate": "..."` for a narrator line.

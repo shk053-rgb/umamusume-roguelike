@@ -1,6 +1,7 @@
 class_name ArtLib
 extends RefCounted
-## Finds final art if it exists: assets/characters/<id>/<expr>.png and assets/bg/<bg id>.png.
+## Finds final art if it exists: assets/characters/<id>/<expr>.webp (or .png), assets/bg/<bg id>.webp
+## and assets/cg/<cg id>.webp. "folders" in data/art.json maps a character id to another folder name.
 ## Returns null when there is no file, and the caller draws the placeholder instead.
 
 static var _cache: Dictionary = {}
@@ -18,16 +19,30 @@ static func config() -> Dictionary:
 static func character(id: String, expr: String) -> Texture2D:
 	var tries: Array = [expr]
 	tries.append_array(config().get("aliases", {}).get(expr, []))
-	tries.append("neutral")
+	tries.append_array(["neutral", "default"])
+	var folder: String = config().get("folders", {}).get(id, id)
 	for e: String in tries:
-		var t := _load("res://assets/characters/%s/%s.png" % [id, e])
+		var t := _find("res://assets/characters/%s/%s" % [folder, e])
 		if t != null:
 			return t
 	return null
 
 
 static func background(id: String) -> Texture2D:
-	return _load("res://assets/bg/%s.png" % id)
+	return _find("res://assets/bg/" + id)
+
+
+## Full-screen story picture (CG), shown with the "cg" scene step.
+static func cg(id: String) -> Texture2D:
+	return _find("res://assets/cg/" + id)
+
+
+static func _find(base: String) -> Texture2D:
+	for ext: String in ["webp", "png"]:
+		var t := _load(base + "." + ext)
+		if t != null:
+			return t
+	return null
 
 
 static func _load(path: String) -> Texture2D:
