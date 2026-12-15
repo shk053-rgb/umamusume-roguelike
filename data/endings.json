@@ -1,13 +1,9 @@
 {
-	"note": "After Race 5 Meta.ending() walks 'rules' top to bottom, first match wins. Fields: min_wins/max_wins, won/lost (race numbers 1-5), min_resolve, min_trust_tamamo. 'awards' = upgrades the player may pick on the end screen. 'memory' = short line saved for the next run.",
+	"note": "After Race 5 Meta.ending() walks 'rules' top to bottom, first match wins. Fields: min_wins/max_wins, won/lost (race numbers 1-5), dominant (races won by 3+ lengths), min_resolve, min_trust_tamamo. 'awards' = upgrades the player may pick on the end screen. 'memory' = short line saved for the next run.",
 	"rules": [
 		{
 			"title": "Beyond the Zone",
-			"min_wins": 4,
-			"won": [
-				3,
-				5
-			],
+			"min_wins": 5,
 			"min_resolve": 3,
 			"min_trust_tamamo": 2,
 			"awards": 2,
@@ -16,7 +12,7 @@
 		},
 		{
 			"title": "The Gray Cinderella",
-			"min_wins": 3,
+			"min_wins": 4,
 			"awards": 1,
 			"memory": "I won most of the season. Tamamo is watching me closely now.",
 			"scene": "ending_win_most"
@@ -32,25 +28,16 @@
 			"scene": "ending_win_few"
 		},
 		{
-			"title": "Left Behind",
-			"max_wins": 0,
+			"title": "Close Enough to Touch",
+			"max_wins": 3,
 			"awards": 1,
-			"memory": "She beat me every time. Something has to change.",
-			"scene": "ending_cooked"
+			"memory": "I won three. Close, so close. Next time I take the big ones.",
+			"scene": "ending_win_few",
+			"min_wins": 3
 		},
 		{
 			"title": "Left Behind",
-			"min_wins": 1,
-			"max_wins": 1,
-			"won": [
-				1
-			],
-			"lost": [
-				2,
-				3,
-				4,
-				5
-			],
+			"max_wins": 0,
 			"awards": 1,
 			"memory": "She beat me every time. Something has to change.",
 			"scene": "ending_cooked"

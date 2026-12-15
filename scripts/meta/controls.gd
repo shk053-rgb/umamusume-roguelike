@@ -5,9 +5,9 @@ extends Node
 
 ## [action, label, keyboard text, gamepad text]
 const TABLE := [
-	["stride", "Stride / advance text", "Space, F, Enter, click", "A"],
-	["lane_up", "Lane up", "W, Up", "D-pad up"],
-	["lane_down", "Lane down", "S, Down", "D-pad down"],
+	["stride", "Stride / advance text", "Space, F, Enter, click, tap the notes", "A or X"],
+	["lane_up", "Lane up", "W, Up", "D-pad up or LB"],
+	["lane_down", "Lane down", "S, Down", "D-pad down or RB"],
 	["spurt", "Spurt (hold)", "J, Shift", "RT or B"],
 	["backlog", "Story backlog", "L, mouse wheel up", "Y"],
 	["pause", "Pause", "Esc, P", "Start"],
@@ -26,9 +26,12 @@ func _ready() -> void:
 	_key("backlog", [KEY_L])
 	_key("pause", [KEY_ESCAPE, KEY_P])
 	_pad("stride", JOY_BUTTON_A)
+	_pad("stride", JOY_BUTTON_X)
 	_pad("advance", JOY_BUTTON_A)
 	_pad("lane_up", JOY_BUTTON_DPAD_UP)
 	_pad("lane_down", JOY_BUTTON_DPAD_DOWN)
+	_pad("lane_up", JOY_BUTTON_LEFT_SHOULDER)
+	_pad("lane_down", JOY_BUTTON_RIGHT_SHOULDER)
 	_pad("spurt", JOY_BUTTON_B)
 	_pad("backlog", JOY_BUTTON_Y)
 	_pad("pause", JOY_BUTTON_START)

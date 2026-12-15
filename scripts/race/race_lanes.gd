@@ -39,7 +39,7 @@ func update(sim: RaceSim, dt: float) -> void:
 	var me := sim.me
 	me.lane = move_toward(me.lane, target, dt / float(c.lane_time))
 	for u in sim.runners:
-		if not u.filler.is_empty():
+		if not u.filler.is_empty() and not sim.habits.steers(u):
 			_drift(sim, u, dt)
 	front = ahead(sim, me, me.lane, float(c.draft.max))
 	var gap := front.pos - me.pos if front else 99.0

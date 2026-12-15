@@ -39,7 +39,7 @@ func speed(sim: RaceSim) -> float:
 	if state == "fired":
 		var resolve := sim.lanes.tam_resolve * float(sim.cfg.head_on.resolve)
 		var v: float = float(c.after) + luck + resolve - float(c.early_cost) * early - float(c.fade) * (sim.t - fired_t)
-		return maxf(float(c.floor), v) + sim.lanes.tamamo_bonus(sim, false)
+		return maxf(float(c.floor), v - sim.habits.tam_slow(sim)) + sim.lanes.tamamo_bonus(sim, false)
 	return float(c.early) + sin(sim.t * 0.7) * float(c.noise) + sim.lanes.tamamo_bonus(sim, false)
 
 

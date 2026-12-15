@@ -60,7 +60,7 @@ func _draw() -> void:
 	var h := size.y - RaceHighway.HEIGHT ## the note lane (RaceHighway) sits under the track
 	var length: float = sim.cfg.length
 	var ppm := maxf(6.5, w / 80.0) * zoom
-	var font := ThemeDB.fallback_font
+	var font := MangaTheme.body()
 	var now := Time.get_ticks_msec() / 1000.0
 	_off = Vector2(randf_range(-0.5, 0.5), randf_range(-0.5, 0.5)) * shake
 	draw_set_transform(_off)
@@ -102,12 +102,14 @@ func _draw() -> void:
 		draw_rect(Rect2(0, 0, w, h), Color(1, 1, 1, flash))
 	_draw_strip(w, length, font)
 	if overlay != "":
-		var fs := minf(60.0, w / 9.0)
-		fs = minf(fs, fs * w * 0.9 / maxf(1.0, font.get_string_size(overlay, HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs)).x))
-		draw_string_outline(font, Vector2(0, h * 0.42), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, int(fs), 8, Color(0, 0, 0, 0.5))
-		draw_string(font, Vector2(0, h * 0.42), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, int(fs), Color("#ffe57a"))
+		var big := MangaTheme.display()
+		var fs := minf(76.0, w / 8.0)
+		fs = minf(fs, fs * w * 0.9 / maxf(1.0, big.get_string_size(overlay, HORIZONTAL_ALIGNMENT_LEFT, -1, int(fs)).x))
+		draw_string_outline(big, Vector2(0, h * 0.42), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, int(fs), 12, Color(0, 0, 0, 0.85))
+		draw_string(big, Vector2(0, h * 0.42), overlay, HORIZONTAL_ALIGNMENT_CENTER, w, int(fs), Color("#ffe57a"))
 		for i in sub_lines.size():
-			draw_string(font, Vector2(0, h * 0.42 + 34 + i * 24), sub_lines[i], HORIZONTAL_ALIGNMENT_CENTER, w, 18)
+			draw_string_outline(font, Vector2(0, h * 0.42 + 36 + i * 26), sub_lines[i], HORIZONTAL_ALIGNMENT_CENTER, w, 20, 6, Color(0, 0, 0, 0.7))
+			draw_string(font, Vector2(0, h * 0.42 + 36 + i * 26), sub_lines[i], HORIZONTAL_ALIGNMENT_CENTER, w, 20)
 
 
 func _runner(u: RaceRunner, at: Vector2, s: float, lane_h: float, now: float, font: Font) -> void:

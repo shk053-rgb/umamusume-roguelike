@@ -19,6 +19,7 @@ var sim: RaceSim
 var spurt := Button.new()
 var _cards: Array[Control] = []
 var _pad_nodes: Array[Control] = [] ## the lane / STRIDE / SPURT buttons
+var buttons: Dictionary = {} ## "up", "down", "spurt", "stride" -> Button (touch zones read these)
 
 
 func _ready() -> void:
@@ -28,8 +29,10 @@ func _ready() -> void:
 	var lanes := VBoxContainer.new()
 	add_child(lanes)
 	_pad_nodes.append(lanes)
-	lanes.add_child(_button("UP", Vector2(58, 46), func() -> void: lane_pressed.emit(-1)))
-	lanes.add_child(_button("DN", Vector2(58, 46), func() -> void: lane_pressed.emit(1)))
+	buttons.up = _button("UP", Vector2(58, 46), func() -> void: lane_pressed.emit(-1))
+	buttons.down = _button("DN", Vector2(58, 46), func() -> void: lane_pressed.emit(1))
+	lanes.add_child(buttons.up)
+	lanes.add_child(buttons.down)
 	spurt.text = "SPURT\nhold J"
 	spurt.custom_minimum_size = Vector2(120, 96)
 	spurt.focus_mode = Control.FOCUS_NONE
@@ -38,6 +41,7 @@ func _ready() -> void:
 	spurt.button_up.connect(func() -> void: burst_up.emit())
 	add_child(spurt)
 	_pad_nodes.append(spurt)
+	buttons.spurt = spurt
 	var stride_button := _button("STRIDE\nSpace", Vector2(150, 96), func() -> void: stride_pressed.emit())
 	for st: String in ["font_color", "font_hover_color", "font_pressed_color"]:
 		stride_button.add_theme_color_override(st, Color("#1a1a1a"))
@@ -46,11 +50,42 @@ func _ready() -> void:
 	stride_button.add_theme_stylebox_override("pressed", _box(GOLD.darkened(0.15), 12))
 	add_child(stride_button)
 	_pad_nodes.append(stride_button)
+	buttons.stride = stride_button
 
 
 func set_buttons_visible(on: bool) -> void:
 	for n in _pad_nodes:
 		n.visible = on
+
+
+## Touch mode: the buttons stay on screen but TouchPad reads the fingers (multi-touch),
+## so the buttons themselves ignore the mouse that touch would also send.
+func set_touch_mode() -> void:
+	for b: Button in buttons.values():
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stride_hint("STRIDE\ntap here or the notes")
+	spurt.text = "SPURT\nhold"
+
+
+func stride_hint(t: String) -> void:
+	(buttons.stride as Button).text = t
+
+
+## Screen rectangles for TouchPad, a little bigger than the buttons so thumbs don't miss.
+func touch_zones() -> Dictionary:
+	var out := {}
+	for k: String in buttons:
+		out[k] = (buttons[k] as Control).get_global_rect().grow(6.0)
+	return out
+
+
+## Show which buttons a finger is on (they ignore the mouse in touch mode, so no pressed look).
+func show_touch(pad: TouchPad) -> void:
+	for k: String in buttons:
+		if pad.is_down(k):
+			(buttons[k] as Control).modulate = Color(0.75, 0.75, 0.75)
+		elif k != "spurt": ## refresh() sets the spurt button's "ready" glow
+			(buttons[k] as Control).modulate = Color.WHITE
 
 
 func _card(draw_fn: Callable) -> Control:
@@ -97,8 +132,8 @@ func _bar(c: Control, y: float, frac: float, col: Color, hgt: float = 12.0) -> v
 	c.draw_rect(Rect2(0, y, c.size.x * clampf(frac, 0.0, 1.0), hgt), col)
 
 
-func _text(c: Control, y: float, left: String, right: String = "", col: Color = MUTE, fs: int = 12) -> void:
-	var font := ThemeDB.fallback_font
+func _text(c: Control, y: float, left: String, right: String = "", col: Color = MUTE, fs: int = 14) -> void:
+	var font := MangaTheme.body()
 	c.draw_string(font, Vector2(0, y), left, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, MUTE)
 	if right != "":
 		c.draw_string(font, Vector2(0, y), right, HORIZONTAL_ALIGNMENT_RIGHT, c.size.x, fs, col)
@@ -166,9 +201,9 @@ func _power_now() -> float:
 
 ## Place, distance left, and the gap to the rival (gold zone = out of her reach).
 func _draw_race(c: Control) -> void:
-	var font := ThemeDB.fallback_font
+	var font := MangaTheme.body()
 	var to_go := maxi(0, ceili(float(sim.cfg.length) - sim.me.pos))
-	c.draw_string(font, Vector2(0, 28), _ordinal(sim.place_of_me()), HORIZONTAL_ALIGNMENT_LEFT, -1, 28, Color.WHITE)
+	c.draw_string(MangaTheme.display(), Vector2(0, 30), _ordinal(sim.place_of_me()), HORIZONTAL_ALIGNMENT_LEFT, -1, 34, GOLD if sim.place_of_me() == 1 else Color.WHITE)
 	c.draw_string(font, Vector2(0, 26), "%dm to go" % to_go, HORIZONTAL_ALIGNMENT_RIGHT, c.size.x, 14, MUTE)
 	var w := c.size.x
 	var y := 40.0
@@ -177,16 +212,23 @@ func _draw_race(c: Control) -> void:
 	var px := func(g: float) -> float: return w * (0.5 + clampf(g / span, -1.0, 1.0) * 0.5)
 	c.draw_rect(Rect2(0, y, w, 12), Color(1, 1, 1, 0.08))
 	var gap := sim.me.pos - sim.tam.pos
-	var text := "she has struck"
-	if sim.ai.style != "lightning":
-		text = "ahead" if gap > 0.0 else "behind"
-	elif sim.ai.state != "fired":
-		var x0: float = px.call(-span)
-		c.draw_rect(Rect2(x0, y, float(px.call(-reach)) - x0, 12), Color(1, 0.82, 0.25, 0.35))
-		text = "OUT OF REACH" if gap > reach else "in her reach"
+	var state := ""
+	var state_col := MUTE
+	if sim.ai.style == "lightning":
+		if sim.ai.state == "fired":
+			state = "  she has struck"
+		else:
+			var x0: float = px.call(-span)
+			c.draw_rect(Rect2(x0, y, float(px.call(-reach)) - x0, 12), Color(1, 0.82, 0.25, 0.35))
+			state = "  OUT OF REACH" if gap > reach else "  IN HER REACH"
+			state_col = GOLD if gap > reach else BAD
 	c.draw_circle(Vector2(w * 0.5, y + 6), 6, GOLD)
 	c.draw_circle(Vector2(px.call(-gap), y + 6), 6, TAM)
-	c.draw_string(font, Vector2(0, y + 26), "%s %+.0fm  %s" % [sim.tam.short_name, -gap, text], HORIZONTAL_ALIGNMENT_CENTER, w, 12, MUTE)
+	var where := "%s %dm %s" % [sim.tam.short_name, absi(roundi(gap)), "behind" if gap >= 0.0 else "ahead"]
+	var tw := font.get_string_size(where + state, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	var x := (w - tw) / 2.0
+	c.draw_string(font, Vector2(x, y + 27), where, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, MUTE)
+	c.draw_string(font, Vector2(x + font.get_string_size(where, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x, y + 27), state, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, state_col)
 
 
 static func _ordinal(n: int) -> String:

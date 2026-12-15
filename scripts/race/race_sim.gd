@@ -8,6 +8,7 @@ var cfg: Dictionary
 var stride := RaceStride.new()
 var lanes := RaceLanes.new()
 var zone := RaceZone.new()
+var habits := RaceHabits.new()
 var rng := RandomNumberGenerator.new()
 var runners: Array[RaceRunner] = []
 var me: RaceRunner
@@ -28,6 +29,7 @@ var rattled: bool = false ## Tamamo flashed past: spurt works at reduced power.
 var shaken_until: float = -1.0
 var phase: int = 0
 var power_bonus: float = 0.0
+var tap_offset: float = 0.0 ## seconds the player usually taps late (calibration); taps are judged that much earlier
 var finish_order: Array[RaceRunner] = []
 var events: Array[Dictionary] = [] ## Things the screen should react to (lines, sounds, cutscene...).
 
@@ -58,7 +60,7 @@ func _init(data: Dictionary, seed_value: int) -> void:
 func tap_stride() -> String:
 	if done or tired:
 		return ""
-	var g := stride.tap(cfg, t)
+	var g := stride.tap(cfg, t - tap_offset)
 	if g != "":
 		events.append({"k": "stride", "grade": g, "combo": stride.combo, "tapped": true})
 	return g
@@ -126,6 +128,7 @@ func step(dt: float) -> void:
 	for i in stride.expire(cfg, t, tired):
 		events.append({"k": "stride", "grade": "miss", "combo": 0, "tapped": false})
 	lanes.update(self, dt)
+	habits.update(self, dt)
 	zone.update(self)
 	_update_stamina(dt)
 	for u in runners:
@@ -153,14 +156,15 @@ func speed_of(u: RaceRunner) -> float:
 		return ai.speed(self)
 	var f := u.filler
 	var v: float = f.v0 if u.pos / float(cfg.length) < float(f.at) else f.v1
-	return v + u.offset + sin(t * 0.5 + u.wobble) * 0.25
+	return habits.speed(self, u, v + u.offset + sin(t * 0.5 + u.wobble) * 0.25)
 
 
 func _my_speed() -> float:
 	if tired:
 		return cfg.tired_v
 	var k := minf(1.0, stamina / float(cfg.low_at))
-	var top: float = float(cfg.base) + stride.mom * float(cfg.mom_max)
+	## mom_curve below 1 makes low momentum count for more (a softer floor for beginners)
+	var top: float = float(cfg.base) + pow(stride.mom, float(cfg.get("mom_curve", 1.0))) * float(cfg.mom_max)
 	var v: float = cfg.tired_v + (top - float(cfg.tired_v)) * k
 	if holding:
 		var power: float = float(cfg.rattled_power) if rattled else 1.0
@@ -169,6 +173,7 @@ func _my_speed() -> float:
 	if lanes.drafting:
 		v += float(cfg.draft.speed)
 	v += zone.bonus(self)
+	v += catch_up()
 	if t < shaken_until:
 		v -= float(cfg.shake_slow)
 	return v - lanes.wide_cost(self)
@@ -196,6 +201,16 @@ func _update_stamina(dt: float) -> void:
 		tired = true
 		holding = false
 		events.append({"k": "tired"})
+
+
+## Beginner safety net (tuning "catch_up": from, per_m, max): a little extra speed while
+## Oguri is more than "from" metres behind the rival, growing per metre up to "max" m/s.
+func catch_up() -> float:
+	var c: Dictionary = cfg.get("catch_up", {})
+	if c.is_empty():
+		return 0.0
+	var behind := tam.pos - me.pos - float(c.from)
+	return clampf(behind * float(c.per_m), 0.0, float(c.max))
 
 
 ## The uphill stretch (tuning "uphill": from, to, slow, drain) if pos is on it, else {}.

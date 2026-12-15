@@ -44,18 +44,20 @@ func _draw() -> void:
 		return
 	var w := size.x
 	var h := size.y
-	var font := ThemeDB.fallback_font
+	var font := MangaTheme.body()
+	var big := MangaTheme.display()
 	var cy := h * 0.55
 	var hx := minf(150.0, w * 0.14)
 	var ring := minf(24.0, h * 0.24)
-	var pps := (w - hx - 20.0) / AHEAD
+	var pps := (w - hx - 20.0) / AHEAD * GameState.note_speed_mult() ## faster scroll shows fewer seconds
+	var bold := GameState.high_contrast_notes
 	var beat: float = sim.cfg.beat
 	draw_rect(Rect2(0, 0, w, h), Color("#0b140e"))
 	var band := BLUE if sim.holding else (GOLD if sim.phase >= 2 else Color.WHITE)
 	draw_rect(Rect2(0, cy - ring - 6.0, w, ring * 2.0 + 12.0), Color(band, 0.08))
 	var t := sim.t
 	var k := ceili(t / beat)
-	while k * beat < t + AHEAD:
+	while hx + (k * beat - t) * pps < w:
 		var gx := hx + (k * beat - t) * pps
 		draw_rect(Rect2(gx - 1.0, cy - ring - 6.0, 2.0, ring * 2.0 + 12.0), Color(1, 1, 1, 0.06))
 		k += 1
@@ -67,22 +69,26 @@ func _draw() -> void:
 			continue
 		var r := ring * (0.55 if n.off else 0.8)
 		var a := 0.3 if n.hit == "miss" else 1.0
+		if bold: ## high-contrast notes: white core, thick black outline
+			r *= 1.1
+			draw_circle(Vector2(x, cy), r + 3.0, Color(0, 0, 0, a))
 		if sim.holding:
-			draw_colored_polygon(PackedVector2Array([Vector2(x, cy - r), Vector2(x + r, cy), Vector2(x, cy + r), Vector2(x - r, cy)]), Color(BLUE, a))
+			draw_colored_polygon(PackedVector2Array([Vector2(x, cy - r), Vector2(x + r, cy), Vector2(x, cy + r), Vector2(x - r, cy)]), Color(Color.WHITE if bold else BLUE, a))
 		else:
-			draw_circle(Vector2(x, cy), r, Color(Color("#fff6d6") if n.off else GOLD, a))
-			draw_arc(Vector2(x, cy), r, 0.0, TAU, 24, Color(0, 0, 0, 0.35 * a), 2.0)
+			var fill := (Color.WHITE if n.off else Color("#ffe000")) if bold else (Color("#fff6d6") if n.off else GOLD)
+			draw_circle(Vector2(x, cy), r, Color(fill, a))
+			draw_arc(Vector2(x, cy), r, 0.0, TAU, 24, Color(0, 0, 0, (1.0 if bold else 0.35) * a), 4.0 if bold else 2.0)
 	for b in _bursts:
 		var q: float = b.t / 0.3
 		draw_arc(Vector2(hx, cy), ring + q * 26.0, 0.0, TAU, 40, Color(GOLD if b.g == "perfect" else Color.WHITE, 1.0 - q), 4.0)
 	if _judge_t < 0.45:
 		var ja := 1.0 - _judge_t / 0.45
 		var col := GOLD if _judge == "perfect" else (Color.WHITE if _judge == "good" else BAD)
-		draw_string_outline(font, Vector2(hx - 90, 20 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 20, 4, Color(0, 0, 0, 0.6 * ja))
-		draw_string(font, Vector2(hx - 90, 20 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 20, Color(col, ja))
+		draw_string_outline(big, Vector2(hx - 90, 22 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 24, 6, Color(0, 0, 0, 0.6 * ja))
+		draw_string(big, Vector2(hx - 90, 22 - (1.0 - ja) * 6.0), _judge.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, 180, 24, Color(col, ja))
 	var combo := sim.stride.combo
 	if combo >= 2:
-		draw_string(font, Vector2(0, cy + 8), str(combo), HORIZONTAL_ALIGNMENT_CENTER, hx * 0.9 - ring, 30, GOLD if combo >= 20 else Color.WHITE)
+		draw_string(big, Vector2(0, cy + 10), str(combo), HORIZONTAL_ALIGNMENT_CENTER, hx * 0.9 - ring, 36, GOLD if combo >= 20 else Color.WHITE)
 		draw_string(font, Vector2(0, cy + 24), "COMBO", HORIZONTAL_ALIGNMENT_CENTER, hx * 0.9 - ring, 11, Color(1, 1, 1, 0.6))
 	var tip := "SPURT: KEEP THE BEAT" if sim.holding else ("FINAL STRETCH: DOUBLE TIME" if sim.phase >= 2 else "TAP STRIDE AS EACH NOTE HITS THE RING")
 	draw_string(font, Vector2(0, h - 8), tip, HORIZONTAL_ALIGNMENT_RIGHT, w - 14, 12, Color(1, 1, 1, 0.45))

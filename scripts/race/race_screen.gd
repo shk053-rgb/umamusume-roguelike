@@ -13,6 +13,7 @@ var caller: RaceAnnouncer
 var mode: String = "intro" ## intro, count, race, beat, cut, panel, tut (paused by a tutorial prompt), done
 var race_id: String
 var tutorial: RaceTutorial
+var pad: TouchPad = null ## on-screen touch controls (phones/tablets), or null
 var _fires_shown: bool = false
 var _was_drafting: bool = false
 var _draft_call_at: float = 0.0
@@ -91,6 +92,7 @@ func start() -> void:
 	caller = RaceAnnouncer.new(data, race_id)
 	tutorial = RaceTutorial.new(race_id, int(Meta.save.get("runs", 0)))
 	_fires_shown = false
+	sim.tap_offset = GameState.timing_offset_ms / 1000.0
 	view.sim = sim
 	highway.sim = sim
 	highway.racing = false
@@ -118,24 +120,39 @@ func _unhandled_input(e: InputEvent) -> void:
 		_lane(-1)
 	elif e.is_action_pressed("lane_down"):
 		_lane(1)
-	elif Input.is_action_just_pressed("spurt"):
+	elif e.is_action_pressed("spurt"): ## works for keys, B and the RT trigger
 		_down()
-	elif Input.is_action_just_released("spurt"):
+	elif e.is_action_released("spurt"):
 		_up()
 
 
+## Phones: TouchPad reads every finger on the HUD buttons and on the note lane (tap = STRIDE),
+## so SPURT can be held with one thumb while the other taps the notes.
 func _add_touch_pad() -> void:
-	var pad := TouchPad.new()
+	pad = TouchPad.new()
 	add_child(pad)
-	pad.stride.connect(_stride)
+	pad.stride.connect(func() -> void:
+		if not dialogue.waiting: ## story lines advance through the track tap instead
+			_stride())
 	pad.lane.connect(_lane)
 	pad.spurt_down.connect(_down)
 	pad.spurt_up.connect(_up)
-	hud.set_buttons_visible(false) ## the big on-screen buttons replace the small ones
+	hud.set_touch_mode()
+
+
+func _update_touch_zones() -> void:
+	var z := hud.touch_zones()
+	z["lane"] = highway.get_global_rect()
+	pad.use_zones(z)
+	hud.show_touch(pad)
 
 
 func _on_view_input(e: InputEvent) -> void:
-	if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed:
+	if pad and not dialogue.waiting and e.position.y >= view.size.y - RaceHighway.HEIGHT:
+		return ## touch mode: the pad already turned this note-lane tap into a STRIDE
+	if e is InputEventScreenTouch and e.pressed:
+		_stride()
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and e.device != InputEvent.DEVICE_ID_EMULATION:
 		_stride()
 
 
@@ -230,6 +247,8 @@ func _process(dt: float) -> void:
 		if overlay_timer <= 0.0 and mode == "race":
 			view.overlay = ""
 	hud.refresh(mode == "beat")
+	if pad:
+		_update_touch_zones()
 
 
 func _handle_events() -> void:
@@ -257,6 +276,10 @@ func _handle_events() -> void:
 					Audio.play("overrun")
 					view.pop("OVERRUN", Color("#ff8a80"), 22)
 			"gap": Audio.play("gap")
+			"habit":
+				var habit_lines: Dictionary = data.get("habit_lines", {})
+				if habit_lines.has(e.kind):
+					view.announce(str(habit_lines[e.kind]))
 			"overtake":
 				Audio.play("overtake")
 				view.pop("OVERTAKE!", Color("#7be07b"), 22)

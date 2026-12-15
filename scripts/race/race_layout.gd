@@ -45,23 +45,32 @@ static func _top_bar(s: Control) -> HBoxContainer:
 	title.text = "%s: Oguri vs %s" % [s.data.title, _rival_name(s.data)]
 	title.clip_text = true
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_font_override("font", MangaTheme.display())
+	title.add_theme_font_size_override("font_size", 30)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(title)
-	bar.add_child(_label("Rival reacts:"))
+	var dev: Array[Control] = [] ## test controls: the run sets these from the title screen and the story
+	dev.append(_label("Rival reacts:"))
+	bar.add_child(dev[-1])
 	for lvl: Array in s.REACT_LEVELS:
 		s.react_pick.add_item(lvl[0])
 	s.react_pick.select(1)
 	s.react_pick.focus_mode = Control.FOCUS_NONE
 	bar.add_child(s.react_pick)
-	bar.add_child(_label("Mood: calm"))
+	dev.append(s.react_pick)
+	dev.append(_label("Mood: calm"))
+	bar.add_child(dev[-1])
 	s.mood.min_value = -1.0
 	s.mood.max_value = 1.0
 	s.mood.step = 0.5
 	s.mood.custom_minimum_size = Vector2(90, 0)
 	s.mood.focus_mode = Control.FOCUS_NONE
 	bar.add_child(s.mood)
-	bar.add_child(_label("fired up"))
+	dev.append(s.mood)
+	dev.append(_label("fired up"))
+	bar.add_child(dev[-1])
+	for d in dev:
+		d.visible = OS.is_debug_build() and OS.has_feature("editor")
 	s.mute.text = "Sound on"
 	s.mute.focus_mode = Control.FOCUS_NONE
 	bar.add_child(s.mute)
