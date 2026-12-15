@@ -40,7 +40,23 @@
 			],
 			"early_cost": 0.012,
 			"noise": 0.25
-		}
+		},
+		"box": {
+			"chance": 0.5,
+			"ahead": 4,
+			"power": 0.3,
+			"escape": 1.2
+		},
+		"head_on": {
+			"gap": 3,
+			"secs": 1.0,
+			"boost": 1.0,
+			"boost_secs": 3,
+			"resolve": 0.5,
+			"max_stacks": 2,
+			"cooldown": 4
+		},
+		"wide_cost": 0.06
 	},
 	"runners": [
 		{
@@ -146,17 +162,23 @@
 	],
 	"choices": {
 		"pack": {
-			"stamina": 4
+			"stamina": 4,
+			"lane": "inside"
 		},
 		"move": {
 			"distance": 8,
-			"stamina": -2
+			"stamina": -2,
+			"lane": "middle"
 		},
 		"watch": {
 			"cue_bonus": 1.2
 		},
 		"rhythm": {
 			"power_bonus": 0.05
+		},
+		"wide": {
+			"distance": 6,
+			"lane": "outside"
 		}
 	},
 	"intro": [
@@ -197,13 +219,18 @@
 			"options": [
 				[
 					"pack",
-					"Tuck into the pack",
-					"Save a little stamina"
+					"Inside, on the rail",
+					"Save stamina, but I might get boxed in"
 				],
 				[
 					"move",
-					"Move up toward the front",
-					"Gain ground, cost a little stamina"
+					"Middle, move up",
+					"Gain ground, a little stamina"
+				],
+				[
+					"wide",
+					"Swing wide outside",
+					"Clear room and safe from her, longer way round"
 				]
 			]
 		},
@@ -265,6 +292,18 @@
 		"passed": [
 			"Oguri Cap",
 			"(She was right beside me... and then gone. Keep going!)"
+		],
+		"boxed": [
+			"Oguri Cap",
+			"(The front is blocked... I can't sprint!)"
+		],
+		"gap": [
+			"Oguri Cap",
+			"(There! A gap!)"
+		],
+		"headon": [
+			"Tamamo Cross",
+			"Side by side? Ha! I never lose these!"
 		]
 	},
 	"after": {
@@ -307,5 +346,10 @@
 			"win_o": "(I felt her coming. But this time, I was already gone.)"
 		}
 	},
-	"win_tamamo": "...Heh. Fine. Next time I won't hold back."
+	"win_tamamo": "...Heh. Fine. Next time I won't hold back.",
+	"lanes": {
+		"inside": 1.5,
+		"middle": 3,
+		"outside": 7.6
+	}
 }

@@ -4,6 +4,8 @@ extends RefCounted
 ## Tamamo's decisions live in TamamoAI. All numbers come from the race JSON.
 
 var cfg: Dictionary
+var data_lanes: Dictionary = {} ## Lane name -> drawing row, from the race JSON.
+var lanes := RaceLanes.new()
 var rng := RandomNumberGenerator.new()
 var runners: Array[RaceRunner] = []
 var me: RaceRunner
@@ -28,6 +30,7 @@ var events: Array[Dictionary] = [] ## Things the screen should react to (lines, 
 
 func _init(data: Dictionary, seed_value: int) -> void:
 	cfg = data.tuning
+	data_lanes = data.get("lanes", {})
 	rng.seed = seed_value
 	for d: Dictionary in data.runners:
 		var r := RaceRunner.from_data(d)
@@ -61,6 +64,8 @@ func choose(effects: Dictionary) -> void:
 	me.pos += float(effects.get("distance", 0.0))
 	ai.cue_bonus += float(effects.get("cue_bonus", 0.0))
 	power_bonus += float(effects.get("power_bonus", 0.0))
+	if effects.has("lane"):
+		lanes.set_lane(self, effects.lane)
 
 
 func step(dt: float) -> void:
@@ -68,6 +73,7 @@ func step(dt: float) -> void:
 		return
 	t += dt
 	_update_stamina(dt)
+	lanes.update(self, dt)
 	for u in runners:
 		u.pos += speed_of(u) * dt
 	var phases: Array = cfg.phases
@@ -100,7 +106,8 @@ func _my_speed() -> float:
 	var v: float = cfg.tired_v + (float(cfg.base) - float(cfg.tired_v)) * k
 	if holding:
 		var power: float = float(cfg.rattled_power) if rattled else 1.0
-		v += float(cfg.burst_add) * (1.0 + power_bonus) * power
+		v += float(cfg.burst_add) * (1.0 + power_bonus) * power * lanes.burst_factor(self)
+	v -= lanes.wide_cost(self)
 	if t < shaken_until:
 		v -= float(cfg.shake_slow)
 	return v

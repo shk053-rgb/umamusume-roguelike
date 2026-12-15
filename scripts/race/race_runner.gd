@@ -9,7 +9,7 @@ var hair: Color
 var fit: Color
 var trim: Color
 var num: int
-var lane: int
+var lane: float ## Drawing row, 0 = inside rail, 7 = far outside.
 var pos: float = 0.0
 var fin: float = -1.0 ## Race time when she crossed the line, -1 if not yet.
 var filler: Dictionary = {} ## Speed plan for background runners (v0, v1, at).
@@ -26,7 +26,7 @@ static func from_data(d: Dictionary) -> RaceRunner:
 	r.fit = Color(d.fit)
 	r.trim = Color(d.trim)
 	r.num = int(d.num)
-	r.lane = int(d.lane)
+	r.lane = float(d.lane)
 	if d.has("v0"):
 		r.filler = {"v0": d.v0, "v1": d.v1, "at": d.at}
 	return r

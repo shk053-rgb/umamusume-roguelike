@@ -111,6 +111,11 @@ func _handle_events() -> void:
 		match e.k:
 			"burst": _say(lines.burst, 1.2)
 			"tired": _say(lines.tired, 2.0)
+			"boxed": _say(lines.boxed, 1.2)
+			"gap": _say(lines.gap, 1.0)
+			"headon":
+				view.head_on_t = 1.5
+				_say(lines.headon, 1.6)
 			"cue":
 				_say(lines.cue1, 1.1)
 				get_tree().create_timer(1.1).timeout.connect(func() -> void:
