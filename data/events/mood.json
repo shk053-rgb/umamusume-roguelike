@@ -1,0 +1,94 @@
+{
+	"_about": "Event pool. effects: stamina (race start), mood, trust_tamamo. Run stats carry across the run.",
+	"events": [
+		{
+			"id": "stray_cat",
+			"title": "Stray cat",
+			"text": "A cat has taken over Oguri's bench.",
+			"options": [
+				{
+					"text": "Sit with it.",
+					"result": "Warm, quiet, purring.",
+					"effects": {
+						"mood": 2
+					}
+				},
+				{
+					"text": "Shoo it away.",
+					"result": "The bench is hers. The cat is not impressed.",
+					"effects": {
+						"mood": -1
+					}
+				}
+			]
+		},
+		{
+			"id": "letter_from_home",
+			"title": "Letter from home",
+			"text": "A letter from Kasamatsu, with a small photo of the old track.",
+			"options": [
+				{
+					"text": "Read it now.",
+					"result": "She smiles all through the morning.",
+					"effects": {
+						"mood": 2,
+						"trust_tamamo": 0
+					}
+				},
+				{
+					"text": "Save it for after the race.",
+					"result": "A reason to finish well.",
+					"effects": {
+						"mood": 1,
+						"stamina": 2
+					}
+				}
+			]
+		},
+		{
+			"id": "crowd_noise",
+			"title": "Too many people",
+			"text": "The stands are louder than usual today.",
+			"options": [
+				{
+					"text": "Soak it in.",
+					"result": "It lifts her up.",
+					"effects": {
+						"mood": 1
+					}
+				},
+				{
+					"text": "Use earplugs.",
+					"result": "Quiet, focused, a bit lonely.",
+					"effects": {
+						"stamina": 2,
+						"mood": -1
+					}
+				}
+			]
+		},
+		{
+			"id": "lost_shoe",
+			"title": "Lost shoe",
+			"text": "One racing shoe has gone missing right before warm-up.",
+			"options": [
+				{
+					"text": "Borrow a pair.",
+					"result": "Slightly off, but fine.",
+					"effects": {
+						"mood": -1,
+						"stamina": 2
+					}
+				},
+				{
+					"text": "Find the old pair.",
+					"result": "It takes a while, but they fit.",
+					"effects": {
+						"stamina": -2,
+						"mood": 1
+					}
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,100 @@
+{
+	"_about": "Event pool. effects: stamina (race start), mood, trust_tamamo. Run stats carry across the run.",
+	"events": [
+		{
+			"id": "late_night_snack",
+			"title": "Late-night snack",
+			"text": "Oguri finds a whole plate of rice balls in the dorm kitchen. Nobody is looking.",
+			"options": [
+				{
+					"text": "Eat them all.",
+					"result": "She is full and happy, if a little heavy.",
+					"effects": {
+						"stamina": 6,
+						"mood": 1
+					}
+				},
+				{
+					"text": "Save half for tomorrow.",
+					"result": "Sensible. The energy lasts.",
+					"effects": {
+						"stamina": 3
+					}
+				},
+				{
+					"text": "Leave them.",
+					"result": "Her stomach disagrees with that choice.",
+					"effects": {
+						"mood": -1
+					}
+				}
+			]
+		},
+		{
+			"id": "hill_sprints",
+			"title": "Hill sprints",
+			"text": "The trainer points at the steep slope behind the track.",
+			"options": [
+				{
+					"text": "Run it five times.",
+					"result": "Her legs burn but hold.",
+					"effects": {
+						"stamina": 5,
+						"mood": -1
+					}
+				},
+				{
+					"text": "Walk it with the trainer.",
+					"result": "A calm walk. Not much changes.",
+					"effects": {
+						"mood": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "cold_morning",
+			"title": "Cold morning",
+			"text": "Frost on the track. The warm-up is miserable.",
+			"options": [
+				{
+					"text": "Warm up twice as long.",
+					"result": "She starts the day loose.",
+					"effects": {
+						"stamina": 3
+					}
+				},
+				{
+					"text": "Skip it and run hard.",
+					"result": "She runs hot but strains a bit.",
+					"effects": {
+						"stamina": -3,
+						"mood": 1
+					}
+				}
+			]
+		},
+		{
+			"id": "bad_sleep",
+			"title": "Restless night",
+			"text": "Oguri tosses and turns before the big day.",
+			"options": [
+				{
+					"text": "Take the morning off.",
+					"result": "Rest helps more than expected.",
+					"effects": {
+						"stamina": 4
+					}
+				},
+				{
+					"text": "Train anyway.",
+					"result": "Tired legs, determined face.",
+					"effects": {
+						"stamina": -4,
+						"mood": 1
+					}
+				}
+			]
+		}
+	]
+}
