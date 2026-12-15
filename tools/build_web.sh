@@ -6,6 +6,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${1:-${GODOT:-godot}}"
+# Optional: SLIM_TEMPLATE=/path/to/slim web template zip (see tools/build_slim_template.sh)
+if [ -n "${SLIM_TEMPLATE:-}" ]; then
+	cp export_presets.cfg /tmp/export_presets.bak
+	trap 'cp /tmp/export_presets.bak export_presets.cfg' EXIT
+	sed -i "s|^custom_template/release=.*|custom_template/release=\"$SLIM_TEMPLATE\"|" export_presets.cfg
+fi
 rm -rf build/web && mkdir -p build/web
 "$GODOT" --headless --path . --import >/dev/null 2>&1 || true
 "$GODOT" --headless --path . --export-release "Web" build/web/index.html
