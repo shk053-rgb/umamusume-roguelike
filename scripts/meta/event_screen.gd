@@ -47,4 +47,6 @@ func _label(text: String, size: int) -> void:
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", size)
+	if size >= 30: ## headings use the comic title font
+		l.add_theme_font_override("font", MangaTheme.display())
 	_box.add_child(l)

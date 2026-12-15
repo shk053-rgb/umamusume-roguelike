@@ -16,15 +16,22 @@ var _place: int = -1
 
 func _ready() -> void:
 	var box := StyleBoxFlat.new()
-	box.bg_color = Color("#163a23")
-	box.set_corner_radius_all(14)
+	box.bg_color = MangaTheme.PAPER ## white caption panel with an ink border, like the dialogue box
+	box.border_color = MangaTheme.INK
+	box.set_border_width_all(5)
+	box.set_corner_radius_all(2)
+	box.shadow_color = MangaTheme.INK
+	box.shadow_offset = Vector2(6, 6)
+	box.shadow_size = 0
 	box.set_content_margin_all(20)
 	add_theme_stylebox_override("panel", box)
 	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
 	add_child(v)
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label.custom_minimum_size = Vector2(620, 0)
-	_label.add_theme_font_size_override("font_size", 18)
+	_label.add_theme_font_size_override("font_size", 19)
+	_label.add_theme_color_override("font_color", MangaTheme.INK)
 	v.add_child(_label)
 	var b := Button.new()
 	b.text = "Race again"

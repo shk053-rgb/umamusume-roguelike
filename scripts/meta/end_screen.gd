@@ -13,7 +13,6 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	_box = VBoxContainer.new()
-	_box.set_anchors_preset(Control.PRESET_CENTER)
 	_box.custom_minimum_size = Vector2(760, 0)
 	_box.position = Vector2(260, 90)
 	_box.add_theme_constant_override("separation", 12)
@@ -57,4 +56,6 @@ func _label(text: String, size: int) -> void:
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", size)
+	if size >= 30: ## headings use the comic title font
+		l.add_theme_font_override("font", MangaTheme.display())
 	_box.add_child(l)
