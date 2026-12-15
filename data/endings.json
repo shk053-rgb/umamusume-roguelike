@@ -1,0 +1,17 @@
+{
+	"note": "How to pick the ending after Race 5. Not wired in yet: the race code needs to record wins per race, and GameState needs a way to choose a scene from these rules.",
+	"rules": [
+		{"scene": "ending_dominant", "needs": "won Race 3 (Tamamo) and won Race 5, wins >= 4, resolve and trust_tamamo high"},
+		{"scene": "ending_win_most", "needs": "wins >= 3"},
+		{"scene": "ending_win_few", "needs": "wins <= 2 and won Race 5 (underdog comeback)"},
+		{"scene": "ending_lose_most", "needs": "wins 1-2, lost Race 5"},
+		{"scene": "ending_cooked", "needs": "wins == 0 or only Race 1"}
+	],
+	"race_to_scene": {
+		"gold_junior_march": ["r1_win", "r1_lose"],
+		"mainichi_okan": ["r2_win", "r2_lose"],
+		"first_race_tamamo": ["r3_win", "r3_lose"],
+		"japan_cup": ["r4_after"],
+		"arima_kinen": ["r5_win", "r5_lose"]
+	}
+}

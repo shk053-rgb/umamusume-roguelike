@@ -1,0 +1,47 @@
+{
+	"id": "ending_cooked",
+	"title": "Ending: Cooked (stomped and forgotten)",
+	"source_note": "Final scene sketch from the concept doc's Endings section. Placeholder next: restarts the run.",
+	"next": "scene:opening_kasamatsu",
+	"backgrounds": {
+		"dusk": {
+			"top": "#2a2330",
+			"bottom": "#4a3a55",
+			"label": "Track at dusk"
+		}
+	},
+	"steps": [
+		{
+			"bg": "dusk",
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			],
+			"narrate": "Tamamo walks past. She doesn't look at Oguri. She doesn't even slow down."
+		},
+		{
+			"hide": [
+				"tamamo"
+			],
+			"narrate": "A newspaper headline mentions someone else's name."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"narrate": "Oguri still runs, alone, at dusk. She doesn't know yet whether she will keep going."
+		},
+		{
+			"narrate": "THE END. Cooked."
+		}
+	]
+}

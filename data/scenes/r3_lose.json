@@ -1,0 +1,158 @@
+{
+	"id": "r3_lose",
+	"title": "Race 3 after (loss): Fall Tenno Sho",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. The loss is the expected outcome. Manga lines: 'My body feels... heavy.', 'Watch this, world!', 'White Lightning!' (announcer), 'Sorry. White Lightning.'",
+	"next": "scene:r4_pre",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "Final stretch. Oguri is running low and hard, in front. Behind her, everything goes quiet."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "...my feet feel so light."
+		},
+		{
+			"narrate": "The world stops. White lightning splits the field."
+		},
+		{
+			"say": "tamamo",
+			"text": "Watch this, world!"
+		},
+		{
+			"say": "announcer",
+			"text": "White Lightning!"
+		},
+		{
+			"look": "bw",
+			"accent": "#ffffff",
+			"narrate": "She passes third. Then second."
+		},
+		{
+			"say": "tamamo",
+			"text": "Sorry. White Lightning."
+		},
+		{
+			"bg": "blk",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "surprised"
+				}
+			],
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"say": "oguri",
+			"text": "My body feels... heavy."
+		},
+		{
+			"narrate": "And Tamamo crosses the line first."
+		},
+		{
+			"bg": "tok",
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "...You hung on longer than I thought. Not bad."
+		},
+		{
+			"choice": "(What do I say?)",
+			"options": [
+				{
+					"text": "\"Thank you for the race. It was wonderful.\"",
+					"effects": {
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "Heh. Weird kid."
+						}
+					]
+				},
+				{
+					"text": "\"Next time, I'll win.\"",
+					"effects": {
+						"resolve": 2
+					},
+					"then": [
+						{
+							"show": [
+								{
+									"id": "tamamo",
+									"at": "right",
+									"expr": "smile"
+								}
+							],
+							"say": "tamamo",
+							"text": "Ha! I'll be waiting."
+						}
+					]
+				},
+				{
+					"text": "Sit down and say nothing.",
+					"effects": {
+						"mood": -2
+					},
+					"then": [
+						{
+							"narrate": "Tamamo opens her mouth, closes it, and leaves. Later, Belno and Musaka sit with her without being asked."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "She is back at the dorm before she lets herself cry. Her first loss against an equal."
+		},
+		{
+			"hide": [
+				"tamamo"
+			],
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"narrate": "But something is waiting underneath the tears. Not despair. Hunger. She wants to race her again."
+		}
+	]
+}

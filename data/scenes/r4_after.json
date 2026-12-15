@@ -1,0 +1,261 @@
+{
+	"id": "r4_after",
+	"title": "Race 4 after: Japan Cup and the slump",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. The result is always third regardless of skill (the Zone is not available to the player yet). Manga lines: 'I'll regroup and try from the outside!', 'That spot belongs to me!!', 'I came... to win this race.', 'It's here... this feeling.', 'What is this presence...', 'I thought you were done for!', 'Not over yet...!!'. Recovery at Kasamatsu is game-only.",
+	"next": "scene:r5_pre",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		},
+		"blk": {
+			"top": "#101014",
+			"bottom": "#2a2a30",
+			"label": "Dark, near-black"
+		},
+		"kas": {
+			"top": "#bcd7ef",
+			"bottom": "#6b8f4e",
+			"label": "Kasamatsu track, late afternoon"
+		},
+		"dorm": {
+			"top": "#e9d6b8",
+			"bottom": "#8a6a4a",
+			"label": "Tracen dorm"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "The Japan Cup. Tamamo gets shoved back in the pack. She doesn't panic."
+		},
+		{
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "I'll regroup and try from the outside!"
+		},
+		{
+			"narrate": "Two hundred meters left. A foreign runner surges into the lead, wild and fierce."
+		},
+		{
+			"hide": [
+				"tamamo"
+			],
+			"narrate": "\"I came... to win this race.\" The rival is wild and fierce."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"show": [
+				{
+					"id": "tamamo",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "tamamo",
+			"text": "That spot belongs to me!!"
+		},
+		{
+			"hide": [
+				"tamamo"
+			],
+			"narrate": "Lightning on the outside. Oguri is somewhere deep in the pack, boxed in, with nowhere to go."
+		},
+		{
+			"bg": "blk",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "surprised"
+				}
+			],
+			"say": "oguri",
+			"text": "It's here... this feeling."
+		},
+		{
+			"say": "oguri",
+			"text": "What is this presence..."
+		},
+		{
+			"narrate": "A star flickers in her eye. The glass cracks. And then it's gone, and she is just a runner again."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"bg": "tok",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "center",
+					"expr": "serious"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "surprised"
+				}
+			],
+			"say": "tamamo",
+			"text": "I thought you were done for!"
+		},
+		{
+			"say": "oguri",
+			"text": "Not over yet...!!"
+		},
+		{
+			"look": "color",
+			"bg": "dorm",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				}
+			],
+			"hide": [
+				"tamamo"
+			],
+			"narrate": "She finishes third. Tamamo and the foreign runner are somewhere she can't reach."
+		},
+		{
+			"say": "oguri",
+			"text": "They're running somewhere I can't reach."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "belno",
+					"at": "right",
+					"expr": "sad"
+				},
+				{
+					"id": "musaka",
+					"at": "center",
+					"expr": "serious"
+				}
+			],
+			"say": "oguri",
+			"text": "I don't think I can win."
+		},
+		{
+			"choice": "(How do I handle this?)",
+			"options": [
+				{
+					"text": "Train alone at night.",
+					"effects": {
+						"resolve": 1,
+						"mood": -2
+					},
+					"then": [
+						{
+							"bg": "blk",
+							"look": "bw",
+							"accent": "#3d7fe0",
+							"narrate": "The track at midnight. Her legs shake. Her body feels heavier every lap. Nobody is there to say stop."
+						},
+						{
+							"look": "color",
+							"bg": "dorm",
+							"narrate": "Belno finds her at dawn, face down on the grass. They don't talk about it. (Burnout risk: next race starts with a Mood penalty.)"
+						},
+						{
+							"goto": "scene:r5_pre"
+						}
+					]
+				},
+				{
+					"text": "Talk to Musaka and Belno.",
+					"effects": {
+						"trust_musaka": 2,
+						"trust_belno": 2,
+						"mood": 2,
+						"resolve": 1
+					},
+					"then": [
+						{
+							"narrate": "They don't offer solutions. They take her home."
+						},
+						{
+							"bg": "kas",
+							"look": "color",
+							"show": [
+								{
+									"id": "oguri",
+									"at": "left",
+									"expr": "neutral"
+								},
+								{
+									"id": "kitahara",
+									"at": "right",
+									"expr": "smile"
+								},
+								{
+									"id": "march",
+									"at": "center",
+									"expr": "serious"
+								}
+							]
+						},
+						{
+							"say": "march",
+							"text": "Bet you can't beat me this time."
+						},
+						{
+							"narrate": "An old dirt track. Nothing on the line. Just two girls running."
+						},
+						{
+							"show": [
+								{
+									"id": "oguri",
+									"at": "left",
+									"expr": "smile"
+								}
+							],
+							"narrate": "Oguri laughs for the first time in weeks. She wins. Barely. She is nearly crying. She eats three servings of dinner."
+						},
+						{
+							"say": "kitahara",
+							"text": "You don't have to chase the Zone. You just have to love running."
+						},
+						{
+							"say": "oguri",
+							"text": "I remember now. I run because I love it."
+						},
+						{
+							"goto": "scene:r5_pre"
+						}
+					]
+				},
+				{
+					"text": "Hide in the cafeteria.",
+					"effects": {
+						"trust_belno": 1
+					},
+					"then": [
+						{
+							"narrate": "Belno joins her. They split a tray of takoyaki. Neither says anything about the race. It helps, a little."
+						},
+						{
+							"goto": "scene:r5_pre"
+						}
+					]
+				}
+			]
+		}
+	]
+}

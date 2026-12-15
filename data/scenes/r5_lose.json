@@ -1,0 +1,77 @@
+{
+	"id": "r5_lose",
+	"title": "Race 5 after (loss): Arima Kinen",
+	"source_note": "Plot beats from the concept doc and wiki summaries. Wording is ours unless a line is marked manga; unverified wording is placeholder. Next is a placeholder; real ending routing is described in data/endings.json.",
+	"next": "scene:ending_lose_most",
+	"backgrounds": {
+		"tok": {
+			"top": "#9fc4ea",
+			"bottom": "#5f8a52",
+			"label": "Tokyo racecourse"
+		}
+	},
+	"steps": [
+		{
+			"bg": "tok",
+			"look": "color",
+			"narrate": "The final incline. Tamamo goes early, as warned. Oguri stays close. She does not panic."
+		},
+		{
+			"look": "bw",
+			"accent": "#3d7fe0",
+			"narrate": "But Tamamo is a half step faster. Always a half step."
+		},
+		{
+			"say": "announcer",
+			"text": "Tamamo Cross wins the Arima Kinen!"
+		},
+		{
+			"look": "color",
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "sad"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "smile"
+				}
+			],
+			"say": "tamamo",
+			"text": "You were so close. Keep running, Oguri."
+		},
+		{
+			"choice": "(What do I say to her?)",
+			"options": [
+				{
+					"text": "\"Thank you for everything.\"",
+					"effects": {
+						"trust_tamamo": 2
+					},
+					"then": [
+						{
+							"narrate": "They shake hands. The crowd stands for both of them."
+						}
+					]
+				},
+				{
+					"text": "\"I'm going to keep running.\"",
+					"effects": {
+						"resolve": 1
+					},
+					"then": [
+						{
+							"say": "tamamo",
+							"text": "Yeah. I know ya will."
+						}
+					]
+				}
+			]
+		},
+		{
+			"narrate": "(Next: the ending is chosen from the run's wins, trust and mood. See data/endings.json.)"
+		}
+	]
+}
