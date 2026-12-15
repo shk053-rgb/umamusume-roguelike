@@ -1,0 +1,383 @@
+{
+	"_note": "Two mid-race beats per race (after the Opening and Middle phases). Same shape as 'beats' in the race files. Keys pack/move/watch/rhythm are in every race's 'choices'. Extra keys are listed under each race's 'choices' here (same fields: stamina, distance, cue_bonus, power_bonus). Inner-voice lines come from the concept doc's banks. Race files are not changed; the integration branch should read this file.",
+	"races": {
+		"gold_junior_march": {
+			"choices": {},
+			"beats": [
+				{
+					"name": "MIDDLE",
+					"lines": [
+						[
+							"",
+							"March is already out front, running hard. The Kasamatsu crowd roars."
+						],
+						[
+							"Oguri Cap",
+							"Everyone back home is watching. I won't let them down."
+						],
+						[
+							"Fujimasa March",
+							"Come on, Oguri. Don't hold back on me."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(Where do I run the middle?)"
+					],
+					"options": [
+						[
+							"pack",
+							"Tuck into the pack",
+							"Save a little stamina"
+						],
+						[
+							"move",
+							"Move up toward the front",
+							"Gain ground, cost a little stamina"
+						]
+					]
+				},
+				{
+					"name": "FINAL STRETCH",
+					"lines": [
+						[
+							"",
+							"March's pace is dropping. The gap is closing."
+						],
+						[
+							"Belno Light",
+							"(from the rail) She's slowing! Now!"
+						],
+						[
+							"Oguri Cap",
+							"Now. Everything I've got."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(What do I focus on?)"
+					],
+					"options": [
+						[
+							"watch",
+							"Watch March",
+							"Hear her tell a little sooner"
+						],
+						[
+							"rhythm",
+							"Find my own rhythm",
+							"A slightly stronger burst"
+						]
+					]
+				}
+			]
+		},
+		"mainichi_okan": {
+			"choices": {
+				"inside": {
+					"stamina": 3,
+					"distance": -4
+				},
+				"outside": {
+					"distance": 6,
+					"stamina": -3
+				}
+			},
+			"beats": [
+				{
+					"name": "MIDDLE",
+					"lines": [
+						[
+							"",
+							"Tracen's field is tougher. Runners shove for position."
+						],
+						[
+							"Oguri Cap",
+							"My hands are cold... Breathe. Just breathe."
+						],
+						[
+							"Norn Ace",
+							"Ehh, don't get boxed in, country girl."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(Where do I run?)"
+					],
+					"options": [
+						[
+							"inside",
+							"Hug the inside rail",
+							"Save stamina, lose a little ground"
+						],
+						[
+							"outside",
+							"Swing wide",
+							"Gain ground, cost stamina"
+						]
+					]
+				},
+				{
+					"name": "FINAL STRETCH",
+					"lines": [
+						[
+							"",
+							"The last stretch at Tokyo. Three runners are surging."
+						],
+						[
+							"Musaka",
+							"(from the stands) Win this, and you meet Tamamo Cross."
+						],
+						[
+							"Oguri Cap",
+							"Tamamo Cross... I want to run against her."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(What do I focus on?)"
+					],
+					"options": [
+						[
+							"watch",
+							"Watch Norn",
+							"Hear her tell a little sooner"
+						],
+						[
+							"rhythm",
+							"Find my own rhythm",
+							"A slightly stronger burst"
+						]
+					]
+				}
+			]
+		},
+		"first_race_tamamo": {
+			"choices": {},
+			"beats": [
+				{
+					"name": "MIDDLE",
+					"lines": [
+						[
+							"",
+							"The opening is over. The pack settles into a rhythm."
+						],
+						[
+							"Tamamo Cross",
+							"Don't mind me. Just enjoyin' the view from back here."
+						],
+						[
+							"Oguri Cap",
+							"She's so quiet... too quiet."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(Where do I run the middle?)"
+					],
+					"options": [
+						[
+							"pack",
+							"Tuck into the pack",
+							"Save a little stamina"
+						],
+						[
+							"move",
+							"Move up toward the front",
+							"Gain ground, cost a little stamina"
+						]
+					]
+				},
+				{
+					"name": "FINAL STRETCH",
+					"lines": [
+						[
+							"",
+							"The final stretch opens up. The crowd is getting loud."
+						],
+						[
+							"Oguri Cap",
+							"That breath... her whole body is changing. She's about to go."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(What do I focus on?)"
+					],
+					"options": [
+						[
+							"watch",
+							"Watch Tamamo",
+							"Hear her tell a little sooner"
+						],
+						[
+							"rhythm",
+							"Find my own rhythm",
+							"A slightly stronger burst"
+						]
+					]
+				}
+			]
+		},
+		"japan_cup": {
+			"choices": {
+				"wide": {
+					"distance": -3,
+					"stamina": 4
+				},
+				"gap": {
+					"distance": 5,
+					"stamina": -3
+				}
+			},
+			"beats": [
+				{
+					"name": "MIDDLE",
+					"lines": [
+						[
+							"",
+							"Foreign runners press from every side. Michelle My Baby leans in."
+						],
+						[
+							"Oguri Cap",
+							"The front is blocked. I can't go inside or outside."
+						],
+						[
+							"Tamamo Cross",
+							"I'll regroup and try from the outside!"
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(Boxed in. What do I do?)"
+					],
+					"options": [
+						[
+							"wide",
+							"Drop back and swing wide",
+							"Avoid contact, lose a little ground"
+						],
+						[
+							"gap",
+							"Force a gap",
+							"Gain ground, cost stamina"
+						]
+					]
+				},
+				{
+					"name": "FINAL STRETCH",
+					"lines": [
+						[
+							"",
+							"Two hundred to go. Obey Your Master surges into the lead."
+						],
+						[
+							"Tamamo Cross",
+							"That spot belongs to me!!"
+						],
+						[
+							"Oguri Cap",
+							"My body feels... heavy. But I can still run."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(What do I focus on?)"
+					],
+					"options": [
+						[
+							"watch",
+							"Watch Tamamo",
+							"Hear her tell a little sooner"
+						],
+						[
+							"rhythm",
+							"Find my own rhythm",
+							"A slightly stronger burst"
+						]
+					]
+				}
+			]
+		},
+		"arima_kinen": {
+			"choices": {
+				"hill_save": {
+					"stamina": 5,
+					"distance": -3
+				},
+				"hill_charge": {
+					"distance": 6,
+					"stamina": -4
+				}
+			},
+			"beats": [
+				{
+					"name": "MIDDLE",
+					"lines": [
+						[
+							"",
+							"The first lap passes. Tamamo Cross is still back there."
+						],
+						[
+							"Belno Light",
+							"The hill is near the end. Don't spend everything yet."
+						],
+						[
+							"Oguri Cap",
+							"Everyone back home is watching. I won't let them down."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(Where do I run the middle?)"
+					],
+					"options": [
+						[
+							"pack",
+							"Tuck into the pack",
+							"Save a little stamina"
+						],
+						[
+							"move",
+							"Move up toward the front",
+							"Gain ground, cost a little stamina"
+						]
+					]
+				},
+				{
+					"name": "THE HILL",
+					"lines": [
+						[
+							"",
+							"The incline begins. Everything hurts."
+						],
+						[
+							"Tamamo Cross",
+							"Come on, Anta! Is that all ya got?"
+						],
+						[
+							"Oguri Cap",
+							"I run because I love it."
+						]
+					],
+					"question": [
+						"Oguri Cap",
+						"(How do I take the hill?)"
+					],
+					"options": [
+						[
+							"hill_save",
+							"Run it low and steady",
+							"Save stamina, lose a little ground"
+						],
+						[
+							"hill_charge",
+							"Charge up it",
+							"Gain ground, cost stamina"
+						]
+					]
+				}
+			]
+		}
+	}
+}
