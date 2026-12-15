@@ -1,0 +1,70 @@
+class_name RaceResults
+extends PanelContainer
+## After-race panel: result, Oguri and Tamamo's comments on how you used your burst,
+## and a short run history that is saved between sessions.
+
+signal again
+
+const HISTORY_PATH := "user://race_history.json"
+
+var _label := Label.new()
+
+
+func _ready() -> void:
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color("#163a23")
+	box.set_corner_radius_all(14)
+	box.set_content_margin_all(20)
+	add_theme_stylebox_override("panel", box)
+	var v := VBoxContainer.new()
+	add_child(v)
+	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label.custom_minimum_size = Vector2(620, 0)
+	_label.add_theme_font_size_override("font_size", 18)
+	v.add_child(_label)
+	var b := Button.new()
+	b.text = "Race again"
+	b.custom_minimum_size = Vector2(0, 48)
+	b.pressed.connect(func() -> void: again.emit())
+	v.add_child(b)
+	hide()
+
+
+func show_result(sim: RaceSim, data: Dictionary) -> void:
+	var win := sim.me.fin < sim.tam.fin
+	var kind := sim.burst_report()
+	var talk: Dictionary = data.after[kind]
+	var history := _load()
+	var repeat: bool = history.size() > 0 and history[-1].get("k", "") == kind and kind != "good" and not win
+	history.append({"w": win, "k": kind})
+	_save(history.slice(-20))
+	var lengths := absf(sim.tam.fin - sim.me.fin) * 17.0 / 2.5
+	var lines: PackedStringArray = []
+	lines.append("YOU BEAT TAMAMO CROSS!" if win else "Tamamo wins. You finish %s." % RaceHud._ordinal(sim.place_of_me()))
+	lines.append("Margin: about %.1f lengths." % maxf(0.1, lengths))
+	lines.append("")
+	lines.append("Oguri Cap:  " + ("(Again...) " if repeat else "") + str(talk.get("win_o", talk.o) if win else talk.o))
+	lines.append("Tamamo Cross:  \"" + str(data.win_tamamo if win else talk.t) + "\"")
+	lines.append("")
+	lines.append("She struck around the %dm-to-go mark." % int(float(sim.cfg.length) - sim.ai.fire_at))
+	if sim.ai.reacted:
+		lines.append("She changed plan and went early this time.")
+	var chips: PackedStringArray = []
+	for hrec: Dictionary in history.slice(-8):
+		chips.append(("Win" if hrec.w else "Loss") + ": " + str(data.after[hrec.k].label))
+	lines.append("Recent: " + " | ".join(chips))
+	_label.text = "\n".join(lines)
+	show()
+
+
+func _load() -> Array:
+	if not FileAccess.file_exists(HISTORY_PATH):
+		return []
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(HISTORY_PATH))
+	return parsed if parsed is Array else []
+
+
+func _save(history: Array) -> void:
+	var f := FileAccess.open(HISTORY_PATH, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(history))
