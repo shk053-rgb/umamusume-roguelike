@@ -38,7 +38,7 @@
 				}
 			],
 			"say": "belno",
-			"text": "You did it. I told myself I wouldn't cry, but... you ran exactly the way I'd drawn it."
+			"text": "You did it! I told myself I wouldn't cry, but... you ran exactly the way I'd drawn it!"
 		},
 		{
 			"say": "oguri",
@@ -49,7 +49,7 @@
 				{
 					"id": "march",
 					"at": "right",
-					"expr": "serious"
+					"expr": "crying"
 				},
 				{
 					"id": "kitahara",
@@ -61,7 +61,11 @@
 				"kitahara",
 				"belno"
 			],
-			"narrate": "March has been standing apart from the crowd. She walks over, jaw tight."
+			"narrate": "March stands apart from the crowd, jaw tight. Her trainer, Shibasaki, waits a few steps behind her."
+		},
+		{
+			"say": "march",
+			"text": "I'm so weak, ain't I..."
 		},
 		{
 			"choice": "(What do I say to March?)",
@@ -86,7 +90,7 @@
 					"then": [
 						{
 							"say": "march",
-							"text": "I will. Count on it."
+							"text": "I will. Don't make me wait for you."
 						}
 					]
 				},
@@ -103,7 +107,7 @@
 								}
 							],
 							"say": "march",
-							"text": "I just lost to you, and you want a snack. Unbelievable."
+							"text": "I just lost to you, and you want a snack. You really are an idiot."
 						}
 					]
 				}
@@ -111,7 +115,23 @@
 		},
 		{
 			"say": "march",
-			"text": "I'm not done. I'll keep running, Oguri. Watch me."
+			"text": "I'm not done. I'll keep running, Oguri. And next time, I won't cry in front of you."
+		},
+		{
+			"show": [
+				{
+					"id": "shibasaki",
+					"at": "left",
+					"expr": "serious"
+				}
+			],
+			"say": "shibasaki",
+			"text": "That's enough. Come on."
+		},
+		{
+			"hide": [
+				"shibasaki"
+			]
 		},
 		{
 			"show": [
@@ -122,7 +142,7 @@
 				}
 			],
 			"say": "norn",
-			"text": "Ehh, I guess you're kinda cool. Don't tell anyone I said it."
+			"text": "Ehh, okay, you're kinda cool, I guess? Don't tell anyone I said it! Seriously, like, anyone!"
 		},
 		{
 			"hide": [

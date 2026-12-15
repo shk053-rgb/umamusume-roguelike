@@ -34,3 +34,17 @@ Order: `opening_kasamatsu` -> `r1_pre` -> race `gold_junior_march` -> `r1_win` o
 - The race can read `Meta.mods()` (stamina, burst_secs, tired_secs, zone, zone_from_race, tamamo_reach), `Meta.tamamo_mood()` and `Meta.zone_open(race_number)`. Not hooked into the race physics yet.
 - Races with no `data/races/<id>.json` yet fall back to the Tamamo race (`GameState.race_path()`).
 - Content: `data/progression/upgrades.json`, `data/events/*.json`. Check logic with `godot --headless --path . --script tools/meta_check.gd`.
+
+## Memory-aware lines (gates)
+A step shaped like `{"if": "<condition>", "then": [steps]}` plays its `then` steps only when the condition is true. The current VN player skips unknown steps, so these lines stay hidden until the integration wires them. Use them for subtle variants: a déjà vu flicker, or "Have we done this before?".
+
+Condition format: atoms joined by `and` / `or` (and binds tighter), optional `not` in front of an atom.
+- `runs_completed >= N` (also `>`, `<`, `<=`, `==`): finished runs, from `save.runs`.
+- `best_wins >= N`: best win count, from `save.best_wins`.
+- `last_ending == X` or `!= X`: ending of the previous run, from `save.memory[-1].ending`. X is the ending scene id without `ending_`: `dominant`, `win_most`, `win_few`, `lose_most`, `cooked` (cooked = the "lose all" ending).
+- `last_wins >= N`: wins in the previous run (`save.memory[-1].wins`).
+- `ending_seen X`: X is in `save.endings_seen`.
+- `beat_tamamo_before`: needs one new save field, `save.flags.beat_tamamo`, set when Race 3 is won in any run.
+- All conditions are false on a first run.
+
+Where they are used now: `opening_kasamatsu`, `r1_pre`, `r2_pre`, `r3_pre` (two), `r4_pre`, `r4_after`, `r5_pre`, `ending_win_most`. `tools/scene_check.gd` checks the `then` steps and walks them as if the gate were true.

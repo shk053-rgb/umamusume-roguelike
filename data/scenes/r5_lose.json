@@ -43,6 +43,17 @@
 			"text": "Ya were so close. Keep runnin', Oguri."
 		},
 		{
+			"show": [
+				{
+					"id": "kitahara",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "kitahara",
+			"text": "(from the stands, sniffling) That was the best race I've ever seen. I mean it. ...I'm crying again, sorry."
+		},
+		{
 			"choice": "(What do I say to her?)",
 			"options": [
 				{

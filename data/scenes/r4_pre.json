@@ -17,6 +17,14 @@
 	},
 	"steps": [
 		{
+			"if": "last_ending == win_few",
+			"then": [
+				{
+					"narrate": "A calm settles over her. Underdogs only know one way: keep going."
+				}
+			]
+		},
+		{
 			"bg": "trk",
 			"look": "color",
 			"narrate": "Tracen, a week before the Japan Cup. Foreign runners are in town. Belno is wearing a ridiculous disguise."
@@ -80,7 +88,7 @@
 					"then": [
 						{
 							"say": "oguri",
-							"text": "Thank you for the meal."
+							"text": "Thank you for the meal. I feel braver."
 						}
 					]
 				}
@@ -99,7 +107,7 @@
 					},
 					"then": [
 						{
-							"narrate": "Rice balls from the cafeteria, a note from Norn Ace that says 'dont lose, ok??', and March's old training log."
+							"narrate": "Rice balls from the cafeteria, a note from Norn Ace that says 'dont lose, ok?? i have a reputation to keep!!', and March's old training log."
 						}
 					]
 				},
@@ -119,7 +127,7 @@
 								}
 							],
 							"say": "musaka",
-							"text": "The foreigners will push. Stay patient."
+							"text": "The foreigners will push, kid. Stay patient. And eat something."
 						},
 						{
 							"hide": [
@@ -140,6 +148,51 @@
 					]
 				}
 			]
+		},
+		{
+			"narrate": "The night before, the two of them end up in the same waiting room. Neither of them says anything for a long time."
+		},
+		{
+			"show": [
+				{
+					"id": "oguri",
+					"at": "left",
+					"expr": "neutral"
+				},
+				{
+					"id": "tamamo",
+					"at": "right",
+					"expr": "neutral"
+				}
+			]
+		},
+		{
+			"say": "tamamo",
+			"text": "...Ya nervous?"
+		},
+		{
+			"say": "oguri",
+			"text": "A little."
+		},
+		{
+			"say": "tamamo",
+			"text": "Good. Uchi's nervous too. Don't tell anyone."
+		},
+		{
+			"say": "oguri",
+			"text": "I won't. ...I'll win this time."
+		},
+		{
+			"say": "tamamo",
+			"text": "Not if I win first. Promise me ya won't lose to anyone else, though."
+		},
+		{
+			"say": "oguri",
+			"text": "I promise. And you?"
+		},
+		{
+			"say": "tamamo",
+			"text": "Hmph. Uchi promised first."
 		},
 		{
 			"bg": "tok",

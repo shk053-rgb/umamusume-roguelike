@@ -6,7 +6,7 @@ extends SceneTree
 ## Also follows the story from opening_kasamatsu and reports scenes nobody reaches.
 ## Exits with code 1 if any error is found. Missing race files are only warnings (not built yet).
 
-const EXPRS := ["neutral", "smile", "surprised", "sad", "serious"]
+const EXPRS := ["neutral", "smile", "surprised", "sad", "serious", "smug", "shocked", "determined", "crying"]
 const LOOKS := ["color", "bw"]
 
 var errors: Array = []
@@ -98,6 +98,10 @@ func _check_steps(id: String, steps: Array, bgs: Dictionary) -> void:
 				errors.append("%s: empty line" % id)
 		if step.has("goto"):
 			_target_ok(step.goto, id + " goto")
+		if step.has("if"):
+			if str(step["if"]).strip_edges() == "" or not step.has("then"):
+				errors.append("%s: 'if' step needs a condition and 'then' steps" % id)
+			_check_steps(id, step.get("then", []), bgs)
 		if step.has("choice"):
 			var opts: Array = step.get("options", [])
 			if opts.is_empty():
@@ -119,6 +123,8 @@ func _walk(id: String, pick: String) -> void:
 		var step: Dictionary = queue.pop_front()
 		if step.has("say") or step.has("narrate"):
 			lines += 1
+		elif step.has("if"):
+			queue = step.get("then", []).duplicate(true) + queue ## assume the gate is true: the longest path
 		elif step.has("choice"):
 			var opts: Array = step.get("options", [])
 			if opts.is_empty():
@@ -170,5 +176,5 @@ func _reachability() -> void:
 					seen[n2] = true
 					todo.append(n2)
 	for id3: String in scenes:
-		if not seen.has(id3) and not id3.begins_with("ending_"):
+		if not seen.has(id3) and not id3.begins_with("ending_") and not id3.begins_with("tam_"):
 			warnings.append("%s: not reachable from the opening or r1_pre" % id3)
