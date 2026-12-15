@@ -201,7 +201,7 @@
 					"then": [
 						{
 							"say": "oguri",
-							"text": "Thank you for the meal."
+							"text": "Thank you for the meal. Please save some for tomorrow."
 						},
 						{
 							"say": "belno",

@@ -144,7 +144,7 @@
 					"then": [
 						{
 							"say": "oguri",
-							"text": "Thank you for the meal."
+							"text": "Thank you for the meal. ...And for the second meal."
 						},
 						{
 							"narrate": "The Tracen cafeteria is enormous. Oguri considers it a personal challenge."

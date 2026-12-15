@@ -40,6 +40,17 @@
 			"narrate": "In the stands, a small figure with red ear covers watches Oguri cross the line. She doesn't cheer. She watches."
 		},
 		{
+			"show": [
+				{
+					"id": "belno",
+					"at": "center",
+					"expr": "smile"
+				}
+			],
+			"say": "belno",
+			"text": "You did it! The Tenno Sho! I'm already making notes on Tamamo, like, three notebooks' worth!"
+		},
+		{
 			"choice": "(What do I say?)",
 			"options": [
 				{

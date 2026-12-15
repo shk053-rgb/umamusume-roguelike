@@ -1,10 +1,10 @@
 {
-	"_note": "Post-race comment bank for races 2 to 5. Keyed by race id, then by the burst_report() kind (never, gassed, early, late, short, rattled, good) plus the fun-pass mistakes missed_beats, boxed_in and no_draft. Each kind has 2 variants: Oguri's inner line 'o', a reply from the rival 'rival' and a supportive coach reply 'coach'. Use one per run; pick the other variant on repeat runs. Oguri lines come from the doc's post-race comment bank; replies are in each character's voice. Mostly game-only wording.",
+	"_note": "Post-race comment bank for races 2 to 5. Keyed by race id, then by the burst_report() kind (never, gassed, early, late, short, rattled, good) plus the fun-pass mistakes missed_beats, boxed_in and no_draft. Each kind has 2 variants: Oguri's inner line 'o', a reply from the rival 'rival' and a supportive coach reply 'coach'. Use one per run; pick the other variant on repeat runs. Oguri lines come from the doc's post-race comment bank; replies are in each character's voice. Mostly game-only wording. Oguri's inner lines are tailored per race: Okan crowd, Tenno Sho head-on duel, Japan Cup foreign rivals, Arima hill.",
 	"races": {
 		"mainichi_okan": {
 			"never": [
 				{
-					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"o": "The crowd was so loud I forgot to use it. Everyone here is watching so closely.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You never used it? That's so weird, like, why?"
@@ -15,7 +15,7 @@
 					}
 				},
 				{
-					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"o": "I was waiting for a perfect moment in front of all these people. It never came.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Ehh, you just ran? Seriously? Okay!"
@@ -28,7 +28,7 @@
 			],
 			"gassed": [
 				{
-					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"o": "The Okan crowd roared and I ran out to meet it. My legs paid for that.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You blew it at the start! Ha! That's so you!"
@@ -39,7 +39,7 @@
 					}
 				},
 				{
-					"o": "I went way too hard. My legs were gone before the last turn.",
+					"o": "I wanted to impress everyone in the stands. I used it all too early.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Wow, you were flying and then, like, poof!"
@@ -52,7 +52,7 @@
 			],
 			"early": [
 				{
-					"o": "I thought I could hold on. My legs just stopped.",
+					"o": "The crowd carried me out too soon. My legs gave out before the line.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Too early, country girl. Everybody saw it coming!"
@@ -63,7 +63,7 @@
 					}
 				},
 				{
-					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"o": "I thought the noise meant I could hold on. It didn't.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You went way too soon! I was cackling!"
@@ -76,7 +76,7 @@
 			],
 			"late": [
 				{
-					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"o": "The stands were so loud I hesitated. By the time I moved, it was gone.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "I was already ahead! Try harder next time, okay?"
@@ -87,7 +87,7 @@
 					}
 				},
 				{
-					"o": "She was already gone when I moved. I waited too long.",
+					"o": "I was watching the faces in the crowd. I should have been watching the pack.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You were so slow to start, I almost felt bad!"
@@ -100,7 +100,7 @@
 			],
 			"short": [
 				{
-					"o": "I let go too soon. One more breath and I'd have made it.",
+					"o": "The crowd was cheering and I let go just before the line. I could still hear them.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "So close! I almost felt bad winning!"
@@ -111,7 +111,7 @@
 					}
 				},
 				{
-					"o": "I stopped pushing a step too early. I can still feel it.",
+					"o": "One more breath, and the Okan would have been mine.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You quit a second too soon! I saw it!"
@@ -124,7 +124,7 @@
 			],
 			"rattled": [
 				{
-					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"o": "The field was so tight I couldn't breathe. I wasn't ready for a field like this.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Ehh, did I scare you? I'm kind of a big deal!"
@@ -135,7 +135,7 @@
 					}
 				},
 				{
-					"o": "My body wouldn't answer. I asked too much of it.",
+					"o": "Everyone moved at once, and I wasn't ready.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You looked rattled! Don't be, I'm only talented."
@@ -148,7 +148,7 @@
 			],
 			"good": [
 				{
-					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"o": "The crowd opened up around me. I knew exactly when to go, even with this many people.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Okay, that was actually good! Don't tell anyone I said it!"
@@ -159,7 +159,7 @@
 					}
 				},
 				{
-					"o": "I timed it right. I just ran out of track.",
+					"o": "It felt like the whole stadium was running with me.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Okay, okay, fine, you're good. Annoyingly good."
@@ -172,7 +172,7 @@
 			],
 			"missed_beats": [
 				{
-					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"o": "The cheering swallowed the beat. I couldn't find my rhythm.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Your rhythm was all over the place! Do you want to dance with me?"
@@ -183,7 +183,7 @@
 					}
 				},
 				{
-					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"o": "With the noise, I kept losing the beat.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You kept stumbling! It was, like, adorable."
@@ -196,7 +196,7 @@
 			],
 			"boxed_in": [
 				{
-					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"o": "A bigger field than Kasamatsu ever had. I got hemmed in and couldn't get out.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You were so stuck! Next time, look for a gap, okay?"
@@ -207,7 +207,7 @@
 					}
 				},
 				{
-					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"o": "The pack closed around me. I should have looked for the outside sooner.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Pro tip: don't sit in the middle of the pack. Duh!"
@@ -220,7 +220,7 @@
 			],
 			"no_draft": [
 				{
-					"o": "I ran in the open the whole way. Every step cost me.",
+					"o": "I ran alone in a pack this big. I didn't even use the runners around me.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "You ran in the wind the whole time? That's so inefficient!"
@@ -231,7 +231,7 @@
 					}
 				},
 				{
-					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"o": "Everyone around me was a wall for the wind, and I didn't use any of them.",
 					"rival": {
 						"speaker": "Norn Ace",
 						"line": "Why would you run out in the open? Come on!"
@@ -246,7 +246,7 @@
 		"first_race_tamamo": {
 			"never": [
 				{
-					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"o": "I kept watching Tamamo's breathing and never found my moment. I didn't even try.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "You ran the whole thing without tryin'? Don't waste my time."
@@ -257,7 +257,7 @@
 					}
 				},
 				{
-					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"o": "I waited for her, and I never went. That was my own mistake.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Hmph. Ya didn't even use it? Disappointing."
@@ -270,7 +270,7 @@
 			],
 			"gassed": [
 				{
-					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"o": "I tried to run away from her and burned everything. She just waited.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ha! Blew it all at the start, huh? Pace yourself, rookie."
@@ -281,7 +281,7 @@
 					}
 				},
 				{
-					"o": "I went way too hard. My legs were gone before the last turn.",
+					"o": "I went all out because she was behind me. That was exactly what she wanted.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya ran out of gas. I could hear it from the back."
@@ -294,7 +294,7 @@
 			],
 			"early": [
 				{
-					"o": "I thought I could hold on. My legs just stopped.",
+					"o": "I opened a gap, but not enough. When she came, I had nothing left.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Runnin' away that early? I just had to wait for you to get tired."
@@ -305,7 +305,7 @@
 					}
 				},
 				{
-					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"o": "I thought I was safe. Then that breath, and the lightning.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya went too early. I waited, and ya came back to me."
@@ -318,7 +318,7 @@
 			],
 			"late": [
 				{
-					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"o": "She was already past me when I moved. Her breathing... I should have watched it.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Too slow! By the time ya moved, I was already past ya."
@@ -329,7 +329,7 @@
 					}
 				},
 				{
-					"o": "She was already gone when I moved. I waited too long.",
+					"o": "I waited for her to tire. She never did.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya waited too long. I was already in front."
@@ -342,7 +342,7 @@
 			],
 			"short": [
 				{
-					"o": "I let go too soon. One more breath and I'd have made it.",
+					"o": "Side by side, and I let go. She never loses a head-on fight. I knew that and still...",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Close. But close don't count."
@@ -353,7 +353,7 @@
 					}
 				},
 				{
-					"o": "I stopped pushing a step too early. I can still feel it.",
+					"o": "I was in front for a moment. One more second, and it would've been mine.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya let go too soon, Oguri. Not far enough."
@@ -366,7 +366,7 @@
 			],
 			"rattled": [
 				{
-					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"o": "She was right beside me, and then she was gone. My body felt so heavy.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Thought ya could outrun me? Not with a lead that small."
@@ -377,7 +377,7 @@
 					}
 				},
 				{
-					"o": "My body wouldn't answer. I asked too much of it.",
+					"o": "The lightning went through me. I couldn't answer.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Right on yer shoulder, wasn't I? That's what happens."
@@ -390,7 +390,7 @@
 			],
 			"good": [
 				{
-					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"o": "I felt her coming. But this time, I was already gone.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "...Not bad. Ya actually made me work for that one."
@@ -401,7 +401,7 @@
 					}
 				},
 				{
-					"o": "I timed it right. I just ran out of track.",
+					"o": "I ran my race, and she ran hers. She was just a little faster.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya timed it right. I just had a little more."
@@ -414,7 +414,7 @@
 			],
 			"missed_beats": [
 				{
-					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"o": "I couldn't find my rhythm with her behind me. My steps kept slipping.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Yer rhythm was all over the place. Try listenin' to yer feet."
@@ -425,7 +425,7 @@
 					}
 				},
 				{
-					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"o": "I lost the beat when I heard her breathe.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya kept missin' the beat. That's not how ya beat me."
@@ -438,7 +438,7 @@
 			],
 			"boxed_in": [
 				{
-					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"o": "I was stuck in the pack when she moved. I never even got to face her.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya got stuck in the pack. I never get stuck. Learn that."
@@ -449,7 +449,7 @@
 					}
 				},
 				{
-					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"o": "The pack closed in. By the time I got out, she'd flown by.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Boxed in? Pfft. Find the gap, or make one."
@@ -462,7 +462,7 @@
 			],
 			"no_draft": [
 				{
-					"o": "I ran in the open the whole way. Every step cost me.",
+					"o": "I ran in front of everybody for her. It cost me everything.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya ran in the wind the whole time? That's just showin' off."
@@ -473,7 +473,7 @@
 					}
 				},
 				{
-					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"o": "I never rested behind anyone. Tamamo did. That's the difference.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya never tucked in. Do ya like gettin' tired?"
@@ -488,7 +488,7 @@
 		"japan_cup": {
 			"never": [
 				{
-					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"o": "Foreign runners everywhere, and I forgot my own burst. I was so overwhelmed.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Oh, you didn't try? How refreshing. For me, I mean."
@@ -499,7 +499,7 @@
 					}
 				},
 				{
-					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"o": "I never used it. They were running somewhere I couldn't reach anyway.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Didn't even use it? How sweet. I'll take the win."
@@ -512,7 +512,7 @@
 			],
 			"gassed": [
 				{
-					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"o": "I chased the foreign runners and gave everything. I fell back like I'd run into a wall.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Oh dear, did you run out? I did warn you. I think."
@@ -523,7 +523,7 @@
 					}
 				},
 				{
-					"o": "I went way too hard. My legs were gone before the last turn.",
+					"o": "I tried to keep up with Michelle and Tony. They didn't even look tired.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You were so lively early on. Such a shame."
@@ -536,7 +536,7 @@
 			],
 			"early": [
 				{
-					"o": "I thought I could hold on. My legs just stopped.",
+					"o": "I went early and the foreign runners just waited. They were so patient.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You went early? I told Tamamo you would. She was less polite about it."
@@ -547,7 +547,7 @@
 					}
 				},
 				{
-					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"o": "Obey Your Master let me tire myself out, and then she passed.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Too soon, darling. I waited. That's all it takes."
@@ -560,7 +560,7 @@
 			],
 			"late": [
 				{
-					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"o": "Two hundred to go, and I was still waiting. Obey Your Master was already gone.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You woke up a little late, didn't you?"
@@ -571,7 +571,7 @@
 					}
 				},
 				{
-					"o": "She was already gone when I moved. I waited too long.",
+					"o": "I was too slow. They run so differently from anyone I've raced.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "I'd already gone by the time you noticed me."
@@ -584,7 +584,7 @@
 			],
 			"short": [
 				{
-					"o": "I let go too soon. One more breath and I'd have made it.",
+					"o": "I came from the far outside. I almost made it.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Oh, so close! Almost makes me nervous. Almost."
@@ -595,7 +595,7 @@
 					}
 				},
 				{
-					"o": "I stopped pushing a step too early. I can still feel it.",
+					"o": "So close. 'Not over yet'... but it was.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "A few more breaths and it would've been you. Almost."
@@ -608,7 +608,7 @@
 			],
 			"rattled": [
 				{
-					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"o": "Tamamo's lightning, and then the foreign runners. I felt so small.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Oh, did we startle you? How rude of us."
@@ -619,7 +619,7 @@
 					}
 				},
 				{
-					"o": "My body wouldn't answer. I asked too much of it.",
+					"o": "The lightning hit, and I could only watch.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You looked awfully surprised when I came by."
@@ -632,7 +632,7 @@
 			],
 			"good": [
 				{
-					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"o": "I ran my race against the best in the world. I didn't win, but it was real.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "That was a good run. Don't let it go to your head."
@@ -643,7 +643,7 @@
 					}
 				},
 				{
-					"o": "I timed it right. I just ran out of track.",
+					"o": "I felt the Zone flicker. I didn't know what it was.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Hm. You made it hard. I'll remember that."
@@ -656,7 +656,7 @@
 			],
 			"missed_beats": [
 				{
-					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"o": "With so many runners pushing, I lost my rhythm completely.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Your timing was off today. A shame."
@@ -667,7 +667,7 @@
 					}
 				},
 				{
-					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"o": "I couldn't hear the beat over all of them.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You kept missing your footing. I almost felt bad."
@@ -680,7 +680,7 @@
 			],
 			"boxed_in": [
 				{
-					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"o": "The front was blocked. I couldn't go inside or outside. Michelle's elbow didn't help.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You were so stuck, darling. We all saw it."
@@ -691,7 +691,7 @@
 					}
 				},
 				{
-					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"o": "They had me boxed in. I couldn't sprint from there.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Next time, don't sit where Michelle can elbow you."
@@ -704,7 +704,7 @@
 			],
 			"no_draft": [
 				{
-					"o": "I ran in the open the whole way. Every step cost me.",
+					"o": "I didn't hide behind anyone. Tony did. She waited and waited.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "You never hid behind anyone? Brave. Or foolish."
@@ -715,7 +715,7 @@
 					}
 				},
 				{
-					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"o": "They were all drafting, and I was in the wind.",
 					"rival": {
 						"speaker": "Obey Your Master",
 						"line": "Running alone in this field? Bold."
@@ -730,7 +730,7 @@
 		"arima_kinen": {
 			"never": [
 				{
-					"o": "I kept waiting for the right moment, and it never came. I didn't even try.",
+					"o": "The hill was waiting and I never used it. I was too busy remembering it's her last race.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya didn't use it?! In THIS race? Ya serious?"
@@ -741,7 +741,7 @@
 					}
 				},
 				{
-					"o": "I saved something for the end, and then never used it. That was a waste.",
+					"o": "I stood there and watched her go. That was the last chance I had.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya came to the Arima without usin' it. What was that?"
@@ -754,7 +754,7 @@
 			],
 			"gassed": [
 				{
-					"o": "I used everything at the start... I'm so gassed I couldn't even kick at the end.",
+					"o": "I took the hill too hard. My legs gave out before the top.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya burned it all on the hill. Ya shoulda waited."
@@ -765,7 +765,7 @@
 					}
 				},
 				{
-					"o": "I went way too hard. My legs were gone before the last turn.",
+					"o": "I spent everything on the flat. The hill had its own plan.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya ran out right when it mattered. Hold back, Oguri."
@@ -778,7 +778,7 @@
 			],
 			"early": [
 				{
-					"o": "I thought I could hold on. My legs just stopped.",
+					"o": "I went too early, and the hill took it all. Belno warned me.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya went early and the hill finished the job. I know the feelin'."
@@ -789,7 +789,7 @@
 					}
 				},
 				{
-					"o": "I opened the gap too early. When it mattered, there was nothing left.",
+					"o": "I couldn't wait for the incline. I wanted it too much.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya couldn't hold it. The hill's cruel like that."
@@ -802,7 +802,7 @@
 			],
 			"late": [
 				{
-					"o": "I was still holding back when the line came. I should have gone sooner.",
+					"o": "The hill was almost over when I moved. I wish I'd been braver.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya started too late. By the hill, I was gone."
@@ -813,7 +813,7 @@
 					}
 				},
 				{
-					"o": "She was already gone when I moved. I waited too long.",
+					"o": "I held back too long. She went early, and I let her.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya waited too long. This is my last race. Ya gotta go sooner."
@@ -826,7 +826,7 @@
 			],
 			"short": [
 				{
-					"o": "I let go too soon. One more breath and I'd have made it.",
+					"o": "I stopped pushing a step before the top. One more step.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "So close. Don't make that face, okay?"
@@ -837,7 +837,7 @@
 					}
 				},
 				{
-					"o": "I stopped pushing a step too early. I can still feel it.",
+					"o": "I almost had her on the hill. Almost.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya let go right before the line. Learn from it."
@@ -850,7 +850,7 @@
 			],
 			"rattled": [
 				{
-					"o": "She was right on my shoulder when it hit. I didn't have enough lead.",
+					"o": "She went early, and I didn't stay close. I was rattled.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya looked shaken. Good. That's how ya know it's real."
@@ -861,7 +861,7 @@
 					}
 				},
 				{
-					"o": "My body wouldn't answer. I asked too much of it.",
+					"o": "I told myself not to panic. I panicked.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "I was right on ya at the end, wasn't I?"
@@ -874,7 +874,7 @@
 			],
 			"good": [
 				{
-					"o": "It felt like the track opened up for me. I knew exactly when.",
+					"o": "The hill opened up in front of me. I knew exactly when. I just ran out of track.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "...Good race. That's how it should've ended."
@@ -885,7 +885,7 @@
 					}
 				},
 				{
-					"o": "I timed it right. I just ran out of track.",
+					"o": "I ran for everyone. I ran because I love it.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya ran it perfect. I just got there first."
@@ -898,7 +898,7 @@
 			],
 			"missed_beats": [
 				{
-					"o": "My rhythm kept slipping. I couldn't find the beat.",
+					"o": "The hill broke my rhythm. I couldn't find my feet.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya lost the rhythm on the hill. Keep breathin', Oguri."
@@ -909,7 +909,7 @@
 					}
 				},
 				{
-					"o": "I kept missing the beat. My legs felt like someone else's.",
+					"o": "I lost the beat on the incline.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya kept missin' beats. This course doesn't forgive that."
@@ -922,7 +922,7 @@
 			],
 			"boxed_in": [
 				{
-					"o": "The front was blocked. I couldn't go inside or outside, and the burst was useless.",
+					"o": "The runners ahead of me slowed on the hill, and I couldn't get around them.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya got stuck in the pack? On my last race? Come on!"
@@ -933,7 +933,7 @@
 					}
 				},
 				{
-					"o": "I got stuck in the pack. I should have looked for a gap sooner.",
+					"o": "I got stuck on the hill. It was a terrible place to be.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya were boxed in. Next time, go wide."
@@ -946,7 +946,7 @@
 			],
 			"no_draft": [
 				{
-					"o": "I ran in the open the whole way. Every step cost me.",
+					"o": "The hill is hard enough. I should have rested behind someone first.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya ran in the wind the whole way. That's stupid brave."
@@ -957,7 +957,7 @@
 					}
 				},
 				{
-					"o": "I never tucked in behind anyone. I spent myself fighting the wind.",
+					"o": "I never used the pack. Tamamo did. She has more experience.",
 					"rival": {
 						"speaker": "Tamamo Cross",
 						"line": "Ya never tucked in. Even I use the pack."
