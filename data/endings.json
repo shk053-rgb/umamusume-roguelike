@@ -86,5 +86,22 @@
 		"japan_cup",
 		"arima_kinen"
 	],
-	"dominant_lengths": 3
+	"dominant_lengths": 3,
+	"gallery": {
+		"_about": "Endings gallery (Endings on the title screen). 'order' = left to right. 'hint' shows while the ending is locked (kept vague on purpose). Once seen, the card shows the ending's art (assets/cg/<scene id>), its title and the rule's 'memory' line.",
+		"order": [
+			"ending_cooked",
+			"ending_lose_most",
+			"ending_win_few",
+			"ending_win_most",
+			"ending_dominant"
+		],
+		"hints": {
+			"ending_cooked": "She never let you get close. Lose almost everything.",
+			"ending_lose_most": "A race or two, and a last one that slipped away.",
+			"ending_win_few": "Win a few. Make the last one count.",
+			"ending_win_most": "Take most of the season from her.",
+			"ending_dominant": "Win it all, with her trust and your own will behind you."
+		}
+	}
 }
