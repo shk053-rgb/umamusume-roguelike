@@ -3,16 +3,17 @@ extends RefCounted
 ## A pretend player for balance checks (tools/sim_check.gd, tools/race_check.gd).
 ## It taps STRIDE on the notes with human-like timing errors, takes gaps, may draft, and
 ## spurts once, about "lead" metres before the rival's usual strike point (a habit a player
-## learns), letting go after "hold" seconds (inside the gold window = perfect release).
+## learns), letting go "hold" seconds after the middle of the gold release window
+## (inside the window = perfect release; 99 = never lets go).
 
 const SKILLS := {
-	"none": {"tap": 0.0, "sigma": 0.1, "lanes": false, "draft": false, "lead": 100.0, "hold": 6.0},
-	"sloppy": {"tap": 0.7, "sigma": 0.11, "lanes": false, "draft": false, "lead": 100.0, "hold": 4.0},
-	"decent": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 100.0, "hold": 5.6},
-	"good": {"tap": 0.98, "sigma": 0.045, "lanes": true, "draft": true, "lead": 90.0, "hold": 5.5},
-	"decent_late": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 20.0, "hold": 5.6},
+	"none": {"tap": 0.0, "sigma": 0.1, "lanes": false, "draft": false, "lead": 100.0, "hold": 0.75},
+	"sloppy": {"tap": 0.7, "sigma": 0.11, "lanes": false, "draft": false, "lead": 100.0, "hold": -1.25},
+	"decent": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 100.0, "hold": 0.35},
+	"good": {"tap": 0.98, "sigma": 0.045, "lanes": true, "draft": true, "lead": 90.0, "hold": 0.25},
+	"decent_late": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 20.0, "hold": 0.35},
 	"decent_no_release": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": 100.0, "hold": 99.0},
-	"decent_no_spurt": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": -9999.0, "hold": 6.0},
+	"decent_no_spurt": {"tap": 0.92, "sigma": 0.065, "lanes": true, "draft": false, "lead": -9999.0, "hold": 0.75},
 }
 
 
@@ -26,6 +27,8 @@ static func play(data: Dictionary, seed_value: int, sk: Dictionary) -> RaceSim:
 		spurt_at = 1e9
 	var br := RandomNumberGenerator.new()
 	br.seed = seed_value * 31 + 7
+	var sweet: Array = c.get("sweet", [4.5, 6.0])
+	var hold_for: float = float(sk.hold) if float(sk.hold) > 50.0 else (float(sweet[0]) + float(sweet[1])) / 2.0 + float(sk.hold)
 	var planned_until := 0.0 ## notes up to this time already have a planned tap (or a skip)
 	var taps: Array[float] = []
 	var last_lane := 0.0
@@ -46,7 +49,7 @@ static func play(data: Dictionary, seed_value: int, sk: Dictionary) -> RaceSim:
 		if not sim.burst_used and sim.me.pos >= spurt_at:
 			sim.press_burst()
 			t0 = sim.t
-		if sim.holding and sim.t - t0 >= float(sk.hold):
+		if sim.holding and sim.t - t0 >= hold_for:
 			sim.release_burst()
 		sim.step(1.0 / 60.0)
 		for e: Dictionary in sim.events:

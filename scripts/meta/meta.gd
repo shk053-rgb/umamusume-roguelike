@@ -160,6 +160,8 @@ func ending() -> Dictionary:
 			continue
 		if e.get("lost", []).any(func(n: int) -> bool: return won(n)):
 			continue
+		if e.get("dominant", []).any(func(n: int) -> bool: return not (results.has(n) and results[n].get("dominant", false))):
+			continue
 		ending_scene = e["scene"]
 		return e
 	return {}
